@@ -1,0 +1,241 @@
+import { useEffect, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { fetchProjects } from './api.js'
+import { brand, projects as fallbackProjects } from './data.js'
+import Experience from './components/Experience.jsx'
+import Footer from './components/Footer.jsx'
+import { About, Contact, FAQ, Hero, Industries, Portfolio, Process, Services } from './components/Sections.jsx'
+import { initScroll, pauseScroll, resumeScroll, scrollToId } from './lib/scroll.js'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const NAV_LINKS = [
+  ['hero', 'Home'],
+  ['services', 'Services'],
+  ['industries', 'Industries'],
+  ['portfolio', 'Portfolio'],
+  ['about', 'About'],
+  ['contact', 'Contact'],
+]
+
+const ALL_SECTIONS = ['hero', 'services', 'industries', 'portfolio', 'process', 'about', 'faq', 'contact']
+
+export default function App() {
+  const [projects, setProjects] = useState(fallbackProjects)
+  const [active, setActive] = useState('hero')
+  const [menu, setMenu] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [inquiryPreset, setInquiryPreset] = useState(null)
+
+  useEffect(() => initScroll(), [])
+
+  useEffect(() => {
+    let alive = true
+    fetchProjects(fallbackProjects).then((list) => {
+      if (!alive || !Array.isArray(list) || !list.length) return
+      // Only adopt API items when they match the live portfolio schema (goal, deliverables & live URL)
+      const compatible = list.every(
+        (item) =>
+          item &&
+          typeof item.goal === 'string' &&
+          Array.isArray(item.deliverables) &&
+          typeof item.live === 'string' &&
+          item.live.startsWith('http'),
+      )
+      if (compatible) setProjects(list)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  useEffect(() => {
+    if (menu) {
+      document.body.style.overflow = 'hidden'
+      pauseScroll()
+    } else {
+      document.body.style.overflow = ''
+      resumeScroll()
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenu(false)
+    }
+    if (menu) window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      resumeScroll()
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menu])
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const ctx = gsap.context(() => {
+      ALL_SECTIONS.forEach((id) => {
+        if (!document.getElementById(id)) return
+        ScrollTrigger.create({
+          trigger: `#${id}`,
+          start: 'top 55%',
+          end: 'bottom 55%',
+          onToggle: (self) => {
+            if (!self.isActive) return
+            // Map sub-sections cleanly to their closest top-level nav tab
+            const navTarget = id === 'process' ? 'portfolio' : id === 'faq' ? 'about' : id
+            setActive(navTarget)
+          },
+        })
+      })
+
+      let last = false
+      ScrollTrigger.create({
+        start: 0,
+        end: 'max',
+        onUpdate: (self) => {
+          const next = self.scroll() > 16
+          if (next !== last) {
+            last = next
+            setScrolled(next)
+          }
+        },
+      })
+
+      if (!reduced) {
+        gsap.utils.toArray('[data-reveal]').forEach((el, i) =>
+          gsap.from(el, {
+            y: 22,
+            opacity: 0,
+            duration: 0.65,
+            delay: Math.min(i * 0.02, 0.1),
+            ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+          }),
+        )
+      }
+    })
+    return () => ctx.revert()
+  }, [])
+
+  const go = (id) => {
+    setMenu(false)
+    resumeScroll()
+    scrollToId(id)
+  }
+
+  const handleRequestQuote = (preset = {}) => {
+    setInquiryPreset({ ...preset, _ts: Date.now() })
+    go('contact')
+  }
+
+  return (
+    <>
+      <Experience />
+
+      <nav
+        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 border-none px-5 py-3.5 transition-[background-color,backdrop-filter] duration-300 md:px-12 lg:px-16 ${scrolled || menu ? 'nav-glass' : 'bg-[#05060f]/0'
+          }`}
+        style={{ paddingTop: 'max(0.85rem, env(safe-area-inset-top))' }}
+      >
+        <button
+          onClick={() => go('hero')}
+          className="flex items-center gap-2.5 text-left text-sm font-semibold tracking-tight"
+          aria-label="Back to home"
+        >
+          <span className="grid h-8 w-8 shrink-0 place-content-center rounded-full bg-white text-[12px] font-bold text-black">
+            {brand.monogram}
+          </span>
+          <span className="hidden leading-tight sm:block">
+            <span className="block text-sm font-semibold text-white">{brand.shortName}</span>
+            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-cyan-300/80">
+              Digital Solutions
+            </span>
+          </span>
+        </button>
+
+        <ul className="hidden items-center gap-0.5 rounded-full border border-white/10 bg-black/35 p-1 backdrop-blur-md lg:flex">
+          {NAV_LINKS.map(([id, label]) => (
+            <li key={id}>
+              <button
+                onClick={() => go(id)}
+                className={`rounded-full px-3.5 py-1.5 text-sm transition duration-200 ${active === id ? 'bg-white font-medium text-black' : 'text-white/70 hover:text-white'
+                  }`}
+              >
+                {label}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => go('contact')}
+            className="hidden rounded-full border border-white/25 px-4 py-2 text-xs font-semibold transition duration-200 hover:bg-white hover:text-black sm:inline-flex md:text-sm"
+          >
+            Free Consultation
+          </button>
+          <button
+            onClick={() => setMenu((v) => !v)}
+            className="grid h-10 w-10 place-content-center rounded-full border border-white/15 bg-black/30 lg:hidden"
+            aria-expanded={menu}
+            aria-label={menu ? 'Close menu' : 'Open menu'}
+          >
+            <span className="flex w-4 flex-col gap-1.5">
+              <span className={`h-px w-full bg-white transition duration-200 ${menu ? 'translate-y-[4px] rotate-45' : ''}`} />
+              <span className={`h-px w-full bg-white transition duration-200 ${menu ? '-translate-y-[4px] -rotate-45' : ''}`} />
+            </span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile & Tablet Navigation Drawer */}
+      <div
+        className={`fixed inset-0 z-30 bg-[#05060f]/94 backdrop-blur-md transition duration-300 lg:hidden ${menu ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
+        style={{ paddingTop: 'max(4.75rem, calc(env(safe-area-inset-top) + 3.5rem))' }}
+        onClick={() => setMenu(false)}
+        aria-hidden={!menu}
+      >
+        <ul className="flex flex-col gap-1 px-6 pt-6" onClick={(e) => e.stopPropagation()}>
+          {NAV_LINKS.map(([id, label], i) => (
+            <li
+              key={id}
+              style={{ transitionDelay: menu ? `${70 + i * 35}ms` : '0ms' }}
+              className={`transition duration-300 ${menu ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
+            >
+              <button
+                onClick={() => go(id)}
+                className={`w-full rounded-2xl px-4 py-3.5 text-left text-2xl font-semibold tracking-tight ${active === id ? 'bg-white/10 text-cyan-300' : 'text-white'
+                  }`}
+              >
+                {label}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div
+          className={`px-6 pt-8 transition duration-300 ${menu ? 'opacity-100' : 'opacity-0'}`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            onClick={() => go('contact')}
+            className="w-full rounded-full bg-cyan-300 py-3.5 text-sm font-bold text-black"
+          >
+            Get a Free Consultation
+          </button>
+        </div>
+      </div>
+
+      <main className="pointer-events-none relative z-10">
+        <Hero onRequestQuote={handleRequestQuote} />
+        <Services onRequestQuote={handleRequestQuote} />
+        <Industries onRequestQuote={handleRequestQuote} />
+        <Portfolio projects={projects} onRequestQuote={handleRequestQuote} />
+        <Process onRequestQuote={handleRequestQuote} />
+        <About />
+        <FAQ />
+        <Contact inquiryPreset={inquiryPreset} />
+        <Footer />
+      </main>
+    </>
+  )
+}

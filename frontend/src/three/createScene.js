@@ -269,7 +269,7 @@ export function createScene(canvas, { onHover, onSelect, onQuip, quips = [], pho
   /* neon sign */
   const neon = canvasTex(512, 128, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h)
-    ctx.font = '700 48px "Space Grotesk", sans-serif'
+    ctx.font = '700 46px "Manrope", sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.shadowColor = '#ffffff'
@@ -378,7 +378,7 @@ export function createScene(canvas, { onHover, onSelect, onQuip, quips = [], pho
     ctx.fill()
 
     // Hero block inside 3D monitor
-    ctx.font = '700 26px "Plus Jakarta Sans", sans-serif'
+    ctx.font = '600 25px "Manrope", sans-serif'
     ctx.fillStyle = '#ffffff'
     ctx.fillText(th.title, 34, 86)
 
@@ -532,7 +532,7 @@ export function createScene(canvas, { onHover, onSelect, onQuip, quips = [], pho
       ctx.lineWidth = 10
       ctx.strokeRect(8, 8, w - 16, h - 16)
       ctx.fillStyle = c
-      ctx.font = '800 74px "Plus Jakarta Sans", sans-serif'
+      ctx.font = '700 72px "Manrope", sans-serif'
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       ctx.fillText(l, w / 2, h / 2 + 3)

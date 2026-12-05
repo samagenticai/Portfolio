@@ -680,7 +680,7 @@ export default function BookShowcase({ projects = [], onRequestQuote }) {
             </span>
           </div>
 
-          <h3 className="mt-1 mb-4 text-2xl font-extrabold leading-tight tracking-tight text-white">
+          <h3 className="mt-1 mb-4 text-xl font-semibold leading-snug tracking-[-0.02em] text-white">
             {p.title}
           </h3>
 
@@ -872,7 +872,7 @@ export default function BookShowcase({ projects = [], onRequestQuote }) {
           <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: accent }}>
             {liveReady ? 'Live Project Ready' : 'Tailored for Your Business'}
           </span>
-          <h3 className="mt-1 mb-3 text-2xl font-extrabold tracking-tight text-white">
+          <h3 className="mt-1 mb-3 text-xl font-semibold tracking-[-0.02em] text-white">
             {liveReady ? 'Explore the live project' : 'Want a similar website?'}
           </h3>
 
@@ -1043,7 +1043,7 @@ export default function BookShowcase({ projects = [], onRequestQuote }) {
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-white">
+                <h3 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em] text-white">
                   {previewProject.title}
                 </h3>
 

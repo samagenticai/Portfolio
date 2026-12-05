@@ -23,11 +23,11 @@ function Label({ no, children }) {
   return (
     <p
       data-reveal
-      className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300"
+      className="mb-3.5 inline-flex items-center gap-2 text-xs font-medium text-white/55"
     >
-      <span className="font-mono">{no}</span>
-      <span className="h-px w-8 bg-cyan-300/45" />
-      <span className="text-white/65">{children}</span>
+      <span className="font-mono text-[11px] text-cyan-300/90">{no}</span>
+      <span className="text-white/25">/</span>
+      <span>{children}</span>
     </p>
   )
 }
@@ -128,8 +128,8 @@ export function Hero({ onRequestQuote }) {
           <div ref={root} className="pe w-full max-w-2xl">
           {/* Interactive Business Mode Switcher */}
           <div data-hero="picker" className="mb-5">
-            <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
-              Choose your business
+            <span className="mb-2 block text-xs font-medium text-white/50">
+              Select your business
             </span>
             <div
               role="tablist"
@@ -145,8 +145,8 @@ export function Hero({ onRequestQuote }) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => pickMode(i)}
-                    className={`relative inline-flex items-center gap-1.5 overflow-hidden rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-300 sm:text-sm ${
-                      active ? 'text-[#05060f]' : 'text-white/70 hover:text-white'
+                    className={`relative inline-flex items-center gap-1.5 overflow-hidden rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 sm:text-[13px] ${
+                      active ? 'font-semibold text-[#05060f]' : 'text-white/70 hover:text-white'
                     }`}
                     style={active ? { backgroundColor: m.color } : undefined}
                   >
@@ -157,7 +157,7 @@ export function Hero({ onRequestQuote }) {
                     {active && auto && (
                       <span
                         key={`prog-${modeIdx}`}
-                        className="chip-progress absolute inset-x-0 bottom-0 h-[3px] bg-black/25"
+                        className="chip-progress absolute inset-x-0 bottom-0 h-[2.5px] bg-black/25"
                         style={{ animationDuration: `${AUTO_MS}ms` }}
                       />
                     )}
@@ -169,37 +169,37 @@ export function Hero({ onRequestQuote }) {
 
           <h1
             data-hero="title"
-            className="text-[clamp(2.25rem,6.8vw,4.7rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white"
+            className="text-[clamp(2.05rem,4.1vw,3.45rem)] font-semibold leading-[1.12] tracking-[-0.032em] text-white"
           >
             {heroContent.headlineLead}{' '}
-            <em className="serif transition-colors duration-500" style={{ color: mode.color }}>
+            <span className="transition-colors duration-500" style={{ color: mode.color }}>
               for Your{' '}
               <span key={mode.id} className="hero-swap inline-block">
                 {mode.word}
               </span>
-            </em>
+            </span>
           </h1>
 
-          <div data-hero="copy" className="mt-5 min-h-[3.2em] max-w-xl">
-            <p key={mode.id} className="hero-fade text-base leading-relaxed text-white/75 sm:text-lg">
+          <div data-hero="copy" className="mt-4 min-h-[3em] max-w-lg">
+            <p key={mode.id} className="hero-fade text-[15px] leading-[1.65] text-white/70 sm:text-base">
               {mode.sub}
             </p>
           </div>
 
           <div
             data-hero="actions"
-            className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5"
           >
             <button
               onClick={startProject}
-              className="w-full rounded-full px-7 py-3.5 text-sm font-bold text-[#05060f] transition-[background-color,box-shadow] duration-500 hover:brightness-110 sm:w-auto"
-              style={{ backgroundColor: mode.color, boxShadow: `0 10px 30px ${mode.color}38` }}
+              className="w-full rounded-full px-6 py-3 text-sm font-semibold text-[#05060f] transition-[background-color,box-shadow] duration-500 hover:brightness-110 sm:w-auto"
+              style={{ backgroundColor: mode.color, boxShadow: `0 8px 26px ${mode.color}30` }}
             >
               {heroContent.primaryCta}
             </button>
             <button
               onClick={() => scrollToId('portfolio')}
-              className="w-full rounded-full border border-white/25 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white hover:bg-white/10 sm:w-auto"
+              className="w-full rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/90 transition-colors duration-200 hover:border-white/50 hover:bg-white/10 sm:w-auto"
             >
               {heroContent.secondaryCta}
             </button>
@@ -213,10 +213,10 @@ export function Hero({ onRequestQuote }) {
         {/* Dynamic Perks Row (updates live with selected business mode) */}
         <div className="pe mt-12 w-full">
           <p
-            className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-500"
+            className="mb-3 text-xs font-medium transition-colors duration-500"
             style={{ color: mode.color }}
           >
-            What your {mode.label.toLowerCase()} gets
+            Included for your {mode.label.toLowerCase()}
           </p>
 
           {/* Desktop 3-Column Grid */}
@@ -232,12 +232,12 @@ export function Hero({ onRequestQuote }) {
                   style={{ background: `linear-gradient(90deg, transparent, ${mode.color}, transparent)` }}
                 />
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 font-mono text-xs font-bold" style={{ color: mode.color }}>
+                  <span className="mt-0.5 font-mono text-xs font-medium" style={{ color: mode.color }}>
                     0{i + 1}
                   </span>
                   <div>
-                    <h3 className="text-base font-bold text-white">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-white/70">{item.text}</p>
+                    <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-white">{item.title}</h3>
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-white/65">{item.text}</p>
                   </div>
                 </div>
               </div>
@@ -277,8 +277,8 @@ export function Services({ onRequestQuote }) {
           <span className="h-2 w-2 rounded-full" style={{ backgroundColor: svc.accent }} />
         </div>
 
-        <h3 className="text-xl font-bold tracking-tight text-white">{svc.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-white/70">{svc.description}</p>
+        <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-white">{svc.title}</h3>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-white/65">{svc.description}</p>
 
         <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
           {svc.items.map((point) => (
@@ -311,10 +311,10 @@ export function Services({ onRequestQuote }) {
         <Label no="01">Services</Label>
         <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
           <div>
-            <h2 className="text-[clamp(1.9rem,5.5vw,3.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
-              What we <em className="serif text-cyan-300">do.</em>
+            <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
+              What we build and manage.
             </h2>
-            <p className="mt-2 max-w-lg text-sm text-white/70 sm:text-base">
+            <p className="mt-2.5 max-w-lg text-[15px] text-white/65">
               Websites, branding, SEO and social media, all handled in one place.
             </p>
           </div>
@@ -369,8 +369,8 @@ export function Industries({ onRequestQuote }) {
           {ind.badge}
         </span>
 
-        <h3 className="mt-4 text-2xl font-bold tracking-tight text-white">{ind.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-white/75">{ind.subtitle}</p>
+        <h3 className="mt-4 text-lg font-semibold tracking-[-0.015em] text-white">{ind.title}</h3>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-white/65">{ind.subtitle}</p>
 
         <ul className="mt-5 space-y-2.5">
           {ind.features.map((feat) => (
@@ -411,10 +411,10 @@ export function Industries({ onRequestQuote }) {
       <div className="pe mx-auto w-full max-w-6xl">
         <Label no="02">Industries</Label>
         <div className="mb-8 max-w-2xl md:mb-10">
-          <h2 className="text-[clamp(1.9rem,5.5vw,3.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
-            Built for <em className="serif text-cyan-300">clinics, restaurants &amp; local brands.</em>
+          <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
+            Built for clinics, restaurants <span className="text-white/55">and local brands.</span>
           </h2>
-          <p className="mt-2 text-sm text-white/70 sm:text-base">
+          <p className="mt-2.5 text-[15px] text-white/65">
             Practical websites and visuals tailored to how your customers find and contact you.
           </p>
         </div>
@@ -455,10 +455,10 @@ export function Portfolio({ projects, onRequestQuote }) {
         <Label no="03">Portfolio</Label>
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <h2 className="text-[clamp(1.9rem,6vw,3.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
-              Real work. <em className="serif text-cyan-300">Live projects.</em>
+            <h2 className="text-[clamp(1.65rem,3vw,2.55rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
+              Real work. <span className="text-white/55">Live projects.</span>
             </h2>
-            <p className="mt-2 max-w-lg text-sm text-white/70 sm:text-base">
+            <p className="mt-2.5 max-w-lg text-[15px] text-white/65">
               Pick any book from the shelf to inspect the build details or launch the live demo directly.
             </p>
           </div>
@@ -530,8 +530,8 @@ export function Process({ onRequestQuote }) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left: 5 Simple Process Steps */}
           <div className="lg:col-span-5">
-            <h2 className="mb-7 text-[clamp(1.85rem,5vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
-              How we <em className="serif text-cyan-300">work.</em>
+            <h2 className="mb-7 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
+              How we work.
             </h2>
 
             <ol className="relative pl-7">
@@ -625,11 +625,11 @@ export function About() {
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Label no="05">About Us</Label>
-            <h2 className="text-[clamp(1.85rem,5vw,3.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
+            <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
               {aboutContent.headingLead}{' '}
-              <em className="serif text-cyan-300">{aboutContent.headingAccent}</em>
+              <span className="text-white/60">{aboutContent.headingAccent}</span>
             </h2>
-            <p data-reveal className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
+            <p data-reveal className="mt-4 text-[15px] leading-[1.7] text-white/70">
               {aboutContent.summary}
             </p>
           </div>
@@ -695,8 +695,8 @@ export function FAQ() {
     <section id="faq" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full max-w-4xl">
         <Label no="06">FAQ</Label>
-        <h2 className="mb-7 text-[clamp(1.85rem,5vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
-          Common <em className="serif text-cyan-300">questions.</em>
+        <h2 className="mb-7 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
+          Common questions.
         </h2>
 
         <div className="divide-y divide-white/10 rounded-3xl border border-white/12 bg-[#070b18]/85 px-5 py-1 backdrop-blur-2xl sm:px-8">

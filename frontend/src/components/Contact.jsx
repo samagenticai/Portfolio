@@ -144,18 +144,18 @@ export default function Contact({ inquiryPreset = null }) {
             <div>
               <p
                 data-reveal
-                className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300"
+                className="mb-3.5 inline-flex items-center gap-2 text-xs font-medium text-white/55"
               >
-                <span className="font-mono">07</span>
-                <span className="h-px w-8 bg-cyan-300/45" />
-                <span className="text-white/65">Contact</span>
+                <span className="font-mono text-[11px] text-cyan-300/90">07</span>
+                <span className="text-white/25">/</span>
+                <span>Contact</span>
               </p>
 
-              <h2 className="text-[clamp(2rem,5.2vw,3.6rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
-                Let&apos;s discuss your <em className="serif text-cyan-300">next project.</em>
+              <h2 className="text-[clamp(1.75rem,3.2vw,2.6rem)] font-semibold leading-[1.14] tracking-[-0.028em] text-white">
+                Let&apos;s discuss your <span className="text-white/60">next project.</span>
               </h2>
 
-              <p data-reveal className="mt-3 max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
+              <p data-reveal className="mt-3 max-w-md text-[15px] leading-[1.65] text-white/65">
                 Tell us what your business needs and we&apos;ll reply with a clear next step.
               </p>
             </div>

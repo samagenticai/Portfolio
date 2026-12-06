@@ -163,10 +163,10 @@ function FounderPassCard() {
 
           <div className="min-w-0">
             <h3 className="truncate text-xl font-semibold tracking-[-0.02em] text-white">
-              Syed Ahmad
+              Syed Ahmad Mohayyudin
             </h3>
             <p className="text-[13px] font-medium text-cyan-300/90">
-              Founder &amp; Full-Stack Developer
+              Founder &amp; MERN Stack Developer
             </p>
             <p className="mt-0.5 text-[12px] text-white/50">
               Syed Ahmad Digital Solutions

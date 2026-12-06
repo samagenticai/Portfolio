@@ -50,8 +50,7 @@ export function Hero({ onRequestQuote }) {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.fromTo('[data-hero="eyebrow"]', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.02)
-      tl.fromTo('[data-hero="title"]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.08)
+      tl.fromTo('[data-hero="title"]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.05)
       tl.fromTo('[data-hero="copy"]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.2)
       tl.fromTo(
         '[data-hero="actions"] > *',
@@ -95,16 +94,6 @@ export function Hero({ onRequestQuote }) {
       <div className="mx-auto flex min-h-[80svh] w-full max-w-7xl flex-col justify-center">
         <div className="flex items-center justify-between gap-8">
           <div ref={root} className="pe w-full min-w-0 max-w-[560px]">
-            <p
-              data-hero="eyebrow"
-              className="mb-4 inline-flex items-center gap-2.5 text-[12px] font-medium tracking-[0.04em] text-white/65"
-            >
-              <span className="h-px w-6 bg-cyan-300/80" aria-hidden="true" />
-              <span>Digital Agency</span>
-              <span className="text-white/25">·</span>
-              <span className="text-cyan-300/90">Pakistan &amp; Worldwide</span>
-            </p>
-
             <h1
               data-hero="title"
               className="text-[clamp(2.15rem,4.1vw,3.55rem)] font-semibold leading-[1.09] tracking-[-0.035em] text-white"

@@ -132,6 +132,7 @@ export default function Contact({ inquiryPreset = null }) {
   const [service, setService] = useState('Website Development')
   const [lastPresetTs, setLastPresetTs] = useState(null)
   const [status, setStatus] = useState({ s: 'idle', msg: '', links: null })
+  const [mobileScopeOpen, setMobileScopeOpen] = useState(false)
 
   if (inquiryPreset && inquiryPreset._ts && inquiryPreset._ts !== lastPresetTs) {
     setLastPresetTs(inquiryPreset._ts)
@@ -212,7 +213,8 @@ export default function Contact({ inquiryPreset = null }) {
   return (
     <section
       id="contact"
-      className="fade-full relative flex items-center overflow-x-clip px-3 py-12 sm:px-8 sm:py-16 md:px-14 md:py-24 lg:px-20"
+      aria-labelledby="contact-heading"
+      className="fade-full relative flex items-center overflow-x-clip px-3 py-10 sm:px-8 sm:py-16 md:px-14 md:py-24 lg:px-20"
     >
       <div className="pe mx-auto w-full min-w-0 max-w-6xl pb-[env(safe-area-inset-bottom)]">
         {/* Unified Modern Studio Split Shell */}
@@ -247,28 +249,31 @@ export default function Contact({ inquiryPreset = null }) {
                 <span>Contact</span>
               </p>
 
-              <h2 className="text-[1.6rem] font-semibold leading-[1.14] tracking-[-0.028em] text-white sm:text-[2rem] lg:text-[2.4rem]">
+              <h2
+                id="contact-heading"
+                className="text-[1.45rem] font-semibold leading-[1.15] tracking-[-0.028em] text-white sm:text-[2rem] lg:text-[2.4rem]"
+              >
                 Let&apos;s discuss your <span className="text-white/55">next project.</span>
               </h2>
 
-              <p className="mt-2.5 max-w-sm text-[14px] leading-[1.6] text-white/65 sm:text-[14.5px]">
+              <p className="mt-2 max-w-sm text-[13.5px] leading-[1.55] text-white/65 sm:mt-2.5 sm:text-[14.5px]">
                 Share what your business needs and we&apos;ll reply with a clear scope and next step.
               </p>
 
               {/* Direct Contact Buttons: Only WhatsApp & Email labels shown */}
-              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-3">
+              <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-3">
                 <a
                   href={brand.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Contact on WhatsApp"
-                  className="group flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.07] px-3 py-2.5 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-emerald-300/60 hover:bg-emerald-500/[0.14] min-[400px]:justify-between sm:rounded-2xl sm:px-3.5 sm:py-3"
+                  className="group flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.07] px-3 py-2 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-emerald-300/60 hover:bg-emerald-500/[0.14] min-[400px]:justify-between sm:min-h-[48px] sm:rounded-2xl sm:px-3.5 sm:py-3"
                 >
                   <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-                    <span className="grid h-8 w-8 shrink-0 place-content-center rounded-lg bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/25 sm:h-9 sm:w-9 sm:rounded-xl">
-                      <WhatsAppIcon className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />
+                    <span className="grid h-7 w-7 shrink-0 place-content-center rounded-lg bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/25 sm:h-9 sm:w-9 sm:rounded-xl">
+                      <WhatsAppIcon className="h-3.5 w-3.5 sm:h-[17px] sm:w-[17px]" />
                     </span>
-                    <span className="truncate text-[13.5px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
+                    <span className="truncate text-[13px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
                       WhatsApp
                     </span>
                   </div>
@@ -280,13 +285,13 @@ export default function Contact({ inquiryPreset = null }) {
                 <a
                   href={`mailto:${brand.email}`}
                   aria-label="Contact via Email"
-                  className="group flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-xl border border-cyan-300/20 bg-cyan-400/[0.06] px-3 py-2.5 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-cyan-300/55 hover:bg-cyan-400/[0.13] min-[400px]:justify-between sm:rounded-2xl sm:px-3.5 sm:py-3"
+                  className="group flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-xl border border-cyan-300/20 bg-cyan-400/[0.06] px-3 py-2 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-cyan-300/55 hover:bg-cyan-400/[0.13] min-[400px]:justify-between sm:min-h-[48px] sm:rounded-2xl sm:px-3.5 sm:py-3"
                 >
                   <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-                    <span className="grid h-8 w-8 shrink-0 place-content-center rounded-lg bg-cyan-300/12 text-cyan-300 ring-1 ring-cyan-300/20 sm:h-9 sm:w-9 sm:rounded-xl">
-                      <MailIcon className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />
+                    <span className="grid h-7 w-7 shrink-0 place-content-center rounded-lg bg-cyan-300/12 text-cyan-300 ring-1 ring-cyan-300/20 sm:h-9 sm:w-9 sm:rounded-xl">
+                      <MailIcon className="h-3.5 w-3.5 sm:h-[17px] sm:w-[17px]" />
                     </span>
-                    <span className="truncate text-[13.5px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
+                    <span className="truncate text-[13px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
                       Email
                     </span>
                   </div>
@@ -491,11 +496,11 @@ export default function Contact({ inquiryPreset = null }) {
                     </div>
                     <textarea
                       id="c-message"
-                      className={`${inputClass} min-h-[96px] resize-y sm:min-h-[92px]`}
+                      className={`${inputClass} min-h-[76px] resize-y sm:min-h-[92px]`}
                       required
                       minLength={5}
                       maxLength={1600}
-                      rows={3}
+                      rows={2}
                       placeholder="Briefly describe your goals, pages or timeline..."
                       value={form.message}
                       onChange={set('message')}
@@ -556,17 +561,22 @@ export default function Contact({ inquiryPreset = null }) {
             </div>
 
             {/* BLOCK 3: Unique Live-Reactive Scope Blueprint & 3-Step Roadmap
-                - On Desktop (lg+): sits cleanly in lower-left filling the left column
-                - On Mobile (<lg): sits cleanly below the form so visitors reach inputs first */}
+                - On Desktop (lg+): always visible in lower-left
+                - On Mobile (<lg): sleek collapsible drawer so Contact card stays compact */}
             <div className="min-w-0 border-t border-white/[0.08] p-4 sm:p-7 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:justify-end lg:border-t-0 lg:px-9 lg:pt-2 lg:pb-9">
-              <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#040712]/70 p-4 sm:p-5">
+              <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#040712]/70 p-3.5 sm:p-5">
                 <div
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/45 to-transparent"
                   aria-hidden="true"
                 />
 
-                {/* Blueprint Header & Live Readiness Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                {/* Blueprint Header & Live Readiness Bar (clickable toggle on mobile) */}
+                <button
+                  type="button"
+                  onClick={() => setMobileScopeOpen((v) => !v)}
+                  aria-expanded={mobileScopeOpen}
+                  className="flex w-full items-center justify-between gap-2 text-left lg:pointer-events-none"
+                >
                   <div className="inline-flex items-center gap-2">
                     <span className="relative flex h-2 w-2">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -576,24 +586,36 @@ export default function Contact({ inquiryPreset = null }) {
                       Live Scope Preview
                     </span>
                   </div>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium tabular-nums transition-colors ${
-                      completedSteps === 4
-                        ? 'bg-emerald-400/15 text-emerald-300'
-                        : 'bg-white/[0.06] text-white/60'
-                    }`}
-                  >
-                    {completedSteps === 4 ? 'Ready to send' : `${progressPct}% filled`}
-                  </span>
-                </div>
 
-                {/* Animated Fill Progress Track */}
-                <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-emerald-300 transition-[width] duration-300 ease-out"
-                    style={{ width: `${progressPct}%` }}
-                  />
-                </div>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium tabular-nums transition-colors ${
+                        completedSteps === 4
+                          ? 'bg-emerald-400/15 text-emerald-300'
+                          : 'bg-white/[0.06] text-white/60'
+                      }`}
+                    >
+                      {completedSteps === 4 ? 'Ready to send' : `${progressPct}% filled`}
+                    </span>
+                    <span
+                      className={`text-xs text-white/55 transition-transform duration-200 lg:hidden ${
+                        mobileScopeOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    >
+                      ▾
+                    </span>
+                  </div>
+                </button>
+
+                <div className={`${mobileScopeOpen ? 'block' : 'hidden'} lg:block`}>
+                  {/* Animated Fill Progress Track */}
+                  <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-emerald-300 transition-[width] duration-300 ease-out"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
 
                 {/* Live Dynamic Selection Summary */}
                 <div
@@ -652,6 +674,7 @@ export default function Contact({ inquiryPreset = null }) {
                       </li>
                     ))}
                   </ol>
+                </div>
                 </div>
               </div>
             </div>

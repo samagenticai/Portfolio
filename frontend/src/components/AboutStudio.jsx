@@ -104,7 +104,7 @@ function FounderPassCard() {
       onMouseLeave={handleLeave}
     >
       <div
-        className="relative overflow-hidden rounded-[26px] border border-white/[0.13] bg-[#070b18]/90 p-5 shadow-[0_28px_80px_rgba(0,0,0,0.65)] backdrop-blur-2xl transition-transform duration-300 ease-out sm:p-6"
+        className="relative overflow-hidden rounded-2xl border border-white/[0.13] bg-[#070b18]/90 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.65)] backdrop-blur-2xl transition-transform duration-300 ease-out sm:rounded-[26px] sm:p-6"
         style={{
           transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
           transformStyle: 'preserve-3d',
@@ -126,7 +126,7 @@ function FounderPassCard() {
         />
 
         {/* Subtle Studio Pass Lanyard Slot Detail */}
-        <div className="relative z-10 mb-5 flex items-center justify-between gap-2">
+        <div className="relative z-10 mb-3.5 flex items-center justify-between gap-2 sm:mb-5">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.08] px-2.5 py-1 text-[11px] font-medium text-emerald-200">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -146,12 +146,12 @@ function FounderPassCard() {
         </div>
 
         {/* Founder Identity Header */}
-        <div className="relative z-10 flex items-center gap-4">
-          <div className="relative grid h-16 w-16 shrink-0 place-content-center rounded-2xl border border-cyan-300/35 bg-gradient-to-br from-cyan-300/18 via-teal-300/8 to-[#040712] shadow-[0_10px_28px_rgba(103,232,249,0.2)]">
+        <div className="relative z-10 flex items-center gap-3.5 sm:gap-4">
+          <div className="relative grid h-13 w-13 shrink-0 place-content-center rounded-2xl border border-cyan-300/35 bg-gradient-to-br from-cyan-300/18 via-teal-300/8 to-[#040712] shadow-[0_10px_28px_rgba(103,232,249,0.2)] sm:h-16 sm:w-16">
             <img
               src={brand.logo}
               alt={brand.name}
-              className="h-12 w-12 object-contain drop-shadow-[0_0_12px_rgba(103,232,249,0.45)]"
+              className="h-9 w-9 object-contain drop-shadow-[0_0_12px_rgba(103,232,249,0.45)] sm:h-12 sm:w-12"
             />
             <span
               className="absolute -right-1 -bottom-1 grid h-5 w-5 place-content-center rounded-full border border-[#070b18] bg-cyan-300 text-[10px] font-bold text-[#05060f]"
@@ -162,25 +162,25 @@ function FounderPassCard() {
           </div>
 
           <div className="min-w-0">
-            <h3 className="truncate text-xl font-semibold tracking-[-0.02em] text-white">
+            <h3 className="truncate text-lg font-semibold tracking-[-0.02em] text-white sm:text-xl">
               Syed Ahmad Mohayyudin
             </h3>
-            <p className="text-[13px] font-medium text-cyan-300/90">
+            <p className="text-[12.5px] font-medium text-cyan-300/90 sm:text-[13px]">
               Founder &amp; MERN Stack Developer
             </p>
-            <p className="mt-0.5 text-[12px] text-white/50">
+            <p className="mt-0.5 text-[11.5px] text-white/50 sm:text-[12px]">
               Syed Ahmad Digital Solutions
             </p>
           </div>
         </div>
 
         {/* Founder Bio */}
-        <p className="relative z-10 mt-4 text-[13.5px] leading-[1.65] text-white/68">
+        <p className="relative z-10 mt-3 text-[13px] leading-[1.6] text-white/68 sm:mt-4 sm:text-[13.5px]">
           Builds clean, fast websites and leads strategy, communication and delivery personally from first call to launch.
         </p>
 
         {/* 3 Crisp Studio Proof Stats */}
-        <div className="relative z-10 mt-5 grid grid-cols-3 divide-x divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-[#040712]/70 py-3 text-center">
+        <div className="relative z-10 mt-4 grid grid-cols-3 divide-x divide-white/[0.08] rounded-xl border border-white/[0.08] bg-[#040712]/70 py-2.5 text-center sm:mt-5 sm:rounded-2xl sm:py-3">
           <div className="px-2">
             <span className="block text-base font-semibold tabular-nums text-white">100%</span>
             <span className="text-[10.5px] text-white/48">Founder-led</span>
@@ -208,11 +208,11 @@ function FounderPassCard() {
         </div>
 
         {/* Direct CTA inside Pass */}
-        <div className="relative z-10 mt-5 border-t border-white/[0.08] pt-4">
+        <div className="relative z-10 mt-4 border-t border-white/[0.08] pt-3.5 sm:mt-5 sm:pt-4">
           <button
             type="button"
             onClick={() => scrollToId('contact')}
-            className="flex min-h-[44px] w-full items-center justify-between rounded-xl bg-gradient-to-r from-cyan-300 to-teal-300 px-4 py-2.5 text-[13px] font-semibold text-[#05060f] shadow-[0_10px_28px_rgba(103,232,249,0.22)] transition-[filter,transform] duration-200 active:scale-[0.99] hover:brightness-110"
+            className="flex min-h-[42px] w-full items-center justify-between rounded-xl bg-gradient-to-r from-cyan-300 to-teal-300 px-4 py-2 text-[13px] font-semibold text-[#05060f] shadow-[0_10px_28px_rgba(103,232,249,0.22)] transition-[filter,transform] duration-200 active:scale-[0.99] hover:brightness-110 sm:min-h-[44px] sm:py-2.5"
           >
             <span>Start a conversation</span>
             <span>→</span>
@@ -237,7 +237,10 @@ export default function AboutStudio({ aboutContent, teamMembers }) {
       {/* RIGHT: Editorial Philosophy + Interactive Studio Lens Card */}
       <div className="min-w-0 space-y-6 lg:col-span-7">
         <div>
-          <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.14] tracking-[-0.028em] text-white">
+          <h2
+            id="about-heading"
+            className="text-[clamp(1.6rem,3vw,2.45rem)] font-semibold leading-[1.14] tracking-[-0.028em] text-white"
+          >
             {aboutContent.headingLead}{' '}
             <span className="text-white/55">{aboutContent.headingAccent}</span>
           </h2>
@@ -249,7 +252,7 @@ export default function AboutStudio({ aboutContent, teamMembers }) {
         {/* Unified Interactive Studio Lens Panel */}
         <div
           data-reveal
-          className="relative overflow-hidden rounded-[24px] border border-white/[0.1] bg-[#070b18]/85 p-5 shadow-[0_22px_65px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:p-6"
+          className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070b18]/85 p-4 shadow-[0_22px_65px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:rounded-[24px] sm:p-6"
         >
           <span
             className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/55 to-transparent"

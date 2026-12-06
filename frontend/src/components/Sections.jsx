@@ -15,6 +15,7 @@ import BookShowcase from './Book3D.jsx'
 import HeroShowcaseRail from './HeroShowcaseRail.jsx'
 import MobileCardDeck from './MobileCardDeck.jsx'
 import ProcessAndPackages from './ProcessAndPackages.jsx'
+import ScrollSkeletonGuard from './ScrollSkeletonGuard.jsx'
 import ServiceCards from './ServiceCards.jsx'
 export { default as Contact } from './Contact.jsx'
 
@@ -89,12 +90,14 @@ export function Hero({ onRequestQuote }) {
   return (
     <section
       id="hero"
+      aria-labelledby="hero-heading"
       className="fade-left relative overflow-x-clip px-4 pb-12 pt-24 sm:px-8 sm:pt-28 md:px-14 md:pt-32 lg:px-16"
     >
       <div className="mx-auto flex min-h-[80svh] w-full max-w-7xl flex-col justify-center">
         <div className="flex items-center justify-between gap-8">
           <div ref={root} className="pe w-full min-w-0 max-w-[560px]">
             <h1
+              id="hero-heading"
               data-hero="title"
               className="text-[clamp(2.15rem,4.1vw,3.55rem)] font-semibold leading-[1.09] tracking-[-0.035em] text-white"
             >
@@ -162,38 +165,43 @@ export function Hero({ onRequestQuote }) {
 
 export function Services({ onRequestQuote }) {
   return (
-    <section id="services" className={`fade-full ${sectionBase}`}>
+    <section id="services" aria-labelledby="services-heading" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <Label no="01">Services</Label>
-        <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
-          <div>
-            <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
-              What we build and manage.
-            </h2>
-            <p className="mt-2.5 max-w-lg text-[15px] text-white/65">
-              Websites, branding, SEO and social media, all handled in one place.
-            </p>
+        <ScrollSkeletonGuard>
+          <Label no="01">Services</Label>
+          <div className="mb-6 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
+            <div>
+              <h2
+                id="services-heading"
+                className="text-[clamp(1.6rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white"
+              >
+                What we build and manage.
+              </h2>
+              <p className="mt-2 max-w-lg text-[14.5px] text-white/65 sm:text-[15px]">
+                Websites, branding, SEO and social media, all handled in one place.
+              </p>
+            </div>
+            <button
+              onClick={() => onRequestQuote?.({ service: 'Website Development' })}
+              className="hidden self-start rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-cyan-300 hover:bg-cyan-300/10 hover:text-cyan-200 md:inline-flex"
+            >
+              Request a Custom Quote →
+            </button>
           </div>
-          <button
-            onClick={() => onRequestQuote?.({ service: 'Website Development' })}
-            className="hidden self-start rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-cyan-300 hover:bg-cyan-300/10 hover:text-cyan-200 md:inline-flex"
-          >
-            Request a Custom Quote →
-          </button>
-        </div>
 
-        <ServiceCards services={services} onRequestQuote={onRequestQuote} />
+          <ServiceCards services={services} onRequestQuote={onRequestQuote} />
+        </ScrollSkeletonGuard>
       </div>
     </section>
   )
 }
 
 export function Industries({ onRequestQuote }) {
-  const renderIndustryInner = (ind) => (
-    <div className="flex h-full flex-col justify-between p-6 sm:p-7">
+  const renderIndustryInner = (ind, compact = false) => (
+    <div className={`flex h-full flex-col justify-between ${compact ? 'p-4' : 'p-6 sm:p-7'}`}>
       <div>
         <span
-          className="inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
+          className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
           style={{
             borderColor: `${ind.accent}55`,
             backgroundColor: `${ind.accent}15`,
@@ -203,12 +211,16 @@ export function Industries({ onRequestQuote }) {
           {ind.badge}
         </span>
 
-        <h3 className="mt-4 text-lg font-semibold tracking-[-0.015em] text-white">{ind.title}</h3>
-        <p className="mt-1.5 text-[14px] leading-relaxed text-white/65">{ind.subtitle}</p>
+        <h3 className={`font-semibold tracking-[-0.015em] text-white ${compact ? 'mt-2.5 text-[16px]' : 'mt-4 text-lg'}`}>
+          {ind.title}
+        </h3>
+        <p className={`mt-1 leading-relaxed text-white/65 ${compact ? 'text-[13px]' : 'text-[14px] mt-1.5'}`}>
+          {ind.subtitle}
+        </p>
 
-        <ul className="mt-5 space-y-2.5">
+        <ul className={compact ? 'mt-3 space-y-1.5' : 'mt-5 space-y-2.5'}>
           {ind.features.map((feat) => (
-            <li key={feat} className="flex items-start gap-2.5 text-sm leading-relaxed text-white/85">
+            <li key={feat} className={`flex items-start gap-2 leading-relaxed text-white/85 ${compact ? 'text-[13px]' : 'text-sm gap-2.5'}`}>
               <span
                 className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
                 style={{ backgroundColor: ind.accent }}
@@ -218,12 +230,12 @@ export function Industries({ onRequestQuote }) {
           ))}
         </ul>
 
-        <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs leading-relaxed text-white/70">
+        <p className={`rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs leading-relaxed text-white/70 ${compact ? 'mt-3' : 'mt-5 px-3.5 py-2.5'}`}>
           {ind.extra}
         </p>
       </div>
 
-      <div className="mt-6">
+      <div className={compact ? 'mt-3.5' : 'mt-6'}>
         <button
           onClick={() =>
             onRequestQuote?.({
@@ -231,7 +243,9 @@ export function Industries({ onRequestQuote }) {
               service: 'Website Development',
             })
           }
-          className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-cyan-300 hover:bg-cyan-300/15 hover:text-cyan-200"
+          className={`inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 text-xs font-semibold text-white transition-colors hover:border-cyan-300 hover:bg-cyan-300/15 hover:text-cyan-200 ${
+            compact ? 'min-h-[40px] w-full py-2' : 'rounded-full px-5 py-2.5'
+          }`}
         >
           <span>Discuss {ind.shortLabel} Project</span>
           <span>→</span>
@@ -241,42 +255,47 @@ export function Industries({ onRequestQuote }) {
   )
 
   return (
-    <section id="industries" className={`fade-full ${sectionBase}`}>
+    <section id="industries" aria-labelledby="industries-heading" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <Label no="02">Industries</Label>
-        <div className="mb-8 max-w-2xl md:mb-10">
-          <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
-            Built for clinics, restaurants <span className="text-white/55">and local brands.</span>
-          </h2>
-          <p className="mt-2.5 text-[15px] text-white/65">
-            Practical websites and visuals tailored to how your customers find and contact you.
-          </p>
-        </div>
-
-        {/* Desktop 3-Column Grid */}
-        <div className="hidden grid-cols-3 gap-5 md:grid">
-          {industries.map((ind) => (
-            <div
-              key={ind.id}
-              data-reveal
-              className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#070b18]/85 backdrop-blur-2xl"
+        <ScrollSkeletonGuard>
+          <Label no="02">Industries</Label>
+          <div className="mb-6 max-w-2xl md:mb-10">
+            <h2
+              id="industries-heading"
+              className="text-[clamp(1.6rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white"
             >
-              <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-px"
-                style={{ background: `linear-gradient(90deg, transparent, ${ind.accent}, transparent)` }}
-              />
-              {renderIndustryInner(ind)}
-            </div>
-          ))}
-        </div>
+              Built for clinics, restaurants <span className="text-white/55">and local brands.</span>
+            </h2>
+            <p className="mt-2 text-[14.5px] text-white/65 sm:text-[15px]">
+              Practical websites and visuals tailored to how your customers find and contact you.
+            </p>
+          </div>
 
-        {/* Unique Mobile 3D Stacked Swipe Deck */}
-        <MobileCardDeck
-          items={industries}
-          getLabel={(ind) => ind.shortLabel}
-          accentColor="#fbbf24"
-          renderCard={(ind) => renderIndustryInner(ind)}
-        />
+          {/* Desktop 3-Column Grid */}
+          <div className="hidden grid-cols-3 gap-5 md:grid">
+            {industries.map((ind) => (
+              <article
+                key={ind.id}
+                data-reveal
+                className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#070b18]/85 backdrop-blur-2xl"
+              >
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                  style={{ background: `linear-gradient(90deg, transparent, ${ind.accent}, transparent)` }}
+                />
+                {renderIndustryInner(ind, false)}
+              </article>
+            ))}
+          </div>
+
+          {/* Unique Mobile 3D Stacked Swipe Deck */}
+          <MobileCardDeck
+            items={industries}
+            getLabel={(ind) => ind.shortLabel}
+            getAccent={(ind) => ind.accent}
+            renderCard={(ind) => renderIndustryInner(ind, true)}
+          />
+        </ScrollSkeletonGuard>
       </div>
     </section>
   )
@@ -284,26 +303,31 @@ export function Industries({ onRequestQuote }) {
 
 export function Portfolio({ projects, onRequestQuote }) {
   return (
-    <section id="portfolio" className={`fade-full ${sectionBase}`}>
+    <section id="portfolio" aria-labelledby="portfolio-heading" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <Label no="03">Portfolio</Label>
-        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <h2 className="text-[clamp(1.65rem,3vw,2.55rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
-              Real work. <span className="text-white/55">Live projects.</span>
-            </h2>
-            <p className="mt-2.5 max-w-lg text-[15px] text-white/65">
-              Pick any book from the shelf to inspect the build details or launch the live demo directly.
-            </p>
+        <ScrollSkeletonGuard>
+          <Label no="03">Portfolio</Label>
+          <div className="mb-6 flex flex-col justify-between gap-4 md:mb-8 md:flex-row md:items-end">
+            <div>
+              <h2
+                id="portfolio-heading"
+                className="text-[clamp(1.6rem,3vw,2.55rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white"
+              >
+                Real work. <span className="text-white/55">Live projects.</span>
+              </h2>
+              <p className="mt-2 max-w-lg text-[14.5px] text-white/65 sm:text-[15px]">
+                Pick any book from the shelf to inspect the build details or launch the live demo directly.
+              </p>
+            </div>
+            <span className="inline-flex self-start items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 md:self-auto">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              Live Production Projects
+            </span>
           </div>
-          <span className="inline-flex self-start items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 md:self-auto">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Live Production Projects
-          </span>
-        </div>
 
-        {/* Signature 3D Glass Shelf Portfolio */}
-        <BookShowcase projects={projects} onRequestQuote={onRequestQuote} />
+          {/* Signature 3D Glass Shelf Portfolio */}
+          <BookShowcase projects={projects} onRequestQuote={onRequestQuote} />
+        </ScrollSkeletonGuard>
       </div>
     </section>
   )
@@ -313,8 +337,10 @@ export function Process({ onRequestQuote }) {
   return (
     <section id="process" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <Label no="04">Project Builder</Label>
-        <ProcessAndPackages onRequestQuote={onRequestQuote} />
+        <ScrollSkeletonGuard>
+          <Label no="04">Project Builder</Label>
+          <ProcessAndPackages onRequestQuote={onRequestQuote} />
+        </ScrollSkeletonGuard>
       </div>
     </section>
   )
@@ -322,10 +348,12 @@ export function Process({ onRequestQuote }) {
 
 export function About() {
   return (
-    <section id="about" className={`fade-full ${sectionBase}`}>
+    <section id="about" aria-labelledby="about-heading" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <Label no="05">About Us</Label>
-        <AboutStudio aboutContent={aboutContent} teamMembers={teamMembers} />
+        <ScrollSkeletonGuard>
+          <Label no="05">About Us</Label>
+          <AboutStudio aboutContent={aboutContent} teamMembers={teamMembers} />
+        </ScrollSkeletonGuard>
       </div>
     </section>
   )
@@ -335,12 +363,16 @@ export function FAQ() {
   const [openIdx, setOpenIdx] = useState(0)
 
   return (
-    <section id="faq" className={`fade-full ${sectionBase}`}>
+    <section id="faq" aria-labelledby="faq-heading" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full min-w-0 max-w-4xl">
-        <Label no="06">FAQ</Label>
-        <h2 className="mb-7 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
-          Common questions.
-        </h2>
+        <ScrollSkeletonGuard>
+          <Label no="06">FAQ</Label>
+          <h2
+            id="faq-heading"
+            className="mb-6 text-[clamp(1.6rem,3vw,2.35rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white sm:mb-7"
+          >
+            Common questions.
+          </h2>
 
         <div className="divide-y divide-white/10 rounded-3xl border border-white/12 bg-[#070b18]/85 px-5 py-1 backdrop-blur-2xl sm:px-8">
           {faqs.map((item, idx) => {
@@ -373,6 +405,7 @@ export function FAQ() {
             )
           })}
         </div>
+        </ScrollSkeletonGuard>
       </div>
     </section>
   )

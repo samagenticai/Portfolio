@@ -84,13 +84,15 @@ function ServiceCardBody({ svc, onRequestQuote, compact = false }) {
   const meta = SERVICE_META[svc.id] || { tag: 'Studio Service' }
 
   return (
-    <div className={`relative z-10 flex h-full flex-col justify-between ${compact ? 'p-4 sm:p-5' : 'p-6'}`}>
+    <div className={`relative z-10 flex h-full flex-col justify-between ${compact ? 'p-4' : 'p-6'}`}>
       <div>
         {/* Top Row: Bespoke Icon Emblem + Pace Pill + Subtle Watermark Code */}
-        <div className="mb-4 flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
+        <div className={`flex items-start justify-between gap-3 ${compact ? 'mb-3' : 'mb-4'}`}>
+          <div className="flex items-center gap-2.5">
             <span
-              className="relative grid h-11 w-11 shrink-0 place-content-center rounded-2xl border transition-transform duration-300 group-hover:scale-105"
+              className={`relative grid shrink-0 place-content-center border transition-transform duration-300 group-hover:scale-105 ${
+                compact ? 'h-9 w-9 rounded-xl' : 'h-11 w-11 rounded-2xl'
+              }`}
               style={{
                 borderColor: `${svc.accent}38`,
                 backgroundColor: `${svc.accent}14`,
@@ -98,7 +100,7 @@ function ServiceCardBody({ svc, onRequestQuote, compact = false }) {
                 boxShadow: `0 8px 24px ${svc.accent}18`,
               }}
             >
-              <ServiceIcon id={svc.id} className="h-[19px] w-[19px]" />
+              <ServiceIcon id={svc.id} className={compact ? 'h-4 w-4' : 'h-[19px] w-[19px]'} />
             </span>
 
             <div>
@@ -117,7 +119,9 @@ function ServiceCardBody({ svc, onRequestQuote, compact = false }) {
           </div>
 
           <span
-            className="select-none text-2xl font-bold leading-none tracking-[-0.04em] tabular-nums transition-colors duration-300"
+            className={`select-none font-bold leading-none tracking-[-0.04em] tabular-nums transition-colors duration-300 ${
+              compact ? 'text-xl' : 'text-2xl'
+            }`}
             style={{ color: `${svc.accent}30` }}
             aria-hidden="true"
           >
@@ -126,19 +130,21 @@ function ServiceCardBody({ svc, onRequestQuote, compact = false }) {
         </div>
 
         {/* Title & Summary */}
-        <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-white sm:text-[18px]">
+        <h3 className={`font-semibold leading-snug tracking-[-0.02em] text-white ${compact ? 'text-[16px]' : 'text-[17px] sm:text-[18px]'}`}>
           {svc.title}
         </h3>
-        <p className="mt-1.5 text-[13.5px] leading-[1.6] text-white/62 sm:text-[14px]">
+        <p className={`mt-1 leading-[1.55] text-white/62 ${compact ? 'text-[13px]' : 'text-[13.5px] sm:text-[14px]'}`}>
           {svc.description}
         </p>
 
         {/* Structured Micro-Deliverable List */}
-        <ul className="mt-4 space-y-2 border-t border-white/[0.08] pt-4">
+        <ul className={`border-t border-white/[0.08] ${compact ? 'mt-3 space-y-1.5 pt-3' : 'mt-4 space-y-2 pt-4'}`}>
           {svc.items.map((point) => (
             <li
               key={point}
-              className="flex items-center gap-2.5 rounded-xl border border-white/[0.05] bg-white/[0.02] px-3 py-2 text-[13px] leading-snug text-white/82 transition-colors duration-200 group-hover:border-white/[0.09] group-hover:bg-white/[0.035]"
+              className={`flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] leading-snug text-white/82 transition-colors duration-200 group-hover:border-white/[0.09] group-hover:bg-white/[0.035] ${
+                compact ? 'px-2.5 py-1.5 text-[12.5px]' : 'px-3 py-2 text-[13px]'
+              }`}
             >
               <span
                 className="grid h-4 w-4 shrink-0 place-content-center rounded-full text-[10px] font-bold"
@@ -157,11 +163,13 @@ function ServiceCardBody({ svc, onRequestQuote, compact = false }) {
       </div>
 
       {/* Interactive Footer Action Strip */}
-      <div className="mt-5 pt-1">
+      <div className={compact ? 'mt-3.5' : 'mt-5 pt-1'}>
         <button
           type="button"
           onClick={() => onRequestQuote?.({ service: svc.title })}
-          className="group/btn flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-white/[0.09] bg-white/[0.03] px-4 py-2.5 text-left text-[13px] font-semibold text-white/90 transition-[border-color,background-color,color] duration-200 active:scale-[0.99] hover:border-white/25 hover:bg-white/[0.07] hover:text-white"
+          className={`group/btn flex w-full items-center justify-between gap-2 rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 text-left font-semibold text-white/90 transition-[border-color,background-color,color] duration-200 active:scale-[0.99] hover:border-white/25 hover:bg-white/[0.07] hover:text-white ${
+            compact ? 'min-h-[40px] py-2 text-[12.5px]' : 'min-h-[44px] py-2.5 text-[13px]'
+          }`}
         >
           <span>Get a quote</span>
           <span

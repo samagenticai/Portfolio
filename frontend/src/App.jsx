@@ -6,6 +6,7 @@ import { brand, projects as fallbackProjects } from './data.js'
 import Experience from './components/Experience.jsx'
 import BackToTop from './components/BackToTop.jsx'
 import Footer from './components/Footer.jsx'
+import ScrollSkeletonGuard from './components/ScrollSkeletonGuard.jsx'
 import { About, Contact, FAQ, Hero, Industries, Portfolio, Process, Services } from './components/Sections.jsx'
 import { initScroll, pauseScroll, resumeScroll, scrollToId } from './lib/scroll.js'
 
@@ -72,6 +73,7 @@ export default function App() {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true })
     const ctx = gsap.context(() => {
       ALL_SECTIONS.forEach((id) => {
         if (!document.getElementById(id)) return
@@ -109,7 +111,12 @@ export default function App() {
             duration: 0.65,
             delay: Math.min(i * 0.02, 0.1),
             ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+              fastScrollEnd: true,
+            },
           }),
         )
       }
@@ -132,11 +139,13 @@ export default function App() {
     <>
       <Experience />
 
-      <nav
-        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 border-none px-4 py-3.5 transition-[background-color,backdrop-filter] duration-300 sm:px-5 md:px-12 lg:px-16 ${scrolled || menu ? 'nav-glass' : 'bg-[#05060f]/0'
-          }`}
-        style={{ paddingTop: 'max(0.85rem, env(safe-area-inset-top))' }}
-      >
+      <header>
+        <nav
+          aria-label="Primary navigation"
+          className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 border-none px-4 py-3.5 transition-[background-color,backdrop-filter] duration-300 sm:px-5 md:px-12 lg:px-16 ${scrolled || menu ? 'nav-glass' : 'bg-[#05060f]/0'
+            }`}
+          style={{ paddingTop: 'max(0.85rem, env(safe-area-inset-top))' }}
+        >
         <button
           onClick={() => go('hero')}
           className="group flex items-center gap-2.5 text-left text-sm font-semibold tracking-tight"
@@ -189,6 +198,7 @@ export default function App() {
           </button>
         </div>
       </nav>
+      </header>
 
       {/* Mobile & Tablet Navigation Drawer */}
       <div
@@ -236,7 +246,9 @@ export default function App() {
         <Process onRequestQuote={handleRequestQuote} />
         <About />
         <FAQ />
-        <Contact inquiryPreset={inquiryPreset} />
+        <ScrollSkeletonGuard variant="form">
+          <Contact inquiryPreset={inquiryPreset} />
+        </ScrollSkeletonGuard>
         <Footer />
       </main>
 

@@ -2,13 +2,6 @@ import { useState } from 'react'
 import { brand } from '../data.js'
 import { hasRemoteContactApi, sendMessage } from '../api.js'
 
-const BUSINESS_TYPES = [
-  { value: 'Clinic / Healthcare', short: 'Clinic' },
-  { value: 'Restaurant / Café', short: 'Restaurant' },
-  { value: 'Small / Medium Business', short: 'Business' },
-  { value: 'Other', short: 'Other' },
-]
-
 const SERVICES_REQUIRED = [
   { value: 'Website Development', short: 'Website Dev' },
   { value: 'Graphic Design & Branding', short: 'Design & Brand' },
@@ -107,12 +100,11 @@ function ArrowUpRight({ className = 'h-3.5 w-3.5' }) {
   )
 }
 
-function buildDirectLinks({ name, businessName, email, phone, businessType, service, message }) {
+function buildDirectLinks({ name, businessName, email, phone, service, message }) {
   const lines = [
     'Hello Syed Ahmad Digital Solutions,',
     name.trim() ? `Name: ${name.trim()}` : null,
     businessName.trim() ? `Business: ${businessName.trim()}` : null,
-    `Business Type: ${businessType}`,
     `Service Needed: ${service}`,
     email.trim() ? `Email: ${email.trim()}` : null,
     phone.trim() ? `Phone: ${phone.trim()}` : null,
@@ -137,7 +129,6 @@ export default function Contact({ inquiryPreset = null }) {
     message: '',
     website: '',
   })
-  const [businessType, setBusinessType] = useState('Clinic / Healthcare')
   const [service, setService] = useState('Website Development')
   const [lastPresetTs, setLastPresetTs] = useState(null)
   const [status, setStatus] = useState({ s: 'idle', msg: '', links: null })
@@ -147,9 +138,6 @@ export default function Contact({ inquiryPreset = null }) {
     if (inquiryPreset.service && SERVICES_REQUIRED.some((item) => item.value === inquiryPreset.service)) {
       setService(inquiryPreset.service)
     }
-    if (inquiryPreset.businessType && BUSINESS_TYPES.some((item) => item.value === inquiryPreset.businessType)) {
-      setBusinessType(inquiryPreset.businessType)
-    }
     if (status.s === 'ok') {
       setStatus({ s: 'idle', msg: '', links: null })
     }
@@ -157,7 +145,6 @@ export default function Contact({ inquiryPreset = null }) {
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
-  const activeBusinessLabel = BUSINESS_TYPES.find((item) => item.value === businessType)?.short || businessType
   const activeServiceLabel = SERVICES_REQUIRED.find((item) => item.value === service)?.short || service
   const blueprint = SERVICE_BLUEPRINTS[service] || SERVICE_BLUEPRINTS['Website Development']
 
@@ -170,12 +157,12 @@ export default function Contact({ inquiryPreset = null }) {
 
   const hasDraftInput = Boolean(form.name.trim() || form.businessName.trim() || form.message.trim())
   const quickWhatsappHref = hasDraftInput
-    ? buildDirectLinks({ ...form, businessType, service }).whatsappUrl
+    ? buildDirectLinks({ ...form, service }).whatsappUrl
     : brand.whatsappHref
 
   const submit = async (e) => {
     e.preventDefault()
-    const links = buildDirectLinks({ ...form, businessType, service })
+    const links = buildDirectLinks({ ...form, service })
 
     if (!hasRemoteContactApi) {
       window.open(links.whatsappUrl, '_blank', 'noopener,noreferrer')
@@ -192,7 +179,6 @@ export default function Contact({ inquiryPreset = null }) {
 
     const metaParts = [
       form.businessName.trim() ? `Business: ${form.businessName.trim()}` : null,
-      `Type: ${businessType}`,
       `Service: ${service}`,
       form.phone.trim() ? `Phone: ${form.phone.trim()}` : null,
     ].filter(Boolean)
@@ -205,7 +191,6 @@ export default function Contact({ inquiryPreset = null }) {
         email: form.email,
         businessName: form.businessName,
         phone: form.phone,
-        businessType,
         service,
         message: composedMessage,
         website: form.website,
@@ -389,32 +374,6 @@ export default function Contact({ inquiryPreset = null }) {
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
-                    </div>
-                  </div>
-
-                  {/* Business Type Segmented Control */}
-                  <div>
-                    <span className="mb-2 block text-[12px] font-medium text-white/65 sm:text-[11.5px]">
-                      Business Type
-                    </span>
-                    <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-white/[0.08] bg-[#040712]/70 p-1 sm:grid-cols-4 sm:gap-1">
-                      {BUSINESS_TYPES.map((item) => {
-                        const active = businessType === item.value
-                        return (
-                          <button
-                            key={item.value}
-                            type="button"
-                            onClick={() => setBusinessType(item.value)}
-                            className={`min-h-[40px] rounded-lg px-3 py-2 text-xs font-medium transition-colors duration-200 sm:min-h-0 ${
-                              active
-                                ? 'bg-white font-semibold text-[#05060f] shadow-sm'
-                                : 'text-white/60 hover:bg-white/[0.04] hover:text-white'
-                            }`}
-                          >
-                            {item.short}
-                          </button>
-                        )
-                      })}
                     </div>
                   </div>
 
@@ -635,14 +594,19 @@ export default function Contact({ inquiryPreset = null }) {
 
                 {/* Live Dynamic Selection Summary */}
                 <div
-                  key={`${businessType}-${service}`}
+                  key={service}
                   className="hero-fade mt-3.5 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="min-w-0 text-[13px] font-semibold text-white">
-                      {form.businessName.trim() || activeBusinessLabel}{' '}
-                      <span className="text-white/35">·</span>{' '}
-                      <span className="text-cyan-300">{activeServiceLabel}</span>
+                      {form.businessName.trim() ? (
+                        <>
+                          {form.businessName.trim()} <span className="text-white/35">·</span>{' '}
+                          <span className="text-cyan-300">{activeServiceLabel}</span>
+                        </>
+                      ) : (
+                        <span className="text-cyan-300">{service}</span>
+                      )}
                     </span>
                     <span className="shrink-0 rounded-md bg-cyan-300/10 px-2 py-0.5 text-[11px] font-medium text-cyan-200">
                       {blueprint.timeline}

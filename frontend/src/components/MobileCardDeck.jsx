@@ -62,10 +62,10 @@ export default function MobileCardDeck({ items = [], renderCard, getLabel, accen
   })).reverse()
 
   return (
-    <div className="md:hidden">
+    <div className="w-full min-w-0 overflow-x-clip md:hidden">
       {/* Compact quick-select pill bar */}
       {getLabel && (
-        <div className="mb-4 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mb-4 flex max-w-full items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {items.map((item, i) => {
             const active = i === safeIndex
             return (
@@ -88,7 +88,7 @@ export default function MobileCardDeck({ items = [], renderCard, getLabel, accen
 
       {/* 3D Stacked Card Stage */}
       <div
-        className="relative select-none pt-1 pb-7"
+        className="relative select-none overflow-hidden px-1 pt-1 pb-7"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}

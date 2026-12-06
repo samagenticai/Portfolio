@@ -3,7 +3,6 @@ import { brand, footerData } from '../data.js'
 import { scrollToId } from '../lib/scroll.js'
 
 export default function Footer() {
-  const [copied, setCopied] = useState(false)
   const [localTime, setLocalTime] = useState('')
 
   useEffect(() => {
@@ -25,20 +24,10 @@ export default function Footer() {
     return () => clearInterval(timer)
   }, [])
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(brand.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2200)
-    } catch {
-      // ignore clipboard errors
-    }
-  }
-
   return (
     <footer
       id="footer"
-      className="pe relative z-20 border-t border-white/10 bg-[#04060e]/95 px-5 pt-16 pb-12 text-white backdrop-blur-2xl sm:px-8 md:px-16 lg:px-20"
+      className="pe relative z-20 overflow-x-clip border-t border-white/10 bg-[#04060e]/95 px-4 pt-14 pb-12 text-white backdrop-blur-2xl sm:px-8 sm:pt-16 md:px-16 lg:px-20"
     >
       <div className="mx-auto max-w-6xl">
         {/* Multi-column footer matching PDF Page 11 */}
@@ -121,9 +110,9 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${brand.email}`}
-                  className="break-all font-mono text-xs text-white/80 transition hover:text-cyan-300"
+                  className="font-mono text-xs text-white/80 transition hover:text-cyan-300"
                 >
-                  {brand.email}
+                  Email ↗
                 </a>
               </li>
               <li>
@@ -133,16 +122,8 @@ export default function Footer() {
                   rel="noreferrer"
                   className="font-mono text-xs text-emerald-300 transition hover:text-emerald-200"
                 >
-                  WhatsApp: {brand.whatsappNumber} ↗
+                  WhatsApp ↗
                 </a>
-              </li>
-              <li className="pt-1">
-                <button
-                  onClick={copyEmail}
-                  className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] text-white/80 transition hover:border-cyan-300/50 hover:text-cyan-200"
-                >
-                  {copied ? '✓ Email Copied' : 'Copy Email'}
-                </button>
               </li>
             </ul>
           </div>

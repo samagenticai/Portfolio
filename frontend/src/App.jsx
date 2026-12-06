@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { fetchProjects } from './api.js'
 import { brand, projects as fallbackProjects } from './data.js'
 import Experience from './components/Experience.jsx'
+import BackToTop from './components/BackToTop.jsx'
 import Footer from './components/Footer.jsx'
 import { About, Contact, FAQ, Hero, Industries, Portfolio, Process, Services } from './components/Sections.jsx'
 import { initScroll, pauseScroll, resumeScroll, scrollToId } from './lib/scroll.js'
@@ -132,7 +133,7 @@ export default function App() {
       <Experience />
 
       <nav
-        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 border-none px-5 py-3.5 transition-[background-color,backdrop-filter] duration-300 md:px-12 lg:px-16 ${scrolled || menu ? 'nav-glass' : 'bg-[#05060f]/0'
+        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 border-none px-4 py-3.5 transition-[background-color,backdrop-filter] duration-300 sm:px-5 md:px-12 lg:px-16 ${scrolled || menu ? 'nav-glass' : 'bg-[#05060f]/0'
           }`}
         style={{ paddingTop: 'max(0.85rem, env(safe-area-inset-top))' }}
       >
@@ -225,7 +226,7 @@ export default function App() {
         </div>
       </div>
 
-      <main className="pointer-events-none relative z-10">
+      <main className="pointer-events-none relative z-10 w-full overflow-x-clip">
         <Hero onRequestQuote={handleRequestQuote} />
         <Services onRequestQuote={handleRequestQuote} />
         <Industries onRequestQuote={handleRequestQuote} />
@@ -236,6 +237,8 @@ export default function App() {
         <Contact inquiryPreset={inquiryPreset} />
         <Footer />
       </main>
+
+      <BackToTop hidden={menu} />
     </>
   )
 }

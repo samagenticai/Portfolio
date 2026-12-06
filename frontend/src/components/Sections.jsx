@@ -32,7 +32,7 @@ function Label({ no, children }) {
   )
 }
 
-const sectionBase = 'relative flex items-center px-5 py-16 sm:px-8 md:px-16 md:py-24 lg:px-20'
+const sectionBase = 'relative flex items-center overflow-x-clip px-4 py-14 sm:px-8 sm:py-16 md:px-16 md:py-24 lg:px-20'
 
 const AUTO_MS = 6500
 
@@ -90,11 +90,11 @@ export function Hero({ onRequestQuote }) {
   return (
     <section
       id="hero"
-      className="fade-left relative px-5 pb-14 pt-24 sm:px-8 sm:pt-28 md:px-14 md:pt-32 lg:px-16"
+      className="fade-left relative overflow-x-clip px-4 pb-14 pt-24 sm:px-8 sm:pt-28 md:px-14 md:pt-32 lg:px-16"
     >
       <div className="mx-auto flex min-h-[78svh] w-full max-w-7xl flex-col justify-center">
         <div className="flex items-end justify-between gap-8">
-          <div ref={root} className="pe w-full max-w-2xl">
+          <div ref={root} className="pe w-full min-w-0 max-w-2xl">
           <h1
             data-hero="title"
             className="text-[clamp(2.05rem,4.1vw,3.45rem)] font-semibold leading-[1.12] tracking-[-0.032em] text-white"
@@ -194,7 +194,7 @@ export function Hero({ onRequestQuote }) {
   )
 }
 
-export function Services({ onRequestQuote }) {
+export function Services({ onRequestQuote }) { 
   const renderServiceInner = (svc) => (
     <div className="flex h-full flex-col justify-between p-6">
       <div>
@@ -235,7 +235,7 @@ export function Services({ onRequestQuote }) {
 
   return (
     <section id="services" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full max-w-6xl">
+      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
         <Label no="01">Services</Label>
         <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
           <div>
@@ -336,7 +336,7 @@ export function Industries({ onRequestQuote }) {
 
   return (
     <section id="industries" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full max-w-6xl">
+      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
         <Label no="02">Industries</Label>
         <div className="mb-8 max-w-2xl md:mb-10">
           <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
@@ -379,7 +379,7 @@ export function Industries({ onRequestQuote }) {
 export function Portfolio({ projects, onRequestQuote }) {
   return (
     <section id="portfolio" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full max-w-6xl">
+      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
         <Label no="03">Portfolio</Label>
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -452,25 +452,25 @@ export function Process({ onRequestQuote }) {
 
   return (
     <section id="process" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full max-w-6xl">
+      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
         <Label no="04">Process &amp; Packages</Label>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left: 5 Simple Process Steps */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <h2 className="mb-7 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
               How we work.
             </h2>
 
             <ol className="relative pl-7">
-              <span className="absolute left-0 top-1.5 h-[calc(100%-0.75rem)] w-px bg-white/10" />
+              <span className="absolute left-[5px] top-1.5 h-[calc(100%-0.75rem)] w-px bg-white/10" />
               <span
                 ref={line}
-                className="absolute left-0 top-1.5 h-[calc(100%-0.75rem)] w-px origin-top bg-cyan-300"
+                className="absolute left-[5px] top-1.5 h-[calc(100%-0.75rem)] w-px origin-top bg-cyan-300"
               />
               {processSteps.map((step) => (
                 <li key={step.no} data-reveal className="relative pb-6 last:pb-0">
-                  <span className="absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-cyan-300 bg-[#05060f]" />
+                  <span className="absolute -left-[28px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-cyan-300 bg-[#05060f]" />
                   <p className="text-sm font-bold text-white">
                     <span className="mr-2 font-mono text-xs text-cyan-300">{step.no}</span>
                     {step.title}
@@ -482,7 +482,7 @@ export function Process({ onRequestQuote }) {
           </div>
 
           {/* Right: 4 Packages */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h3 className="text-2xl font-bold tracking-tight text-white">Packages</h3>
@@ -548,10 +548,10 @@ export function About() {
 
   return (
     <section id="about" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full max-w-6xl space-y-10">
+      <div className="pe mx-auto w-full min-w-0 max-w-6xl space-y-10">
         {/* Clean About + Mission */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Label no="05">About Us</Label>
             <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
               {aboutContent.headingLead}{' '}
@@ -562,7 +562,7 @@ export function About() {
             </p>
           </div>
 
-          <div data-reveal className="lg:col-span-5">
+          <div data-reveal className="min-w-0 lg:col-span-5">
             <div className="rounded-2xl border border-cyan-300/25 bg-[#070b18]/85 p-6 backdrop-blur-xl">
               <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
                 Our Mission
@@ -621,7 +621,7 @@ export function FAQ() {
 
   return (
     <section id="faq" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full max-w-4xl">
+      <div className="pe mx-auto w-full min-w-0 max-w-4xl">
         <Label no="06">FAQ</Label>
         <h2 className="mb-7 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
           Common questions.

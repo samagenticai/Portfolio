@@ -236,9 +236,9 @@ function MobileBookCoverFlow({ projects, activeIdx, onChangeIdx, onOpenVolume })
   ]
 
   return (
-    <div className="md:hidden">
+    <div className="w-full min-w-0 overflow-x-clip md:hidden">
       {/* Quick Volume Pills */}
-      <div className="mb-4 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="mb-4 flex max-w-full items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {projects.map((p, i) => {
           const active = i === activeIdx
           return (
@@ -294,10 +294,10 @@ function MobileBookCoverFlow({ projects, activeIdx, onChangeIdx, onOpenVolume })
             const hue = book?.hue ?? 200
             const accent = `hsl(${hue}, 88%, 65%)`
             const isCenter = pos === 0
-            const baseX = pos * 114
+            const baseX = pos * 92
             const x = baseX + (isCenter ? dragX : dragX * 0.35)
             const rotY = pos === -1 ? 30 : pos === 1 ? -30 : dragX * 0.12
-            const scale = isCenter ? 1 : 0.78
+            const scale = isCenter ? 1 : 0.76
             const opacity = isCenter ? 1 : 0.45
 
             return (
@@ -312,8 +312,8 @@ function MobileBookCoverFlow({ projects, activeIdx, onChangeIdx, onOpenVolume })
                   dragging ? '' : 'transition-all duration-350 ease-out'
                 }`}
                 style={{
-                  width: '208px',
-                  height: '274px',
+                  width: 'min(206px, 64vw)',
+                  height: '272px',
                   zIndex: isCenter ? 30 : 10,
                   transform: `translate3d(${x}px, 0, ${isCenter ? 20 : -40}px) rotateY(${rotY}deg) scale(${scale})`,
                   opacity,

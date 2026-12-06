@@ -73,7 +73,7 @@ export default function Experience() {
 
   return (
     <>
-      <canvas ref={canvasRef} className="fixed inset-0 z-0 h-screen w-screen" aria-hidden="true" />
+      <canvas ref={canvasRef} className="fixed inset-0 z-0 h-full w-full" aria-hidden="true" />
       <div
         ref={tipRef}
         className="pointer-events-none fixed left-0 top-0 z-50 hidden rounded-full border border-white/15 bg-black/70 px-3 py-1 font-mono text-xs text-white opacity-0 backdrop-blur transition-opacity duration-200 md:block"

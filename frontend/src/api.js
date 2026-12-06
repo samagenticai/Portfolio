@@ -1,6 +1,8 @@
 const API = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
 const FORMSPREE_URL = (import.meta.env.VITE_FORMSPREE_URL ?? '').trim()
 
+export const hasRemoteContactApi = Boolean(FORMSPREE_URL || API)
+
 /* Fetches projects from the live API when configured; falls back cleanly to bundled live projects. */
 export async function fetchProjects(fallback) {
   if (!API) return fallback

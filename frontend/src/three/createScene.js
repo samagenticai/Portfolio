@@ -888,8 +888,8 @@ export function createScene(canvas, { onHover, onSelect, onQuip, quips = [], pho
   let blinkT = 0
 
   const resize = () => {
-    const w = window.innerWidth
-    const h = window.innerHeight
+    const w = canvas.clientWidth || window.innerWidth
+    const h = canvas.clientHeight || window.innerHeight
     renderer.setSize(w, h, false)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, w < 768 ? 1.0 : 1.25))
     composer.setSize(w, h)

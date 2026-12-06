@@ -4,6 +4,7 @@ export const brand = {
   name: 'Syed Ahmad Digital Solutions',
   shortName: 'Syed Ahmad',
   monogram: 'SA',
+  logo: '/sa-logo.png',
   tagline: 'Websites, design and digital marketing for growing businesses.',
   website: 'https://syedadmad.site',
   domain: 'syedadmad.site',

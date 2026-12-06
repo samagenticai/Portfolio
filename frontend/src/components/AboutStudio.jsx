@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { brand } from '../data.js'
 import { scrollToId } from '../lib/scroll.js'
 
 const PRINCIPLES = [
@@ -146,8 +147,12 @@ function FounderPassCard() {
 
         {/* Founder Identity Header */}
         <div className="relative z-10 flex items-center gap-4">
-          <div className="relative grid h-16 w-16 shrink-0 place-content-center rounded-2xl border border-cyan-300/40 bg-gradient-to-br from-cyan-300/25 via-teal-300/10 to-[#040712] shadow-[0_10px_28px_rgba(103,232,249,0.2)]">
-            <span className="text-xl font-bold tracking-[-0.04em] text-white">SA</span>
+          <div className="relative grid h-16 w-16 shrink-0 place-content-center rounded-2xl border border-cyan-300/35 bg-gradient-to-br from-cyan-300/18 via-teal-300/8 to-[#040712] shadow-[0_10px_28px_rgba(103,232,249,0.2)]">
+            <img
+              src={brand.logo}
+              alt={brand.name}
+              className="h-12 w-12 object-contain drop-shadow-[0_0_12px_rgba(103,232,249,0.45)]"
+            />
             <span
               className="absolute -right-1 -bottom-1 grid h-5 w-5 place-content-center rounded-full border border-[#070b18] bg-cyan-300 text-[10px] font-bold text-[#05060f]"
               aria-hidden="true"

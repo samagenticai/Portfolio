@@ -120,11 +120,13 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => scrollToId('hero')}
-              className="mb-4 inline-flex items-center gap-3 text-left"
+              className="group mb-4 inline-flex items-center gap-3 text-left"
             >
-              <span className="grid h-9 w-9 shrink-0 place-content-center rounded-full bg-white text-xs font-bold text-[#05060f] shadow-[0_6px_20px_rgba(255,255,255,0.16)]">
-                {brand.monogram}
-              </span>
+              <img
+                src={brand.logo}
+                alt={brand.name}
+                className="h-11 w-11 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(103,232,249,0.35)] transition-transform duration-200 group-hover:scale-105"
+              />
               <span className="leading-tight">
                 <span className="block text-[15px] font-semibold tracking-[-0.015em] text-white">
                   {brand.shortName}

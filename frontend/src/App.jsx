@@ -139,12 +139,14 @@ export default function App() {
       >
         <button
           onClick={() => go('hero')}
-          className="flex items-center gap-2.5 text-left text-sm font-semibold tracking-tight"
+          className="group flex items-center gap-2.5 text-left text-sm font-semibold tracking-tight"
           aria-label="Back to home"
         >
-          <span className="grid h-8 w-8 shrink-0 place-content-center rounded-full bg-white text-[12px] font-bold text-black">
-            {brand.monogram}
-          </span>
+          <img
+            src={brand.logo}
+            alt={brand.name}
+            className="h-10 w-10 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(103,232,249,0.35)] transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11"
+          />
           <span className="hidden leading-tight sm:block">
             <span className="block text-sm font-semibold text-white">{brand.shortName}</span>
             <span className="block text-[9.5px] font-semibold uppercase tracking-[0.14em] text-cyan-300/85">

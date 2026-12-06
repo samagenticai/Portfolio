@@ -13,7 +13,7 @@ const app = express()
 const {
   PORT = 5000,
   MONGO_URI,
-  CLIENT_ORIGIN = 'https://syedadmad.site,https://www.syedadmad.site',
+  CLIENT_ORIGIN = 'https://syedahmad.site,https://www.syedahmad.site',
 } = process.env
 
 const allowedOrigins = CLIENT_ORIGIN.split(',')

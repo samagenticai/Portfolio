@@ -14,7 +14,6 @@ import {
 import { scrollToId } from '../lib/scroll.js'
 import BookShowcase from './Book3D.jsx'
 import HeroShowcaseRail from './HeroShowcaseRail.jsx'
-import HeroStudioDock from './HeroStudioDock.jsx'
 import MobileCardDeck from './MobileCardDeck.jsx'
 import ServiceCards from './ServiceCards.jsx'
 export { default as Contact } from './Contact.jsx'
@@ -94,7 +93,7 @@ export function Hero({ onRequestQuote }) {
       className="fade-left relative overflow-x-clip px-4 pb-12 pt-24 sm:px-8 sm:pt-28 md:px-14 md:pt-32 lg:px-16"
     >
       <div className="mx-auto flex min-h-[80svh] w-full max-w-7xl flex-col justify-center">
-        <div className="flex items-end justify-between gap-8">
+        <div className="flex items-center justify-between gap-8">
           <div ref={root} className="pe w-full min-w-0 max-w-[560px]">
             <p
               data-hero="eyebrow"
@@ -167,9 +166,6 @@ export function Hero({ onRequestQuote }) {
             onRequestQuote={onRequestQuote}
           />
         </div>
-
-        {/* Slim Executive 4-Pillar Capabilities Strip */}
-        <HeroStudioDock />
       </div>
     </section>
   )

@@ -1,4 +1,4 @@
-// ✏️ Update your verified business contact details here before launching on syedadmad.site
+// ✏️ Update your verified business contact details here before launching on syedahmad.site
 
 export const brand = {
   name: 'Syed Ahmad Digital Solutions',
@@ -6,12 +6,12 @@ export const brand = {
   monogram: 'SA',
   logo: '/sa-logo.png',
   tagline: 'Websites, design and digital marketing for growing businesses.',
-  website: 'https://syedadmad.site',
-  domain: 'syedadmad.site',
+  website: 'https://syedahmad.site',
+  domain: 'syedahmad.site',
   email: 'syedahmadmohayyudin@gmail.com',
   whatsappNumber: '+92 323 6177455',
   whatsappHref: 'https://wa.me/923236177455',
-  location: 'Pakistan · Remote Worldwide',
+  location: 'Multan, Punjab, Pakistan · Remote Worldwide',
   workingHours: 'Mon to Sat, 9 AM to 7 PM PKT',
   photo: '',
   socials: [
@@ -362,10 +362,10 @@ export const aboutContent = {
 export const teamMembers = [
   {
     shortLabel: 'Founder',
-    name: 'Syed Ahmad',
-    role: 'Founder & Website Developer',
+    name: 'Syed Ahmad Mohayyudin',
+    role: 'Founder & MERN Stack Developer',
     type: 'Founder',
-    bio: 'Builds clear, responsive websites and leads client communication, planning and delivery.',
+    bio: 'MERN Stack Developer — builds clear, responsive websites and leads client communication, planning and delivery.',
   },
   {
     shortLabel: 'Design',

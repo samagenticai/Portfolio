@@ -26,7 +26,7 @@ function Label({ no, children }) {
       data-reveal
       className="mb-3.5 inline-flex items-center gap-2 text-xs font-medium text-white/55"
     >
-      <span className="font-mono text-[11px] text-cyan-300/90">{no}</span>
+      <span className="font-semibold tabular-nums text-cyan-300/90">{no}</span>
       <span className="text-white/25">/</span>
       <span>{children}</span>
     </p>
@@ -355,7 +355,7 @@ export function FAQ() {
                 >
                   <span className="text-sm font-semibold text-white sm:text-base">{item.q}</span>
                   <span
-                    className={`grid h-7 w-7 shrink-0 place-content-center rounded-full border border-white/15 font-mono text-sm text-cyan-300 transition-transform duration-200 ${isOpen ? 'rotate-45 border-cyan-300/60 bg-cyan-300/15' : ''
+                    className={`grid h-7 w-7 shrink-0 place-content-center rounded-full border border-white/15 text-sm font-semibold text-cyan-300 transition-transform duration-200 ${isOpen ? 'rotate-45 border-cyan-300/60 bg-cyan-300/15' : ''
                       }`}
                   >
                     +

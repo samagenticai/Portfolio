@@ -389,7 +389,7 @@ export function createScene(canvas, { onHover, onSelect, onQuip, quips = [], pho
     })
     ctx.fillStyle = '#090d1a'
     ctx.fillRect(92, 9, 280, 20)
-    ctx.font = '600 13px "JetBrains Mono", monospace'
+    ctx.font = '600 13px "Inter", sans-serif'
     ctx.fillStyle = th.accent
     ctx.fillText(th.url, 106, 23)
 
@@ -433,7 +433,7 @@ export function createScene(canvas, { onHover, onSelect, onQuip, quips = [], pho
 
     if (modeName === 'clinic') {
       // Clinic live appointment pulse wave
-      ctx.font = '600 12px "JetBrains Mono", monospace'
+      ctx.font = '600 12px "Inter", sans-serif'
       ctx.fillStyle = th.accent
       ctx.fillText('APPOINTMENTS LIVE', 410, 102)
       ctx.strokeStyle = th.accent
@@ -452,7 +452,7 @@ export function createScene(canvas, { onHover, onSelect, onQuip, quips = [], pho
       ctx.fillText('Mobile-ready booking UI', 410, 276)
     } else if (modeName === 'restaurant') {
       // Restaurant featured dish spotlight card
-      ctx.font = '600 12px "JetBrains Mono", monospace'
+      ctx.font = '600 12px "Inter", sans-serif'
       ctx.fillStyle = th.accent
       ctx.fillText('FEATURED MENU', 410, 102)
       const cx = 498
@@ -471,7 +471,7 @@ export function createScene(canvas, { onHover, onSelect, onQuip, quips = [], pho
       ctx.fillText('QR & Web Menu', 446, 274)
     } else {
       // Business rising SEO & growth bars
-      ctx.font = '600 12px "JetBrains Mono", monospace'
+      ctx.font = '600 12px "Inter", sans-serif'
       ctx.fillStyle = th.accent
       ctx.fillText('ONLINE VISIBILITY', 410, 102)
       const heights = [58, 86, 114, 138, 166]

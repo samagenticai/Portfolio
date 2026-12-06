@@ -147,7 +147,7 @@ export default function App() {
           </span>
           <span className="hidden leading-tight sm:block">
             <span className="block text-sm font-semibold text-white">{brand.shortName}</span>
-            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-cyan-300/80">
+            <span className="block text-[9.5px] font-semibold uppercase tracking-[0.14em] text-cyan-300/85">
               Digital Solutions
             </span>
           </span>

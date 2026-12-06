@@ -46,16 +46,16 @@ export default function Footer() {
               {brand.tagline}
             </p>
             {localTime && (
-              <div className="flex items-center gap-2 font-mono text-xs text-white/50">
+              <div className="flex items-center gap-2 text-xs font-medium text-white/55">
                 <span>Local Time:</span>
-                <span className="text-cyan-300">{localTime}</span>
+                <span className="tabular-nums text-cyan-300">{localTime}</span>
               </div>
             )}
           </div>
 
           {/* Col 2: Quick Links */}
           <div>
-            <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-cyan-300">
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-cyan-300">
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -63,7 +63,7 @@ export default function Footer() {
                 <li key={link.id}>
                   <button
                     onClick={() => scrollToId(link.id)}
-                    className="text-white/70 transition duration-150 hover:translate-x-1 hover:text-cyan-300"
+                    className="text-white/75 transition duration-150 hover:translate-x-1 hover:text-cyan-300"
                   >
                     {link.label}
                   </button>
@@ -74,10 +74,10 @@ export default function Footer() {
 
           {/* Col 3: Services */}
           <div>
-            <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-cyan-300">
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-cyan-300">
               Services
             </h3>
-            <ul className="space-y-2 text-sm text-white/70">
+            <ul className="space-y-2 text-sm text-white/75">
               {footerData.serviceLinks.map((svc) => (
                 <li key={svc}>
                   <button
@@ -93,7 +93,7 @@ export default function Footer() {
 
           {/* Col 4: Contact */}
           <div>
-            <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-cyan-300">
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-cyan-300">
               Contact
             </h3>
             <ul className="space-y-3 text-sm">
@@ -102,7 +102,7 @@ export default function Footer() {
                   href={brand.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-xs text-cyan-300 hover:underline"
+                  className="text-sm font-medium text-cyan-300 hover:underline"
                 >
                   {brand.domain} ↗
                 </a>
@@ -110,7 +110,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${brand.email}`}
-                  className="font-mono text-xs text-white/80 transition hover:text-cyan-300"
+                  className="text-sm font-medium text-white/85 transition hover:text-cyan-300"
                 >
                   Email ↗
                 </a>
@@ -120,7 +120,7 @@ export default function Footer() {
                   href={brand.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-xs text-emerald-300 transition hover:text-emerald-200"
+                  className="text-sm font-medium text-emerald-300 transition hover:text-emerald-200"
                 >
                   WhatsApp ↗
                 </a>
@@ -130,7 +130,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 pt-8 font-mono text-xs text-white/45 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-xs font-medium text-white/50 sm:flex-row">
           <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
           <button
             onClick={() => scrollToId('hero')}

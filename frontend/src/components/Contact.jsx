@@ -138,6 +138,9 @@ export default function Contact({ inquiryPreset = null }) {
     if (inquiryPreset.service && SERVICES_REQUIRED.some((item) => item.value === inquiryPreset.service)) {
       setService(inquiryPreset.service)
     }
+    if (inquiryPreset.message) {
+      setForm((f) => ({ ...f, message: inquiryPreset.message }))
+    }
     if (status.s === 'ok') {
       setStatus({ s: 'idle', msg: '', links: null })
     }

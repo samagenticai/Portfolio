@@ -6,8 +6,6 @@ import {
   faqs,
   heroContent,
   industries,
-  packages,
-  processSteps,
   services,
   teamMembers,
 } from '../data.js'
@@ -314,12 +312,8 @@ export function Process({ onRequestQuote }) {
   return (
     <section id="process" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <Label no="04">Process &amp; Packages</Label>
-        <ProcessAndPackages
-          processSteps={processSteps}
-          packages={packages}
-          onRequestQuote={onRequestQuote}
-        />
+        <Label no="04">Project Builder</Label>
+        <ProcessAndPackages onRequestQuote={onRequestQuote} />
       </div>
     </section>
   )

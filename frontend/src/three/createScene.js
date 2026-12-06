@@ -267,21 +267,43 @@ export function createScene(canvas, { onHover, onSelect, onQuip, quips = [], pho
   scene.add(rug2)
 
   /* neon sign */
-  const neon = canvasTex(512, 128, (ctx, w, h) => {
+  const neon = canvasTex(1024, 256, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h)
-    ctx.font = '700 46px "Manrope", sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
+
+    // Primary line: Syed Ahmad (soft outer bloom + crisp sharp core)
+    ctx.font = '700 88px "Manrope", sans-serif'
     ctx.shadowColor = '#ffffff'
-    ctx.shadowBlur = 28
+    ctx.shadowBlur = 30
     ctx.fillStyle = '#ffffff'
-    ctx.fillText('syedadmad.site', w / 2, h / 2)
-    ctx.shadowBlur = 8
-    ctx.fillText('syedadmad.site', w / 2, h / 2)
+    ctx.fillText('Syed Ahmad', w / 2, h * 0.4)
+    ctx.shadowBlur = 6
+    ctx.fillText('Syed Ahmad', w / 2, h * 0.4)
+
+    // Secondary line: tracked DIGITAL SOLUTIONS with minimal side hairlines
+    const sub = 'D I G I T A L   S O L U T I O N S'
+    ctx.font = '600 26px "Inter", "Manrope", sans-serif'
+    ctx.shadowColor = '#ffffff'
+    ctx.shadowBlur = 16
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)'
+    ctx.fillText(sub, w / 2, h * 0.74)
+    ctx.shadowBlur = 3
+    ctx.fillText(sub, w / 2, h * 0.74)
+
+    // Delicate glowing accent bars flanking the subtitle
+    const subW = ctx.measureText(sub).width
+    const barGap = 24
+    const barW = 58
+    const barY = h * 0.74
+    ctx.shadowBlur = 10
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.65)'
+    ctx.fillRect(w / 2 - subW / 2 - barGap - barW, barY - 1, barW, 2)
+    ctx.fillRect(w / 2 + subW / 2 + barGap, barY - 1, barW, 2)
   })
   const neonMat = new THREE.MeshBasicMaterial({ map: neon.tex, transparent: true, toneMapped: false, color: '#5eead4' })
-  const neonMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.475), neonMat)
-  neonMesh.position.set(0.15, 2.6, -2.93)
+  const neonMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.24, 0.56), neonMat)
+  neonMesh.position.set(0.15, 2.66, -2.93)
   scene.add(neonMesh)
   document.fonts?.ready.then(() => neon.redraw())
 

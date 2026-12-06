@@ -95,15 +95,6 @@ html.lenis body {
   }
 }
 
-@keyframes chipProgress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .hero-swap {
   animation: heroSwap 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -111,11 +102,6 @@ html.lenis body {
 .hero-fade,
 .hero-card {
   animation: heroFade 0.35s ease-out both;
-}
-
-.chip-progress {
-  transform-origin: left center;
-  animation: chipProgress linear forwards;
 }
 
 /* Floating 3D Animated Hero Orbit */

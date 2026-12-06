@@ -36,31 +36,6 @@ const sectionBase = 'relative flex items-center px-5 py-16 sm:px-8 md:px-16 md:p
 
 const AUTO_MS = 6500
 
-function ModeIcon({ id }) {
-  if (id === 'clinic') {
-    return (
-      <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 5v14M5 12h14" />
-      </svg>
-    )
-  }
-  if (id === 'restaurant') {
-    return (
-      <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-        <path d="M7 2v20" />
-        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
-      </svg>
-    )
-  }
-  return (
-    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2" y="7" width="20" height="14" rx="2" />
-      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-    </svg>
-  )
-}
-
 export function Hero({ onRequestQuote }) {
   const root = useRef(null)
   const modes = heroContent.modes
@@ -75,14 +50,13 @@ export function Hero({ onRequestQuote }) {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.fromTo('[data-hero="picker"]', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0)
-      tl.fromTo('[data-hero="title"]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.08)
-      tl.fromTo('[data-hero="copy"]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.2)
+      tl.fromTo('[data-hero="title"]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.05)
+      tl.fromTo('[data-hero="copy"]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.18)
       tl.fromTo(
         '[data-hero="actions"] > *',
         { y: 10, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.45, stagger: 0.08 },
-        0.3,
+        0.28,
       )
     }, el)
 
@@ -103,11 +77,6 @@ export function Hero({ onRequestQuote }) {
     return () => clearTimeout(timer)
   }, [auto, modeIdx, modes.length])
 
-  const pickMode = (i) => {
-    setAuto(false)
-    setModeIdx(i)
-  }
-
   const startProject = () => {
     if (onRequestQuote) onRequestQuote({ businessType: mode.businessPreset, service: 'Website Development' })
     else scrollToId('contact')
@@ -126,47 +95,6 @@ export function Hero({ onRequestQuote }) {
       <div className="mx-auto flex min-h-[78svh] w-full max-w-7xl flex-col justify-center">
         <div className="flex items-end justify-between gap-8">
           <div ref={root} className="pe w-full max-w-2xl">
-          {/* Interactive Business Mode Switcher */}
-          <div data-hero="picker" className="mb-5">
-            <span className="mb-2 block text-xs font-medium text-white/50">
-              Select your business
-            </span>
-            <div
-              role="tablist"
-              aria-label="Choose your business type"
-              className="inline-flex flex-wrap gap-1 rounded-full border border-white/12 bg-[#070b18]/80 p-1 backdrop-blur-md"
-            >
-              {modes.map((m, i) => {
-                const active = i === modeIdx
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => pickMode(i)}
-                    className={`relative inline-flex items-center gap-1.5 overflow-hidden rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 sm:text-[13px] ${
-                      active ? 'font-semibold text-[#05060f]' : 'text-white/70 hover:text-white'
-                    }`}
-                    style={active ? { backgroundColor: m.color } : undefined}
-                  >
-                    <span className="relative z-10 inline-flex items-center gap-1.5">
-                      <ModeIcon id={m.id} />
-                      <span>{m.label}</span>
-                    </span>
-                    {active && auto && (
-                      <span
-                        key={`prog-${modeIdx}`}
-                        className="chip-progress absolute inset-x-0 bottom-0 h-[2.5px] bg-black/25"
-                        style={{ animationDuration: `${AUTO_MS}ms` }}
-                      />
-                    )}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
           <h1
             data-hero="title"
             className="text-[clamp(2.05rem,4.1vw,3.45rem)] font-semibold leading-[1.12] tracking-[-0.032em] text-white"

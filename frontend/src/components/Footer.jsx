@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { brand, footerData } from '../data.js'
 import { scrollToId } from '../lib/scroll.js'
 
@@ -79,28 +78,25 @@ function MailIcon({ className = 'h-4 w-4' }) {
   )
 }
 
+function GlobeIcon({ className = 'h-3.5 w-3.5' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+    </svg>
+  )
+}
+
 export default function Footer() {
-  const [localTime, setLocalTime] = useState('')
-
-  useEffect(() => {
-    const updateTime = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Karachi',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
-        }).format(new Date())
-        setLocalTime(`${formatted} PKT`)
-      } catch {
-        setLocalTime('PKT')
-      }
-    }
-    updateTime()
-    const timer = setInterval(updateTime, 30_000)
-    return () => clearInterval(timer)
-  }, [])
-
   return (
     <footer
       id="footer"
@@ -119,7 +115,7 @@ export default function Footer() {
       <div className="relative mx-auto max-w-6xl">
         {/* Main Executive Footer Grid */}
         <div className="grid grid-cols-1 gap-10 border-b border-white/[0.08] pb-11 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Col 1: Brand Identity */}
+          {/* Col 1: Brand Identity & Executive Studio Overview */}
           <div className="lg:col-span-4">
             <button
               type="button"
@@ -139,24 +135,26 @@ export default function Footer() {
               </span>
             </button>
 
-            <p className="max-w-xs text-[14px] leading-[1.65] text-white/60">
-              {brand.tagline}
+            <p className="max-w-xs text-[14px] leading-[1.68] text-white/62">
+              Founder-led digital studio building fast websites, modern brand visuals and growth-focused marketing.
             </p>
 
-            {/* Live Studio Status & PKT Clock Pill */}
-            <div className="mt-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 py-1.5 text-xs text-white/70">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              <span>Available</span>
-              {localTime && (
-                <>
-                  <span className="text-white/25">·</span>
-                  <span className="font-medium tabular-nums text-cyan-300">{localTime}</span>
-                </>
-              )}
+            {/* Studio Craft Highlights */}
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {['Web & MERN', 'Brand UI', 'SEO Growth'].map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-white/70"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
+
+            <p className="mt-4 inline-flex items-center gap-2 text-xs text-white/50">
+              <GlobeIcon className="h-3.5 w-3.5 text-cyan-300/85" />
+              <span>Working with clients in Pakistan &amp; worldwide</span>
+            </p>
           </div>
 
           {/* Col 2: Quick Links */}
@@ -229,15 +227,14 @@ export default function Footer() {
                 <span className="text-xs text-cyan-300 transition-transform group-hover:translate-x-0.5">↗</span>
               </a>
 
-              <a
-                href={brand.website}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 pt-1 text-xs font-medium text-white/55 transition-colors hover:text-cyan-300"
+              <button
+                type="button"
+                onClick={() => scrollToId('contact')}
+                className="group flex w-full items-center justify-between rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 py-2.5 text-[13.5px] font-medium text-white/85 transition-colors hover:border-white/25 hover:bg-white/[0.07] hover:text-white"
               >
-                <span>{brand.domain}</span>
-                <span>↗</span>
-              </a>
+                <span>Free Consultation</span>
+                <span className="text-xs text-cyan-300 transition-transform group-hover:translate-x-0.5">→</span>
+              </button>
             </div>
           </div>
         </div>

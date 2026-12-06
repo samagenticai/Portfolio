@@ -16,7 +16,7 @@ export const brand = {
   socials: [
     { id: 'github', label: 'GitHub', href: 'https://github.com/samagenticai' },
     { id: 'facebook', label: 'Facebook', href: 'https://facebook.com/' },
-    { id: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/' },
+    { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/syed-ahmad-mohayyudin/' },
     { id: 'instagram', label: 'Instagram', href: 'https://instagram.com/' },
   ],
 }

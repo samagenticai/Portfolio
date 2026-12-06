@@ -14,10 +14,10 @@ export const brand = {
   workingHours: 'Mon to Sat, 9 AM to 7 PM PKT',
   photo: '',
   socials: [
-    { label: 'WhatsApp', href: 'https://wa.me/923236177455' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/' },
-    { label: 'Instagram', href: 'https://instagram.com/' },
-    { label: 'Facebook', href: 'https://facebook.com/' },
+    { id: 'github', label: 'GitHub', href: 'https://github.com/samagenticai' },
+    { id: 'facebook', label: 'Facebook', href: 'https://facebook.com/' },
+    { id: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/' },
+    { id: 'instagram', label: 'Instagram', href: 'https://instagram.com/' },
   ],
 }
 

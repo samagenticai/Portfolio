@@ -10,6 +10,7 @@ import {
   teamMembers,
 } from '../data.js'
 import { scrollToId } from '../lib/scroll.js'
+import AboutStudio from './AboutStudio.jsx'
 import BookShowcase from './Book3D.jsx'
 import HeroShowcaseRail from './HeroShowcaseRail.jsx'
 import MobileCardDeck from './MobileCardDeck.jsx'
@@ -320,92 +321,11 @@ export function Process({ onRequestQuote }) {
 }
 
 export function About() {
-  const renderTeamInner = (member) => (
-    <div className="p-6">
-      <div className="flex items-center justify-between gap-2">
-        <span className="grid h-10 w-10 place-content-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 font-mono text-xs font-bold text-cyan-300">
-          {member.name
-            .split(' ')
-            .slice(0, 2)
-            .map((w) => w[0])
-            .join('')}
-        </span>
-        <span className="rounded-full border border-white/12 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-white/70">
-          {member.type}
-        </span>
-      </div>
-
-      <h4 className="mt-4 text-lg font-bold text-white">{member.name}</h4>
-      <p className="text-xs font-medium text-cyan-300">{member.role}</p>
-      <p className="mt-2.5 text-sm leading-relaxed text-white/75">{member.bio}</p>
-    </div>
-  )
-
   return (
     <section id="about" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full min-w-0 max-w-6xl space-y-10">
-        {/* Clean About + Mission */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-7">
-            <Label no="05">About Us</Label>
-            <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
-              {aboutContent.headingLead}{' '}
-              <span className="text-white/60">{aboutContent.headingAccent}</span>
-            </h2>
-            <p data-reveal className="mt-4 text-[15px] leading-[1.7] text-white/70">
-              {aboutContent.summary}              
-            </p>
-          </div>
-
-          <div data-reveal className="min-w-0 lg:col-span-5">
-            <div className="rounded-2xl border border-cyan-300/25 bg-[#070b18]/85 p-6 backdrop-blur-xl">
-              <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
-                Our Mission
-              </span>
-              <p className="mt-2 text-base font-medium leading-relaxed text-white">
-                {aboutContent.mission}
-              </p>
-              <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
-                {aboutContent.whyPoints.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2 text-sm text-white/75">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Team Section */}
-        <div className="border-t border-white/10 pt-8">
-          <div className="mb-6">
-            <h3 className="text-xl font-bold text-white sm:text-2xl">People behind the work</h3>
-            <p className="mt-1 text-sm text-white/65">
-              Founder-led execution supported by project-based creative partners.
-            </p>
-          </div>
-
-          {/* Desktop 3-Column Grid */}
-          <div className="hidden grid-cols-3 gap-5 md:grid">
-            {teamMembers.map((member) => (
-              <div
-                key={member.name}
-                data-reveal
-                className="rounded-2xl border border-white/12 bg-[#070b18]/85 backdrop-blur-xl"
-              >
-                {renderTeamInner(member)}
-              </div>
-            ))}
-          </div>
-
-          {/* Unique Mobile 3D Stacked Swipe Deck */}
-          <MobileCardDeck
-            items={teamMembers}
-            getLabel={(m) => m.shortLabel}
-            renderCard={(m) => renderTeamInner(m)}
-          />
-        </div>
+      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
+        <Label no="05">About Us</Label>
+        <AboutStudio aboutContent={aboutContent} teamMembers={teamMembers} />
       </div>
     </section>
   )

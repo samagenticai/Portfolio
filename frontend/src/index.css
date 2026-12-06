@@ -128,6 +128,40 @@ html.lenis body {
   }
 }
 
+@keyframes phoneSheen {
+  0%, 100% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(160%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes phoneBarPulse {
+  0%, 100% {
+    transform: scaleY(0.55);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.phone-sheen {
+  animation: phoneSheen 6.5s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+.phone-eq-bar {
+  transform-origin: bottom center;
+  animation: phoneBarPulse 1.6s ease-in-out infinite;
+}
+
 @keyframes orbitSpin {
   from {
     transform: rotate(0deg);

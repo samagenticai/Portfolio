@@ -13,8 +13,10 @@ import {
 } from '../data.js'
 import { scrollToId } from '../lib/scroll.js'
 import BookShowcase from './Book3D.jsx'
-import HeroOrbit from './HeroOrbit.jsx'
+import HeroShowcaseRail from './HeroShowcaseRail.jsx'
+import HeroStudioDock from './HeroStudioDock.jsx'
 import MobileCardDeck from './MobileCardDeck.jsx'
+import ServiceCards from './ServiceCards.jsx'
 export { default as Contact } from './Contact.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -40,7 +42,6 @@ export function Hero({ onRequestQuote }) {
   const root = useRef(null)
   const modes = heroContent.modes
   const [modeIdx, setModeIdx] = useState(0)
-  const [auto, setAuto] = useState(true)
   const mode = modes[modeIdx]
 
   useLayoutEffect(() => {
@@ -50,189 +51,131 @@ export function Hero({ onRequestQuote }) {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.fromTo('[data-hero="title"]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.05)
-      tl.fromTo('[data-hero="copy"]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.18)
+      tl.fromTo('[data-hero="eyebrow"]', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.02)
+      tl.fromTo('[data-hero="title"]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.08)
+      tl.fromTo('[data-hero="copy"]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.2)
       tl.fromTo(
         '[data-hero="actions"] > *',
         { y: 10, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.45, stagger: 0.08 },
-        0.28,
+        0.3,
       )
+      tl.fromTo('[data-hero="proof"]', { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.4)
     }, el)
 
     return () => ctx.revert()
   }, [])
 
-  // Sync active mode with the 3D background studio (monitor preview, sky, lighting, particles, cubes)
+  // Gently cycle the 3D studio ambient monitor & lighting in the background
   useEffect(() => {
     window.__sceneMood = mode.id
     window.dispatchEvent(new CustomEvent('scene:mood', { detail: mode.id }))
   }, [mode.id])
 
-  // Auto-cycle until visitor interacts
   useEffect(() => {
-    if (!auto) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = setTimeout(() => setModeIdx((i) => (i + 1) % modes.length), AUTO_MS)
     return () => clearTimeout(timer)
-  }, [auto, modeIdx, modes.length])
+  }, [modeIdx, modes.length])
 
   const startProject = () => {
-    if (onRequestQuote) onRequestQuote({ businessType: mode.businessPreset, service: 'Website Development' })
+    if (onRequestQuote) onRequestQuote({ service: 'Website Development' })
     else scrollToId('contact')
   }
 
-  const cycleMode = () => {
-    setAuto(false)
-    setModeIdx((i) => (i + 1) % modes.length)
+  const selectMoodById = (moodId) => {
+    const found = modes.findIndex((m) => m.id === moodId)
+    if (found >= 0) setModeIdx(found)
   }
 
   return (
     <section
       id="hero"
-      className="fade-left relative overflow-x-clip px-4 pb-14 pt-24 sm:px-8 sm:pt-28 md:px-14 md:pt-32 lg:px-16"
+      className="fade-left relative overflow-x-clip px-4 pb-12 pt-24 sm:px-8 sm:pt-28 md:px-14 md:pt-32 lg:px-16"
     >
-      <div className="mx-auto flex min-h-[78svh] w-full max-w-7xl flex-col justify-center">
+      <div className="mx-auto flex min-h-[80svh] w-full max-w-7xl flex-col justify-center">
         <div className="flex items-end justify-between gap-8">
-          <div ref={root} className="pe w-full min-w-0 max-w-2xl">
-          <h1
-            data-hero="title"
-            className="text-[clamp(2.05rem,4.1vw,3.45rem)] font-semibold leading-[1.12] tracking-[-0.032em] text-white"
-          >
-            {heroContent.headlineLead}{' '}
-            <span className="transition-colors duration-500" style={{ color: mode.color }}>
-              for Your{' '}
-              <span key={mode.id} className="hero-swap inline-block">
-                {mode.word}
-              </span>
-            </span>
-          </h1>
-
-          <div data-hero="copy" className="mt-4 min-h-[3em] max-w-lg">
-            <p key={mode.id} className="hero-fade text-[15px] leading-[1.65] text-white/70 sm:text-base">
-              {mode.sub}
+          <div ref={root} className="pe w-full min-w-0 max-w-[560px]">
+            <p
+              data-hero="eyebrow"
+              className="mb-4 inline-flex items-center gap-2.5 text-[12px] font-medium tracking-[0.04em] text-white/65"
+            >
+              <span className="h-px w-6 bg-cyan-300/80" aria-hidden="true" />
+              <span>Digital Agency</span>
+              <span className="text-white/25">·</span>
+              <span className="text-cyan-300/90">Pakistan &amp; Worldwide</span>
             </p>
-          </div>
 
-          <div
-            data-hero="actions"
-            className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5"
-          >
-            <button
-              onClick={startProject}
-              className="w-full rounded-full px-6 py-3 text-sm font-semibold text-[#05060f] transition-[background-color,box-shadow] duration-500 hover:brightness-110 sm:w-auto"
-              style={{ backgroundColor: mode.color, boxShadow: `0 8px 26px ${mode.color}30` }}
+            <h1
+              data-hero="title"
+              className="text-[clamp(2.15rem,4.1vw,3.55rem)] font-semibold leading-[1.09] tracking-[-0.035em] text-white"
             >
-              {heroContent.primaryCta}
-            </button>
-            <button
-              onClick={() => scrollToId('portfolio')}
-              className="w-full rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/90 transition-colors duration-200 hover:border-white/50 hover:bg-white/10 sm:w-auto"
+              Websites, Design &amp;
+              <br />
+              Marketing Built for{' '}
+              <span className="bg-gradient-to-r from-cyan-300 via-teal-200 to-cyan-100 bg-clip-text text-transparent">
+                Real Growth.
+              </span>
+            </h1>
+
+            <p
+              data-hero="copy"
+              className="mt-4 max-w-[470px] text-[15px] leading-[1.68] text-white/68 sm:text-[16px]"
             >
-              {heroContent.secondaryCta}
-            </button>
-          </div>
-          </div>
+              We help clinics, restaurants and growing businesses stand out with fast websites, sharp branding and results-driven digital marketing.
+            </p>
 
-          {/* Frameless Floating 3D Animated Service Orbit (no boring card box, keeps 3D robot completely clear) */}
-          <HeroOrbit mode={mode} onCycleMode={cycleMode} />
-        </div>
-
-        {/* Dynamic Perks Row (updates live with selected business mode) */}
-        <div className="pe mt-12 w-full">
-          <p
-            className="mb-3 text-xs font-medium transition-colors duration-500"
-            style={{ color: mode.color }}
-          >
-            Included for your {mode.label.toLowerCase()}
-          </p>
-
-          {/* Desktop 3-Column Grid */}
-          <div key={mode.id} className="hidden grid-cols-3 gap-4 md:grid">
-            {mode.perks.map((item, i) => (
-              <div
-                key={item.title}
-                className="hero-card relative overflow-hidden rounded-2xl border border-white/10 bg-[#070b18]/80 p-5 backdrop-blur-xl transition-colors duration-200 hover:border-white/25"
-                style={{ animationDelay: `${i * 80}ms` }}
+            <div
+              data-hero="actions"
+              className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5"
+            >
+              <button
+                onClick={startProject}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-300 to-teal-300 px-6 py-3 text-sm font-semibold text-[#05060f] shadow-[0_10px_28px_rgba(103,232,249,0.24)] transition-[filter,box-shadow] duration-200 hover:brightness-110 hover:shadow-[0_12px_34px_rgba(103,232,249,0.34)] sm:w-auto"
               >
-                <span
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px"
-                  style={{ background: `linear-gradient(90deg, transparent, ${mode.color}, transparent)` }}
-                />
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 font-mono text-xs font-medium" style={{ color: mode.color }}>
-                    0{i + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-white">{item.title}</h3>
-                    <p className="mt-1 text-[13.5px] leading-relaxed text-white/65">{item.text}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+                <span>{heroContent.primaryCta}</span>
+                <span>→</span>
+              </button>
+              <button
+                onClick={() => scrollToId('portfolio')}
+                className="inline-flex w-full items-center justify-center rounded-full border border-white/18 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/90 transition-colors duration-200 hover:border-white/45 hover:bg-white/10 sm:w-auto"
+              >
+                {heroContent.secondaryCta}
+              </button>
+            </div>
+
+            <div
+              data-hero="proof"
+              className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-white/50"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-cyan-300">✓</span> Founder-led delivery
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-cyan-300">✓</span> Mobile-first builds
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-cyan-300">✓</span> Direct support
+              </span>
+            </div>
           </div>
 
-          {/* Unique Mobile 3D Stacked Swipe Deck */}
-          <MobileCardDeck
-            key={`hero-deck-${mode.id}`}
-            items={mode.perks}
-            accentColor={mode.color}
-            getLabel={(item) => item.title}
-            renderCard={(item, i) => (
-              <div className="p-5">
-                <span className="font-mono text-xs font-bold" style={{ color: mode.color }}>
-                  0{i + 1} · {mode.label}
-                </span>
-                <h3 className="mt-1 text-lg font-bold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/75">{item.text}</p>
-              </div>
-            )}
+          {/* Right Side Working 3D Interactive Studio Smartphone (keeps 3D robot 100% clear) */}
+          <HeroShowcaseRail
+            activeMoodId={mode.id}
+            onSelectMood={selectMoodById}
+            onRequestQuote={onRequestQuote}
           />
         </div>
+
+        {/* Slim Executive 4-Pillar Capabilities Strip */}
+        <HeroStudioDock />
       </div>
     </section>
   )
 }
 
-export function Services({ onRequestQuote }) { 
-  const renderServiceInner = (svc) => (
-    <div className="flex h-full flex-col justify-between p-6">
-      <div>
-        <div className="mb-3 flex items-center justify-between">
-          <span className="font-mono text-xs font-bold tracking-widest" style={{ color: svc.accent }}>
-            {svc.code}
-          </span>
-          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: svc.accent }} />
-        </div>
-
-        <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-white">{svc.title}</h3>
-        <p className="mt-1.5 text-[14px] leading-relaxed text-white/65">{svc.description}</p>
-
-        <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
-          {svc.items.map((point) => (
-            <li key={point} className="flex items-start gap-2.5 text-sm text-white/85">
-              <span
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: svc.accent }}
-              />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="mt-5 border-t border-white/10 pt-4">
-        <button
-          onClick={() => onRequestQuote?.({ service: svc.title })}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-white"
-        >
-          <span>Get a quote</span>
-          <span>→</span>
-        </button>
-      </div>
-    </div>
-  )
-
+export function Services({ onRequestQuote }) {
   return (
     <section id="services" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full min-w-0 max-w-6xl">
@@ -254,29 +197,7 @@ export function Services({ onRequestQuote }) {
           </button>
         </div>
 
-        {/* Desktop Grid */}
-        <div className="hidden grid-cols-2 gap-5 md:grid lg:grid-cols-3">
-          {services.map((svc) => (
-            <article
-              key={svc.id}
-              data-reveal
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#070b18]/82 backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/40"
-            >
-              <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-60 transition-opacity group-hover:opacity-100"
-                style={{ background: `linear-gradient(90deg, transparent, ${svc.accent}, transparent)` }}
-              />
-              {renderServiceInner(svc)}
-            </article>
-          ))}
-        </div>
-
-        {/* Unique Mobile 3D Stacked Swipe Deck */}
-        <MobileCardDeck
-          items={services}
-          getLabel={(svc) => svc.shortLabel}
-          renderCard={(svc) => renderServiceInner(svc)}
-        />
+        <ServiceCards services={services} onRequestQuote={onRequestQuote} />
       </div>
     </section>
   )
@@ -558,7 +479,7 @@ export function About() {
               <span className="text-white/60">{aboutContent.headingAccent}</span>
             </h2>
             <p data-reveal className="mt-4 text-[15px] leading-[1.7] text-white/70">
-              {aboutContent.summary}
+              {aboutContent.summary}              
             </p>
           </div>
 

@@ -6,7 +6,7 @@ import { useRef, useState } from 'react'
  * - Real thumb-drag horizontal swipe with live tilt rotation.
  * - Tap peeking card behind or use quick tabs/arrows to cycle effortlessly.
  */
-export default function MobileCardDeck({ items = [], renderCard, getLabel, accentColor = '#67e8f9' }) {
+export default function MobileCardDeck({ items = [], renderCard, getLabel, getAccent, accentColor = '#67e8f9' }) {
   const [index, setIndex] = useState(0)
   const [dragX, setDragX] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -18,6 +18,7 @@ export default function MobileCardDeck({ items = [], renderCard, getLabel, accen
   if (!total) return null
 
   const safeIndex = index % total
+  const activeAccent = getAccent ? getAccent(items[safeIndex], safeIndex) || accentColor : accentColor
 
   const goNext = () => setIndex((i) => (i + 1) % total)
   const goPrev = () => setIndex((i) => (i - 1 + total) % total)
@@ -63,21 +64,31 @@ export default function MobileCardDeck({ items = [], renderCard, getLabel, accen
 
   return (
     <div className="w-full min-w-0 overflow-x-clip md:hidden">
-      {/* Compact quick-select pill bar */}
+      {/* Compact quick-select pill bar with soft right fade */}
       {getLabel && (
-        <div className="mb-4 flex max-w-full items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mb-4 flex max-w-full items-center gap-1.5 overflow-x-auto pb-1 pr-6 [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {items.map((item, i) => {
             const active = i === safeIndex
+            const itemAccent = getAccent ? getAccent(item, i) || accentColor : accentColor
             return (
               <button
                 key={i}
                 type="button"
                 onClick={() => setIndex(i)}
-                className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors duration-200 ${
+                className="min-h-[34px] shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-200"
+                style={
                   active
-                    ? 'border-cyan-300/70 bg-cyan-300/15 text-cyan-200'
-                    : 'border-white/10 bg-white/[0.03] text-white/60'
-                }`}
+                    ? {
+                        borderColor: `${itemAccent}99`,
+                        backgroundColor: `${itemAccent}20`,
+                        color: itemAccent,
+                      }
+                    : {
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        backgroundColor: 'rgba(255,255,255,0.03)',
+                        color: 'rgba(255,255,255,0.62)',
+                      }
+                }
               >
                 {getLabel(item, i)}
               </button>
@@ -129,7 +140,7 @@ export default function MobileCardDeck({ items = [], renderCard, getLabel, accen
                     <div
                       className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
                       style={{
-                        background: `linear-gradient(90deg, transparent, ${accentColor}, transparent)`,
+                        background: `linear-gradient(90deg, transparent, ${activeAccent}, transparent)`,
                       }}
                     />
                   )}
@@ -143,43 +154,49 @@ export default function MobileCardDeck({ items = [], renderCard, getLabel, accen
         </div>
       </div>
 
-      {/* Bottom Deck Controls: Counter, Progress Dots, Swipe Hint, Prev/Next */}
-      <div className="mt-1 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-xs font-semibold text-cyan-300">
-            0{safeIndex + 1}
-            <span className="text-white/35"> / 0{total}</span>
-          </span>
-          <div className="flex items-center gap-1">
-            {items.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Show card ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-200 ${
-                  i === safeIndex ? 'w-5 bg-cyan-300' : 'w-1.5 bg-white/20'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] text-white/40">Swipe</span>
+      {/* Centered Glass Dock Controls (keeps right corner clear for Back-to-Top) */}
+      <div className="mt-1 flex justify-center">
+        <div className="inline-flex items-center gap-3 rounded-full border border-white/12 bg-[#070b18]/85 px-2 py-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-xl">
           <button
             type="button"
             onClick={goPrev}
             aria-label="Previous card"
-            className="grid h-9 w-9 place-content-center rounded-full border border-white/15 bg-white/5 text-sm text-white active:scale-95"
+            className="grid h-8 w-8 place-content-center rounded-full border border-white/12 bg-white/[0.04] text-sm text-white transition-colors active:scale-95 hover:bg-white/10"
           >
             ←
           </button>
+
+          <div className="flex items-center gap-2 px-1">
+            <span className="text-xs font-semibold tabular-nums" style={{ color: activeAccent }}>
+              0{safeIndex + 1}
+              <span className="text-white/35"> / 0{total}</span>
+            </span>
+            <div className="flex items-center gap-1">
+              {items.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`Show card ${i + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-200 ${
+                    i === safeIndex ? 'w-4' : 'w-1.5 bg-white/20'
+                  }`}
+                  style={i === safeIndex ? { backgroundColor: activeAccent } : undefined}
+                />
+              ))}
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={goNext}
             aria-label="Next card"
-            className="grid h-9 w-9 place-content-center rounded-full border border-cyan-300/40 bg-cyan-300/12 text-sm text-cyan-200 active:scale-95"
+            className="grid h-8 w-8 place-content-center rounded-full border text-sm transition-colors active:scale-95"
+            style={{
+              borderColor: `${activeAccent}66`,
+              backgroundColor: `${activeAccent}1f`,
+              color: activeAccent,
+            }}
           >
             →
           </button>

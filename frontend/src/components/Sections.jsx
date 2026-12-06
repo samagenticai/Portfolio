@@ -15,6 +15,7 @@ import { scrollToId } from '../lib/scroll.js'
 import BookShowcase from './Book3D.jsx'
 import HeroShowcaseRail from './HeroShowcaseRail.jsx'
 import MobileCardDeck from './MobileCardDeck.jsx'
+import ProcessAndPackages from './ProcessAndPackages.jsx'
 import ServiceCards from './ServiceCards.jsx'
 export { default as Contact } from './Contact.jsx'
 
@@ -310,121 +311,15 @@ export function Portfolio({ projects, onRequestQuote }) {
 }
 
 export function Process({ onRequestQuote }) {
-  const line = useRef(null)
-
-  useLayoutEffect(() => {
-    if (!line.current) return
-    const tween = gsap.fromTo(
-      line.current,
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: line.current.parentElement, start: 'top 72%', end: 'bottom 62%', scrub: true },
-      },
-    )
-    return () => {
-      tween.scrollTrigger?.kill()
-      tween.kill()
-    }
-  }, [])
-
-  const renderPackageInner = (pkg) => (
-    <div className="flex h-full flex-col justify-between p-6">
-      <div>
-        <span className="inline-block rounded-full border border-white/12 bg-white/5 px-3 py-0.5 text-[11px] font-semibold text-cyan-300">
-          {pkg.tag}
-        </span>
-        <h4 className="mt-3 text-lg font-bold text-white">{pkg.name}</h4>
-        <p className="mt-2 text-sm leading-relaxed text-white/75">{pkg.description}</p>
-      </div>
-
-      <div className="mt-5 border-t border-white/10 pt-4">
-        <button
-          onClick={() =>
-            onRequestQuote?.({
-              service: pkg.servicePreset,
-              businessType: pkg.businessPreset,
-            })
-          }
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-white"
-        >
-          <span>Request a Custom Quote</span>
-          <span>→</span>
-        </button>
-      </div>
-    </div>
-  )
-
   return (
     <section id="process" className={`fade-full ${sectionBase}`}>
       <div className="pe mx-auto w-full min-w-0 max-w-6xl">
         <Label no="04">Process &amp; Packages</Label>
-
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left: 5 Simple Process Steps */}
-          <div className="min-w-0 lg:col-span-5">
-            <h2 className="mb-7 text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white">
-              How we work.
-            </h2>
-
-            <ol className="relative pl-7">
-              <span className="absolute left-[5px] top-1.5 h-[calc(100%-0.75rem)] w-px bg-white/10" />
-              <span
-                ref={line}
-                className="absolute left-[5px] top-1.5 h-[calc(100%-0.75rem)] w-px origin-top bg-cyan-300"
-              />
-              {processSteps.map((step) => (
-                <li key={step.no} data-reveal className="relative pb-6 last:pb-0">
-                  <span className="absolute -left-[28px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-cyan-300 bg-[#05060f]" />
-                  <p className="text-sm font-bold text-white">
-                    <span className="mr-2 font-mono text-xs text-cyan-300">{step.no}</span>
-                    {step.title}
-                  </p>
-                  <p className="mt-0.5 text-sm text-white/65">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {/* Right: 4 Packages */}
-          <div className="min-w-0 lg:col-span-7">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h3 className="text-2xl font-bold tracking-tight text-white">Packages</h3>
-                <p className="mt-1 text-sm text-white/65">
-                  Custom quotes shared after reviewing your needs.
-                </p>
-              </div>
-              <button
-                onClick={() => onRequestQuote?.({ service: 'Website Development' })}
-                className="hidden rounded-full bg-cyan-300 px-5 py-2.5 text-xs font-bold text-black transition-colors hover:bg-white sm:inline-flex"
-              >
-                Request a Custom Quote
-              </button>
-            </div>
-
-            {/* Desktop Grid */}
-            <div className="hidden grid-cols-2 gap-4 md:grid">
-              {packages.map((pkg) => (
-                <div
-                  key={pkg.name}
-                  data-reveal
-                  className="rounded-2xl border border-white/12 bg-[#070b18]/85 backdrop-blur-xl transition-colors duration-200 hover:border-cyan-300/45"
-                >
-                  {renderPackageInner(pkg)}
-                </div>
-              ))}
-            </div>
-
-            {/* Unique Mobile 3D Stacked Swipe Deck */}
-            <MobileCardDeck
-              items={packages}
-              getLabel={(pkg) => pkg.shortLabel}
-              renderCard={(pkg) => renderPackageInner(pkg)}
-            />
-          </div>
-        </div>
+        <ProcessAndPackages
+          processSteps={processSteps}
+          packages={packages}
+          onRequestQuote={onRequestQuote}
+        />
       </div>
     </section>
   )

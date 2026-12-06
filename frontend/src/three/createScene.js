@@ -21,7 +21,7 @@ export const POSES = {
 /* Monitor UI themes rendered live on the 3D desk screen */
 const SCREEN_THEMES = {
   clinic: {
-    url: 'clinic.syedadmad.site',
+    url: 'clinic.syedahmad.site',
     accent: '#5eead4',
     accentSoft: 'rgba(94, 234, 212, 0.16)',
     title: 'Modern Care Clinic',
@@ -29,7 +29,7 @@ const SCREEN_THEMES = {
     rows: ['Dental & General Care', 'Doctor Profiles & Timings', 'Instant WhatsApp Booking'],
   },
   restaurant: {
-    url: 'menu.syedadmad.site',
+    url: 'menu.syedahmad.site',
     accent: '#fbbf24',
     accentSoft: 'rgba(251, 191, 36, 0.16)',
     title: 'Digital Menu & Tables',
@@ -37,7 +37,7 @@ const SCREEN_THEMES = {
     rows: ['Signature Grill  Rs. 1,450', 'Chef Special Platter  Rs. 2,200', 'Fresh Drinks & Desserts'],
   },
   business: {
-    url: 'syedadmad.site',
+    url: 'syedahmad.site',
     accent: '#a78bfa',
     accentSoft: 'rgba(167, 139, 250, 0.16)',
     title: 'Digital Growth Studio',

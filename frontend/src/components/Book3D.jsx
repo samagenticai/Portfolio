@@ -459,7 +459,7 @@ const CHAPTER_TABS = [
  * - Desktop: Illuminated Walnut Almari Bookshelf + Live Hover Spotlight -> Pull-out 3D Closed Book -> Zero-Lag 2-Page Manual
  * - Mobile: Unique 3D Cover-Flow Bookshelf Carousel on shelf rail -> 1-Tap Swipeable 4-Chapter Reading Folio
  */
-export default function BookShowcase({ projects = [], onRequestQuote }) {
+export default function BookShowcase({ projects = [], onRequestQuote, requestedBook = null }) {
   // Desktop hover spotlight index
   const [focusedIndex, setFocusedIndex] = useState(0)
   // Mobile cover-flow carousel index
@@ -514,6 +514,17 @@ export default function BookShowcase({ projects = [], onRequestQuote }) {
     setSpread(1)
     setMobilePage(1)
   }, [])
+
+  useEffect(() => {
+    if (!requestedBook || !requestedBook._ts) return
+    const idx = requestedBook.index ?? 0
+    if (idx >= 0 && idx < total) {
+      const id = setTimeout(() => {
+        handleDirectOpen(idx)
+      }, 0)
+      return () => clearTimeout(id)
+    }
+  }, [requestedBook, total, handleDirectOpen])
 
   // Switch volume directly while inspecting/reading without going back to shelf
   const handleSwitchVolume = useCallback((idx) => {

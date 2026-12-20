@@ -11,9 +11,9 @@ import {
 } from '../data.js'
 import { scrollToId } from '../lib/scroll.js'
 import AboutStudio from './AboutStudio.jsx'
-import BookShowcase from './Book3D.jsx'
 import HeroShowcaseRail from './HeroShowcaseRail.jsx'
 import MobileCardDeck from './MobileCardDeck.jsx'
+import PortfolioShowcase from './PortfolioShowcase.jsx'
 import ProcessAndPackages from './ProcessAndPackages.jsx'
 import ScrollSkeletonGuard from './ScrollSkeletonGuard.jsx'
 import ServiceCards from './ServiceCards.jsx'
@@ -325,8 +325,8 @@ export function Portfolio({ projects, onRequestQuote }) {
             </span>
           </div>
 
-          {/* Signature 3D Glass Shelf Portfolio */}
-          <BookShowcase projects={projects} onRequestQuote={onRequestQuote} />
+          {/* Filterable Screenshot Cards FIRST -> Interactive 3D Book Shelf BELOW */}
+          <PortfolioShowcase projects={projects} onRequestQuote={onRequestQuote} />
         </ScrollSkeletonGuard>
       </div>
     </section>

@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { studioShowcaseItems } from '../data.js'
-import BookShowcase from './Book3D.jsx'
 
 const FILTER_TABS = [
   'All Work',
@@ -168,9 +167,7 @@ function CardVisualCover({ item }) {
 
 export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
   const [activeTab, setActiveTab] = useState('All Work')
-  const [requestedBook, setRequestedBook] = useState(null)
   const [activeCaseModal, setActiveCaseModal] = useState(null)
-  const shelfRef = useRef(null)
 
   const allItems = [...projects, ...studioShowcaseItems]
 
@@ -180,14 +177,6 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
       : allItems.filter((item) => (item.category || 'Websites') === activeTab)
 
   const handleViewCase = (item) => {
-    const bookIndex = projects.findIndex(
-      (p) => (p._id && p._id === item._id) || p.title === item.title,
-    )
-    if (bookIndex >= 0) {
-      setRequestedBook({ index: bookIndex, _ts: Date.now() })
-      shelfRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      return
-    }
     setActiveCaseModal(item)
   }
 
@@ -298,13 +287,13 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
         })}
       </div>
 
-      {/* Quick Case Preview Drawer for Studio Showcase Cards */}
+      {/* Case Study Quick-View Panel */}
       {activeCaseModal && (
         <div className="hero-fade relative overflow-hidden rounded-2xl border border-cyan-300/30 bg-[#070b18]/95 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-cyan-300">
-                {activeCaseModal.category} · {activeCaseModal.country}
+                {activeCaseModal.category || 'Websites'} · {activeCaseModal.country || 'Remote'}
               </span>
               <h3 className="mt-1 text-xl font-semibold text-white">{activeCaseModal.title}</h3>
               <p className="mt-1 text-sm text-white/65">{activeCaseModal.goal}</p>
@@ -318,54 +307,57 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
             </button>
           </div>
 
+          {activeCaseModal.deliverables?.length > 0 && (
+            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {activeCaseModal.deliverables.map((d) => (
+                <li key={d} className="flex items-start gap-2 text-xs text-white/80">
+                  <span className="mt-0.5 font-bold text-emerald-300" aria-hidden="true">✓</span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2">
-              {(activeCaseModal.gallery || []).map((g) => (
-                <span
-                  key={g}
-                  className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/85"
-                >
-                  {g}
-                </span>
-              ))}
+              {(activeCaseModal.tags || activeCaseModal.gallery || [])
+                .filter((t) => !String(t).startsWith('/'))
+                .map((g) => (
+                  <span
+                    key={g}
+                    className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/85"
+                  >
+                    {g}
+                  </span>
+                ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                onRequestQuote?.({ service: activeCaseModal.servicePreset || 'Website Development' })
-                setActiveCaseModal(null)
-              }}
-              className="rounded-xl bg-cyan-300 px-4 py-2 text-xs font-semibold text-[#05060f] hover:bg-white"
-            >
-              Request Similar Work →
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {activeCaseModal.live && activeCaseModal.live !== '#' && (
+                <a
+                  href={activeCaseModal.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:border-cyan-300 hover:text-cyan-200"
+                >
+                  <span>Live Demo</span>
+                  <ExternalIcon />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  onRequestQuote?.({ service: activeCaseModal.servicePreset || 'Website Development' })
+                  setActiveCaseModal(null)
+                }}
+                className="rounded-xl bg-cyan-300 px-4 py-2 text-xs font-semibold text-[#05060f] hover:bg-white"
+              >
+                Request Similar Work →
+              </button>
+            </div>
           </div>
         </div>
       )}
-
-      {/* 3) Signature 3D Book Shelf Experience (Book animation baad mein) */}
-      <div ref={shelfRef} className="border-t border-white/[0.08] pt-8 sm:pt-10">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-cyan-300/90">
-              Interactive Archive
-            </span>
-            <h3 className="mt-1 text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">
-              Explore the 3D Project Bookshelf
-            </h3>
-            <p className="mt-1 text-sm text-white/60">
-              Click any volume below to pull it out and flip through full deliverables.
-            </p>
-          </div>
-        </div>
-
-        <BookShowcase
-          projects={projects}
-          onRequestQuote={onRequestQuote}
-          requestedBook={requestedBook}
-        />
-      </div>
     </div>
   )
 }

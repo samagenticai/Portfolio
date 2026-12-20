@@ -316,7 +316,7 @@ export function Portfolio({ projects, onRequestQuote }) {
                 Real work. <span className="text-white/55">Live projects.</span>
               </h2>
               <p className="mt-2 max-w-lg text-[14.5px] text-white/65 sm:text-[15px]">
-                Pick any book from the shelf to inspect the build details or launch the live demo directly.
+                Filter by category to inspect live builds, deliverables and measurable outcomes.
               </p>
             </div>
             <span className="inline-flex self-start items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 md:self-auto">

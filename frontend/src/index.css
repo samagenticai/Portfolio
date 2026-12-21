@@ -891,6 +891,7 @@ html[data-theme="light"] h1 .bg-clip-text {
 }
 
 html[data-theme="light"] input,
+html[data-theme="light"] select,
 html[data-theme="light"] textarea {
   background-color: #f8fafc !important;
   color: #0f172a !important;
@@ -921,4 +922,38 @@ html[data-theme="light"] img[src*="sa-logo"] {
   border-radius: 12px;
   padding: 5px;
   box-shadow: 0 4px 14px rgba(8, 145, 178, 0.22);
+}
+
+/* Keep the Contact Signature Brand Panel crisp navy with white text in Light Mode */
+html[data-theme="light"] .contact-brand-panel .text-white {
+  color: #ffffff !important;
+}
+html[data-theme="light"] .contact-brand-panel .text-slate-200 {
+  color: #e2e8f0 !important;
+}
+html[data-theme="light"] .contact-brand-panel .text-slate-300 {
+  color: #cbd5e1 !important;
+}
+html[data-theme="light"] .contact-brand-panel .text-\[\#53EAFD\] {
+  color: #53EAFD !important;
+}
+html[data-theme="light"] .contact-brand-panel .text-\[\#81F5DB\] {
+  color: #81F5DB !important;
+}
+html[data-theme="light"] #contact form .text-slate-300,
+html[data-theme="light"] #contact form .text-slate-400 {
+  color: #334155 !important;
+}
+html[data-theme="light"] #contact form button:not([class*="bg-[#53EAFD]"]) {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+html[data-theme="light"] #contact form .text-\[\#53EAFD\] {
+  color: #0891b2 !important;
+}
+html[data-theme="light"] #contact form a[href*="wa.me"] {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
 }

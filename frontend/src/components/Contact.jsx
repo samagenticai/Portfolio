@@ -11,42 +11,8 @@ const SERVICES_REQUIRED = [
   { value: 'Business Digital Support', short: 'Digital Support' },
 ]
 
-const SERVICE_BLUEPRINTS = {
-  'Website Development': {
-    timeline: '7 to 14 days',
-    points: ['Fast, mobile-ready modern design', 'Lead forms, WhatsApp & SEO setup'],
-  },
-  'Graphic Design & Branding': {
-    timeline: '3 to 6 days',
-    points: ['Cohesive brand visuals, menus & flyers', 'Ready-to-post social & print files'],
-  },
-  'Digital Marketing & SEO': {
-    timeline: 'Ongoing growth',
-    points: ['On-page & local Google search visibility', 'Clear monthly performance updates'],
-  },
-  'Social Media Management': {
-    timeline: 'Monthly plan',
-    points: ['Consistent branded posts & captions', 'Planned calendar & active page support'],
-  },
-  'Website Care & Support': {
-    timeline: '24 to 48 hrs',
-    points: ['Speed tuning, backups & quick fixes', 'Regular content & layout updates'],
-  },
-  'Business Digital Support': {
-    timeline: 'Flexible support',
-    points: ['Web, design & marketing in one place', 'One direct contact for ongoing needs'],
-  },
-}
-
-const NEXT_STEPS = [
-  { num: '01', title: 'Quick Review', desc: 'We review your brief within a few hours.' },
-  { num: '02', title: 'Clear Plan & Quote', desc: 'You get exact scope, timeline & pricing.' },
-  { num: '03', title: 'Build & Launch', desc: 'Fast progress updates until launch day.' },
-]
-
-/* 16px on mobile prevents iOS Safari auto-zoom on input focus; 14px on sm+ */
 const inputClass =
-  'w-full rounded-xl border border-white/[0.09] bg-[#040712]/75 px-3.5 py-3 text-base text-white outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-white/30 hover:border-white/20 focus:border-cyan-300/70 focus:bg-[#060b1c] focus:shadow-[0_0_0_3px_rgba(103,232,249,0.12)] sm:py-2.5 sm:text-[14px]'
+  'w-full rounded-xl border border-slate-700/70 bg-[#081121] px-4 py-3 text-base text-white outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-slate-500 hover:border-slate-500/80 focus:border-[#53EAFD] focus:bg-[#060E1C] focus:shadow-[0_0_0_3px_rgba(83,234,253,0.16)] sm:py-2.5 sm:text-[14px]'
 
 function WhatsAppIcon({ className = 'h-4 w-4' }) {
   return (
@@ -55,7 +21,7 @@ function WhatsAppIcon({ className = 'h-4 w-4' }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -72,7 +38,7 @@ function MailIcon({ className = 'h-4 w-4' }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -83,14 +49,50 @@ function MailIcon({ className = 'h-4 w-4' }) {
   )
 }
 
-function ArrowUpRight({ className = 'h-3.5 w-3.5' }) {
+function ClockIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  )
+}
+
+function PinIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+      <circle cx="12" cy="11" r="2.2" />
+    </svg>
+  )
+}
+
+function ArrowUpRight({ className = 'h-4 w-4' }) {
   return (
     <svg
       className={className}
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -105,14 +107,14 @@ function buildDirectLinks({ name, businessName, email, phone, service, message }
     'Hello Syed Ahmad Digital Solutions,',
     name.trim() ? `Name: ${name.trim()}` : null,
     businessName.trim() ? `Business: ${businessName.trim()}` : null,
-    `Service Needed: ${service}`,
+    `Service Needed: ${service || 'General Inquiry'}`,
     email.trim() ? `Email: ${email.trim()}` : null,
     phone.trim() ? `Phone: ${phone.trim()}` : null,
     message.trim() ? `Project Details: ${message.trim()}` : null,
   ].filter(Boolean)
 
   const body = lines.join('\n')
-  const subject = `Project Inquiry: ${service}${businessName.trim() ? ` (${businessName.trim()})` : ''}`
+  const subject = `Project Inquiry: ${service || 'General Inquiry'}${businessName.trim() ? ` (${businessName.trim()})` : ''}`
 
   return {
     whatsappUrl: `${brand.whatsappHref}?text=${encodeURIComponent(body)}`,
@@ -129,10 +131,9 @@ export default function Contact({ inquiryPreset = null }) {
     message: '',
     website: '',
   })
-  const [service, setService] = useState('Website Development')
+  const [service, setService] = useState('')
   const [lastPresetTs, setLastPresetTs] = useState(null)
   const [status, setStatus] = useState({ s: 'idle', msg: '', links: null })
-  const [mobileScopeOpen, setMobileScopeOpen] = useState(false)
 
   if (inquiryPreset && inquiryPreset._ts && inquiryPreset._ts !== lastPresetTs) {
     setLastPresetTs(inquiryPreset._ts)
@@ -148,16 +149,6 @@ export default function Contact({ inquiryPreset = null }) {
   }
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
-
-  const activeServiceLabel = SERVICES_REQUIRED.find((item) => item.value === service)?.short || service
-  const blueprint = SERVICE_BLUEPRINTS[service] || SERVICE_BLUEPRINTS['Website Development']
-
-  const completedSteps =
-    1 +
-    (form.name.trim() ? 1 : 0) +
-    (form.email.trim() ? 1 : 0) +
-    (form.message.trim().length >= 5 ? 1 : 0)
-  const progressPct = Math.round((completedSteps / 4) * 100)
 
   const hasDraftInput = Boolean(form.name.trim() || form.businessName.trim() || form.message.trim())
   const quickWhatsappHref = hasDraftInput
@@ -220,139 +211,143 @@ export default function Contact({ inquiryPreset = null }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="fade-full relative flex items-center overflow-x-clip px-3 py-10 sm:px-8 sm:py-16 md:px-14 md:py-24 lg:px-20"
+      className="fade-full relative flex items-center overflow-x-clip px-4 py-14 sm:px-8 sm:py-18 md:px-14 md:py-24 lg:px-20"
     >
       <div className="pe mx-auto w-full min-w-0 max-w-6xl pb-[env(safe-area-inset-bottom)]">
-        {/* Unified Modern Studio Split Shell */}
-        <div
-          data-reveal
-          className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070b18]/88 shadow-[0_28px_90px_rgba(0,0,0,0.65)] backdrop-blur-2xl sm:rounded-[28px]"
-        >
-          {/* Top hairline light accent */}
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/65 to-transparent"
-            aria-hidden="true"
-          />
-          {/* Subtle ambient radial studio glow (inset-0 so zero negative overflow bounds) */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(280px circle at 0% 0%, rgba(34,211,238,0.09), transparent 70%), radial-gradient(280px circle at 100% 100%, rgba(52,211,153,0.08), transparent 70%)',
-            }}
+        <div className="relative overflow-hidden rounded-[24px] border border-white/[0.1] bg-[#111C30] shadow-[0_28px_80px_rgba(0,0,0,0.5)] sm:rounded-[30px]">
+          {/* Subtle top cyan highlight hairline */}
+          <span
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[#53EAFD]/70 to-transparent"
             aria-hidden="true"
           />
 
-          {/* Smart responsive grid:
-              - Mobile: Intro + Channels -> Form -> Live Scope & Roadmap
-              - Desktop (lg+): Left Column (Intro + Channels + Live Scope) | Right Column (Form) */}
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
-            {/* BLOCK 1: Intro + Direct WhatsApp & Email Channels */}
-            <div className="min-w-0 bg-gradient-to-b from-white/[0.025] to-transparent p-4 sm:p-7 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:p-9 lg:pb-5">
-              <p className="mb-2.5 inline-flex items-center gap-2 text-xs font-medium text-white/55 sm:mb-3">
-                <span className="font-semibold tabular-nums text-cyan-300/90">07</span>
-                <span className="text-white/25">/</span>
-                <span>Contact</span>
-              </p>
-
-              <h2
-                id="contact-heading"
-                className="text-[1.45rem] font-semibold leading-[1.15] tracking-[-0.028em] text-white sm:text-[2rem] lg:text-[2.4rem]"
-              >
-                Let&apos;s discuss your <span className="text-white/55">next project.</span>
-              </h2>
-
-              <p className="mt-2 max-w-sm text-[13.5px] leading-[1.55] text-white/65 sm:mt-2.5 sm:text-[14.5px]">
-                Share what your business needs and we&apos;ll reply with a clear scope and next step.
-              </p>
-
-              {/* Direct Contact Buttons: WhatsApp (#1 Primary) & Email */}
-              <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3">
-                <a
-                  href={brand.whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Chat on WhatsApp (fastest reply)"
-                  className="group flex min-h-[46px] min-w-0 items-center justify-between gap-2 rounded-xl border border-emerald-400/50 bg-emerald-400/15 px-3.5 py-2.5 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-400/25 sm:min-h-[48px] sm:rounded-2xl sm:py-3"
-                >
-                  <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-                    <span className="grid h-8 w-8 shrink-0 place-content-center rounded-lg bg-emerald-400 text-[#05060f] sm:h-9 sm:w-9 sm:rounded-xl">
-                      <WhatsAppIcon className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block truncate text-[13px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
-                        WhatsApp
-                      </span>
-                      <span className="block truncate text-[10px] font-medium text-emerald-300">
-                        Fastest reply
-                      </span>
-                    </div>
-                  </div>
-                  <span className="shrink-0 text-emerald-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight />
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* LEFT: Rich Signature Agency Brand Panel */}
+            <div
+              className="contact-brand-panel relative flex flex-col justify-between gap-6 overflow-hidden p-5 sm:p-7 lg:col-span-5 lg:p-8"
+              style={{
+                background:
+                  'radial-gradient(circle at 12% 10%, rgba(83, 234, 253, 0.16), transparent 52%), radial-gradient(circle at 90% 92%, rgba(129, 245, 219, 0.12), transparent 50%), linear-gradient(155deg, #0D1E36 0%, #091528 55%, #071020 100%)',
+              }}
+            >
+              <div className="relative z-10 space-y-5">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-300">
+                    <span className="tabular-nums text-[#53EAFD]">07</span>
+                    <span className="text-slate-600">/</span>
+                    <span>Contact</span>
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#81F5DB]/30 bg-[#81F5DB]/10 px-2.5 py-1 text-[11px] font-medium text-[#81F5DB]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#81F5DB]" />
+                    Available Now
                   </span>
-                </a>
+                </div>
 
-                <a
-                  href={`mailto:${brand.email}`}
-                  aria-label="Contact via Email"
-                  className="group flex min-h-[46px] min-w-0 items-center justify-between gap-2 rounded-xl border border-cyan-300/20 bg-cyan-400/[0.06] px-3.5 py-2.5 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-cyan-300/55 hover:bg-cyan-400/[0.13] sm:min-h-[48px] sm:rounded-2xl sm:py-3"
-                >
-                  <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-                    <span className="grid h-8 w-8 shrink-0 place-content-center rounded-lg bg-cyan-300/12 text-cyan-300 ring-1 ring-cyan-300/20 sm:h-9 sm:w-9 sm:rounded-xl">
-                      <MailIcon className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />
+                <div>
+                  <h2
+                    id="contact-heading"
+                    className="text-[clamp(1.8rem,3.1vw,2.55rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-white"
+                  >
+                    Let&apos;s build your{' '}
+                    <span className="bg-gradient-to-r from-[#53EAFD] to-[#81F5DB] bg-clip-text text-transparent">
+                      next project.
                     </span>
-                    <div className="min-w-0">
-                      <span className="block truncate text-[13px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
-                        Email
+                  </h2>
+                  <p className="mt-3 max-w-sm text-[14.5px] leading-[1.65] text-slate-300">
+                    Share your goals or reach out directly on WhatsApp. Clear scope, timeline and quote within 24 hours.
+                  </p>
+                </div>
+
+                {/* Tactile Direct Contact Cards */}
+                <div className="space-y-3 pt-1">
+                  <a
+                    href={brand.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Chat on WhatsApp (fastest reply)"
+                    className="group flex items-center justify-between gap-3 rounded-2xl border border-[#53EAFD]/40 bg-[#53EAFD]/[0.1] px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#81F5DB] hover:bg-[#53EAFD]/[0.16]"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <span className="grid h-10 w-10 shrink-0 place-content-center rounded-xl bg-[#53EAFD] text-[#050B18] shadow-[0_6px_18px_rgba(83,234,253,0.3)] transition-colors group-hover:bg-[#81F5DB]">
+                        <WhatsAppIcon className="h-4 w-4" />
                       </span>
-                      <span className="block truncate text-[10px] font-medium text-white/55">
-                        Direct inbox
-                      </span>
+                      <div>
+                        <span className="block text-[14.5px] font-semibold text-white">WhatsApp</span>
+                        <span className="block text-[11.5px] font-medium text-[#81F5DB]">
+                          Fastest direct reply
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                  <span className="shrink-0 text-cyan-200 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight />
-                  </span>
-                </a>
+                    <ArrowUpRight className="h-4 w-4 text-[#53EAFD] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#81F5DB]" />
+                  </a>
+
+                  <a
+                    href={`mailto:${brand.email}`}
+                    aria-label="Contact via Email"
+                    className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-700/70 bg-slate-900/45 px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-500 hover:bg-slate-800/60"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <span className="grid h-10 w-10 shrink-0 place-content-center rounded-xl border border-slate-700 bg-slate-800/80 text-[#53EAFD]">
+                        <MailIcon className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <span className="block text-[14.5px] font-semibold text-white">Email</span>
+                        <span className="block text-[11.5px] text-slate-300">
+                          Direct studio inbox
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  </a>
+                </div>
               </div>
 
-              <p className="mt-3 text-[11.5px] text-white/50">
-                {brand.workingHours} · {brand.location}
-              </p>
+              {/* Clean Studio Info Footer */}
+              <div className="relative z-10 space-y-2.5 border-t border-slate-700/50 pt-5">
+                <div className="flex items-center gap-2.5 text-xs text-slate-200">
+                  <span className="grid h-7 w-7 shrink-0 place-content-center rounded-lg bg-slate-800/80 text-[#53EAFD]">
+                    <ClockIcon className="h-3.5 w-3.5" />
+                  </span>
+                  <span>{brand.workingHours}</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-xs text-slate-300">
+                  <span className="grid h-7 w-7 shrink-0 place-content-center rounded-lg bg-slate-800/80 text-[#81F5DB]">
+                    <PinIcon className="h-3.5 w-3.5" />
+                  </span>
+                  <span>{brand.location}</span>
+                </div>
+              </div>
             </div>
 
-            {/* BLOCK 2: Modern Streamlined Project Inquiry Form */}
-            <div className="min-w-0 border-t border-white/[0.08] p-4 sm:p-7 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:border-t-0 lg:border-l lg:border-white/[0.08] lg:p-9">
+            {/* RIGHT: Elevated Clean Project Brief Form */}
+            <div className="p-5 sm:p-7 lg:col-span-7 lg:border-l lg:border-white/[0.08] lg:p-8">
               {status.s === 'ok' ? (
-                <div role="status" aria-live="polite" className="flex h-full flex-col items-center justify-center py-8 text-center sm:py-10">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-400/15 text-lg font-semibold text-emerald-300">
+                <div role="status" aria-live="polite" className="flex h-full flex-col items-center justify-center py-10 text-center">
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#53EAFD] text-lg font-bold text-[#050B18]">
                     ✓
                   </div>
-                  <h3 className="text-xl font-semibold tracking-[-0.02em] text-white">
-                    Inquiry Ready
-                  </h3>
-                  <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-white/65">
+                  <h3 className="text-xl font-semibold text-white">Inquiry Ready</h3>
+                  <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-400">
                     {status.msg}
                   </p>
 
                   {status.links && (
-                    <div className="mt-6 flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row sm:gap-3">
+                    <div className="mt-6 flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row">
                       <a
                         href={status.links.whatsappUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-[#05060f] transition-colors hover:bg-emerald-300 sm:w-auto sm:text-xs"
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#53EAFD] px-5 py-2.5 text-xs font-semibold text-[#050B18] transition hover:bg-[#81F5DB] sm:w-auto"
                       >
                         <WhatsAppIcon className="h-4 w-4" />
-                        <span>WhatsApp</span>
+                        <span>Send on WhatsApp</span>
                       </a>
                       <a
                         href={status.links.mailtoUrl}
-                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-cyan-300/35 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition-colors hover:bg-cyan-300/20 sm:w-auto sm:text-xs"
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-2.5 text-xs font-semibold text-white transition hover:border-[#53EAFD] sm:w-auto"
                       >
                         <MailIcon className="h-4 w-4" />
-                        <span>Email</span>
+                        <span>Send via Email</span>
                       </a>
                     </div>
                   )}
@@ -360,204 +355,148 @@ export default function Contact({ inquiryPreset = null }) {
                   <button
                     type="button"
                     onClick={() => setStatus({ s: 'idle', msg: '', links: null })}
-                    className="mt-5 min-h-[40px] px-3 text-xs font-medium text-white/55 transition-colors hover:text-white"
+                    className="mt-5 text-xs font-medium text-slate-400 transition hover:text-white"
                   >
                     Start another brief →
                   </button>
                 </div>
               ) : (
-                <form onSubmit={submit} className="space-y-4 sm:space-y-5">
-                  {/* Compact Form Header */}
-                  <div className="border-b border-white/[0.07] pb-3.5 sm:pb-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-white">
-                          Project Brief
-                        </h3>
-                        <p className="text-xs text-white/50">Quick details to get started</p>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/25 bg-cyan-300/[0.08] px-3 py-1 text-[11px] font-medium text-cyan-200">
-                        <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
-                        {activeServiceLabel}
-                      </span>
+                <form onSubmit={submit} className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
+                    <div>
+                      <h3 className="text-base font-semibold text-white">Start a Project Brief</h3>
+                      <p className="text-xs text-slate-400">Tell us what you want to build or grow</p>
                     </div>
-
-                    {/* Compact Mobile-Only Live Progress & Timeline Strip */}
-                    <div className="mt-3.5 lg:hidden">
-                      <div className="flex items-center justify-between gap-2 text-[11.5px]">
-                        <span className="text-white/60">
-                          Est. timeline: <span className="font-medium text-cyan-200">{blueprint.timeline}</span>
-                        </span>
-                        <span
-                          className={`font-medium tabular-nums ${
-                            completedSteps === 4 ? 'text-emerald-300' : 'text-white/55'
-                          }`}
-                        >
-                          {completedSteps === 4 ? 'Ready to send' : `${progressPct}% filled`}
-                        </span>
-                      </div>
-                      <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-emerald-300 transition-[width] duration-300 ease-out"
-                          style={{ width: `${progressPct}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Service Needed Grid */}
-                  <div>
-                    <span className="mb-2 block text-[12px] font-medium text-white/65 sm:text-[11.5px]">
-                      Service Needed
+                    <span className="rounded-full border border-[#53EAFD]/25 bg-[#53EAFD]/10 px-3 py-1 text-[11px] font-medium text-[#53EAFD]">
+                      Reply &lt; 24h
                     </span>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {SERVICES_REQUIRED.map((item) => {
-                        const active = service === item.value
-                        return (
-                          <button
-                            key={item.value}
-                            type="button"
-                            onClick={() => setService(item.value)}
-                            className={`flex min-h-[42px] items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-[12px] font-medium leading-tight transition-colors duration-200 sm:min-h-0 sm:px-3 ${
-                              active
-                                ? 'border-cyan-300/60 bg-cyan-300/[0.12] text-cyan-100'
-                                : 'border-white/[0.08] bg-white/[0.02] text-white/65 hover:border-white/20 hover:text-white'
-                            }`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
-                                active ? 'bg-cyan-300' : 'bg-white/25'
-                              }`}
-                            />
-                            <span className="min-w-0 break-words">{item.short}</span>
-                          </button>
-                        )
-                      })}
-                    </div>
                   </div>
 
-                  {/* Contact Inputs */}
+                  {/* Honeypot anti-spam */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="contact-website">Website</label>
+                    <input
+                      id="contact-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.website}
+                      onChange={set('website')}
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="c-name" className="mb-1.5 block text-[12px] font-medium text-white/65 sm:text-[11.5px]">
-                        Full Name <span className="text-cyan-300">*</span>
+                      <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-slate-300">
+                        Full Name <span className="text-[#53EAFD]">*</span>
                       </label>
                       <input
-                        id="c-name"
-                        className={inputClass}
+                        id="contact-name"
+                        type="text"
                         required
-                        autoComplete="name"
-                        maxLength={80}
                         placeholder="Your name"
                         value={form.name}
                         onChange={set('name')}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="c-business" className="mb-1.5 block text-[12px] font-medium text-white/65 sm:text-[11.5px]">
-                        Business Name
-                      </label>
-                      <input
-                        id="c-business"
                         className={inputClass}
-                        autoComplete="organization"
-                        maxLength={100}
-                        placeholder="Clinic, restaurant or brand"
-                        value={form.businessName}
-                        onChange={set('businessName')}
                       />
                     </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="c-email" className="mb-1.5 block text-[12px] font-medium text-white/65 sm:text-[11.5px]">
-                        Email <span className="text-cyan-300">*</span>
+                      <label htmlFor="contact-email" className="mb-1.5 block text-xs font-medium text-slate-300">
+                        Email <span className="text-[#53EAFD]">*</span>
                       </label>
                       <input
-                        id="c-email"
-                        className={inputClass}
-                        required
+                        id="contact-email"
                         type="email"
-                        inputMode="email"
-                        autoComplete="email"
+                        required
                         placeholder="you@domain.com"
                         value={form.email}
                         onChange={set('email')}
+                        className={inputClass}
                       />
                     </div>
+
                     <div>
-                      <label htmlFor="c-phone" className="mb-1.5 block text-[12px] font-medium text-white/65 sm:text-[11.5px]">
-                        WhatsApp / Phone <span className="text-white/35">(Optional)</span>
+                      <label htmlFor="contact-service" className="mb-1.5 block text-xs font-medium text-slate-300">
+                        Service Needed <span className="text-[#53EAFD]">*</span>
+                      </label>
+                      <select
+                        id="contact-service"
+                        required
+                        value={service}
+                        onChange={(e) => setService(e.target.value)}
+                        className={inputClass}
+                      >
+                        <option value="" disabled>
+                          Select a service...
+                        </option>
+                        {SERVICES_REQUIRED.map((item) => (
+                          <option key={item.value} value={item.value}>
+                            {item.value}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-medium text-slate-300">
+                        WhatsApp / Phone <span className="text-slate-500">(Optional)</span>
                       </label>
                       <input
-                        id="c-phone"
-                        className={inputClass}
+                        id="contact-phone"
                         type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        maxLength={40}
                         placeholder="Your WhatsApp or phone"
                         value={form.phone}
                         onChange={set('phone')}
+                        className={inputClass}
                       />
                     </div>
                   </div>
 
-                  {/* Project Details */}
+                  <div>
+                    <label htmlFor="contact-business" className="mb-1.5 block text-xs font-medium text-slate-300">
+                      Business / Brand Name <span className="text-slate-500">(Optional)</span>
+                    </label>
+                    <input
+                      id="contact-business"
+                      type="text"
+                      placeholder="Clinic, restaurant or brand"
+                      value={form.businessName}
+                      onChange={set('businessName')}
+                      className={inputClass}
+                    />
+                  </div>
+
                   <div>
                     <div className="mb-1.5 flex items-center justify-between">
-                      <label htmlFor="c-message" className="text-[12px] font-medium text-white/65 sm:text-[11.5px]">
-                        Project Details <span className="text-cyan-300">*</span>
+                      <label htmlFor="contact-message" className="text-xs font-medium text-slate-300">
+                        Project Details <span className="text-[#53EAFD]">*</span>
                       </label>
-                      <span className="text-[11px] tabular-nums text-white/35">
+                      <span className="text-[11px] text-slate-500 tabular-nums">
                         {form.message.length}/1600
                       </span>
                     </div>
                     <textarea
-                      id="c-message"
-                      className={`${inputClass} min-h-[76px] resize-y sm:min-h-[92px]`}
+                      id="contact-message"
+                      rows={3}
                       required
-                      minLength={5}
                       maxLength={1600}
-                      rows={2}
                       placeholder="Briefly describe your goals, pages or timeline..."
                       value={form.message}
                       onChange={set('message')}
+                      className={`${inputClass} resize-none`}
                     />
                   </div>
 
-                  <input
-                    className="hidden"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    name="website"
-                    value={form.website}
-                    onChange={set('website')}
-                    aria-hidden="true"
-                  />
-
-                  {status.s === 'err' && status.msg && (
-                    <div role="alert" className="rounded-xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200">
-                      {status.msg}{' '}
-                      <a
-                        href={status.links?.mailtoUrl || `mailto:${brand.email}`}
-                        className="font-medium text-cyan-300 underline"
-                      >
-                        Send via Email →
-                      </a>
-                    </div>
-                  )}
-
-                  {/* Submit Action Bar */}
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
                       <button
                         type="submit"
                         disabled={status.s === 'busy'}
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-teal-300 px-6 py-3 text-sm font-semibold text-[#05060f] shadow-[0_10px_28px_rgba(103,232,249,0.22)] transition-[filter,box-shadow] duration-200 active:scale-[0.99] hover:brightness-110 hover:shadow-[0_12px_34px_rgba(103,232,249,0.34)] disabled:opacity-55 sm:min-h-0 sm:w-auto"
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#53EAFD] px-6 py-2.5 text-sm font-semibold text-[#050B18] shadow-[0_10px_24px_rgba(83,234,253,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#81F5DB] disabled:opacity-55"
                       >
-                        <span>{status.s === 'busy' ? 'Sending…' : 'Send Project Inquiry'}</span>
+                        <span>{status.s === 'busy' ? 'Sending…' : 'Send Inquiry'}</span>
                         <span>→</span>
                       </button>
 
@@ -565,138 +504,19 @@ export default function Contact({ inquiryPreset = null }) {
                         href={quickWhatsappHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/[0.08] px-4 py-3 text-sm font-medium text-emerald-200 transition-colors active:scale-[0.99] hover:border-emerald-300/55 hover:bg-emerald-400/[0.16] sm:min-h-0 sm:w-auto"
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/60 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-[#53EAFD] hover:text-[#53EAFD]"
                       >
                         <WhatsAppIcon className="h-4 w-4" />
                         <span>WhatsApp</span>
                       </a>
                     </div>
 
-                    <p className="text-center text-[11.5px] text-white/40 sm:text-right">
-                      Reply within 24 hours.
+                    <p className="text-center text-xs text-slate-400 sm:text-right">
+                      Direct founder response.
                     </p>
                   </div>
                 </form>
               )}
-            </div>
-
-            {/* BLOCK 3: Unique Live-Reactive Scope Blueprint & 3-Step Roadmap
-                - On Desktop (lg+): always visible in lower-left
-                - On Mobile (<lg): sleek collapsible drawer so Contact card stays compact */}
-            <div className="min-w-0 border-t border-white/[0.08] p-4 sm:p-7 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:justify-end lg:border-t-0 lg:px-9 lg:pt-2 lg:pb-9">
-              <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#040712]/70 p-3.5 sm:p-5">
-                <div
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/45 to-transparent"
-                  aria-hidden="true"
-                />
-
-                {/* Blueprint Header & Live Readiness Bar (clickable toggle on mobile) */}
-                <button
-                  type="button"
-                  onClick={() => setMobileScopeOpen((v) => !v)}
-                  aria-expanded={mobileScopeOpen}
-                  className="flex w-full items-center justify-between gap-2 text-left lg:pointer-events-none"
-                >
-                  <div className="inline-flex items-center gap-2">
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                    </span>
-                    <span className="text-xs font-semibold tracking-[-0.01em] text-white">
-                      Live Scope Preview
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium tabular-nums transition-colors ${
-                        completedSteps === 4
-                          ? 'bg-emerald-400/15 text-emerald-300'
-                          : 'bg-white/[0.06] text-white/60'
-                      }`}
-                    >
-                      {completedSteps === 4 ? 'Ready to send' : `${progressPct}% filled`}
-                    </span>
-                    <span
-                      className={`text-xs text-white/55 transition-transform duration-200 lg:hidden ${
-                        mobileScopeOpen ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    >
-                      ▾
-                    </span>
-                  </div>
-                </button>
-
-                <div className={`${mobileScopeOpen ? 'block' : 'hidden'} lg:block`}>
-                  {/* Animated Fill Progress Track */}
-                  <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-emerald-300 transition-[width] duration-300 ease-out"
-                      style={{ width: `${progressPct}%` }}
-                    />
-                  </div>
-
-                {/* Live Dynamic Selection Summary */}
-                <div
-                  key={service}
-                  className="hero-fade mt-3.5 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="min-w-0 text-[13px] font-semibold text-white">
-                      {form.businessName.trim() ? (
-                        <>
-                          {form.businessName.trim()} <span className="text-white/35">·</span>{' '}
-                          <span className="text-cyan-300">{activeServiceLabel}</span>
-                        </>
-                      ) : (
-                        <span className="text-cyan-300">{service}</span>
-                      )}
-                    </span>
-                    <span className="shrink-0 rounded-md bg-cyan-300/10 px-2 py-0.5 text-[11px] font-medium text-cyan-200">
-                      {blueprint.timeline}
-                    </span>
-                  </div>
-
-                  <ul className="mt-2.5 space-y-1.5">
-                    {blueprint.points.map((point) => (
-                      <li key={point} className="flex items-start gap-2 text-[12.5px] leading-snug text-white/70">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Interactive Mini Roadmap: What happens next */}
-                <div className="mt-4 border-t border-white/[0.07] pt-4">
-                  <p className="mb-3 text-[11.5px] font-medium text-white/50">
-                    What happens after you send
-                  </p>
-                  <ol className="relative space-y-3 pl-1">
-                    <span
-                      className="pointer-events-none absolute top-2 bottom-2 left-[13px] w-px bg-gradient-to-b from-cyan-300/45 via-white/15 to-emerald-300/35"
-                      aria-hidden="true"
-                    />
-                    {NEXT_STEPS.map((step) => (
-                      <li key={step.num} className="relative flex items-start gap-3">
-                        <span className="relative z-10 grid h-5 w-5 shrink-0 place-content-center rounded-full border border-cyan-300/35 bg-[#070b18] text-[10px] font-semibold tabular-nums text-cyan-200">
-                          {step.num}
-                        </span>
-                        <div className="min-w-0 leading-snug">
-                          <span className="block text-[12.5px] font-semibold text-white/90">
-                            {step.title}
-                          </span>
-                          <span className="block text-[12px] text-white/55">
-                            {step.desc}
-                          </span>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>

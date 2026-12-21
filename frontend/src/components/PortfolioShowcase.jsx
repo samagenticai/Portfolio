@@ -300,9 +300,81 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               Client work — live right now
             </h3>
-            <span className="text-xs text-white/45">Click any card to open the live production site</span>
+            <span className="hidden text-xs text-white/45 sm:inline">
+              Click any card to open the live production site
+            </span>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+
+          {/* Mobile (< sm): Compact Horizontal Agency Showcase Rows */}
+          <div className="space-y-3 sm:hidden">
+            {liveClientItems.map((item) => {
+              const hasLive = Boolean(item.live && item.live.trim() && item.live.trim() !== '#')
+              return (
+                <article
+                  key={item._id || item.title}
+                  className="flex items-center gap-3 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111C30]/92 p-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.35)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleViewCase(item)}
+                    className="relative h-[70px] w-[96px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#080F1F]"
+                    aria-label={`View details for ${item.title}`}
+                  >
+                    {item.coverImage ? (
+                      <img
+                        src={item.coverImage}
+                        alt={item.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="grid h-full w-full place-content-center text-[10px] font-bold text-cyan-300">
+                        {item.clientName}
+                      </div>
+                    )}
+                    <span className="absolute top-1.5 left-1.5 h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-[#080F1F]" />
+                  </button>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 text-[10px] font-semibold text-cyan-300">
+                      <span className="truncate">{item.country || 'Live'}</span>
+                      <span className="text-white/25">·</span>
+                      <span className="text-emerald-300">Live</span>
+                    </div>
+                    <h4 className="mt-0.5 truncate text-[14.5px] font-semibold text-white">
+                      {item.title}
+                    </h4>
+                    <p className="truncate text-[11.5px] text-white/60">
+                      {item.industry}
+                    </p>
+                    <div className="mt-2 flex items-center gap-2">
+                      {hasLive && (
+                        <a
+                          href={item.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#53EAFD] px-2.5 py-1 text-[11px] font-semibold text-[#050B18]"
+                        >
+                          <span>Live Site</span>
+                          <ExternalIcon className="h-3 w-3" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleViewCase(item)}
+                        className="rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/85"
+                      >
+                        Details
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+
+          {/* Desktop & Tablet (sm+): Unchanged Full Card Grid */}
+          <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {liveClientItems.map(renderProjectCard)}
           </div>
         </div>
@@ -316,9 +388,37 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
               <span className="h-2 w-2 rounded-full bg-amber-300" />
               Studio showcase — concept kits, not client work
             </h3>
-            <span className="text-xs text-white/45">Sample templates &amp; growth systems available for new projects</span>
+            <span className="hidden text-xs text-white/45 sm:inline">
+              Sample templates &amp; growth systems available for new projects
+            </span>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+
+          {/* Mobile (< sm): Compact Horizontal Swipe Strip */}
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:hidden">
+            {studioKitItems.map((item) => (
+              <article
+                key={item._id || item.title}
+                onClick={() => handleViewCase(item)}
+                className="flex w-[240px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-white/[0.1] bg-[#111C30]/90 p-3.5 shadow-md"
+              >
+                <div>
+                  <span className="inline-block rounded-full border border-white/12 bg-[#080F1F] px-2.5 py-0.5 text-[10px] font-semibold text-cyan-300">
+                    {item.category}
+                  </span>
+                  <h4 className="mt-2 text-[14.5px] font-semibold text-white">{item.title}</h4>
+                  <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-white/60">
+                    {item.industry}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-cyan-300">
+                  Preview Kit →
+                </span>
+              </article>
+            ))}
+          </div>
+
+          {/* Desktop & Tablet (sm+): Unchanged Full Card Grid */}
+          <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {studioKitItems.map(renderProjectCard)}
           </div>
         </div>

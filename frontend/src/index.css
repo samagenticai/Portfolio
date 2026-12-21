@@ -817,7 +817,8 @@ html[data-theme="light"] .nav-glass {
 }
 
 html[data-theme="light"] [class*="bg-[#05060f]"],
-html[data-theme="light"] [class*="bg-[#04060e]"] {
+html[data-theme="light"] [class*="bg-[#04060e]"],
+html[data-theme="light"] [class*="bg-[#050B18]"] {
   background-color: #f5f9fc !important;
 }
 
@@ -825,9 +826,21 @@ html[data-theme="light"] [class*="bg-[#070b18]"],
 html[data-theme="light"] [class*="bg-[#080c18]"],
 html[data-theme="light"] [class*="bg-[#0a0f1f]"],
 html[data-theme="light"] [class*="bg-[#060914]"],
-html[data-theme="light"] [class*="bg-[#040712]"] {
+html[data-theme="light"] [class*="bg-[#040712]"],
+html[data-theme="light"] [class*="bg-[#111C30]"],
+html[data-theme="light"] [class*="bg-[#080F1F]"] {
   background-color: #ffffff !important;
   box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Keep portrait caption overlay crisp white over dark photo gradient in Light Mode */
+html[data-theme="light"] #about .aspect-\[4\/5\] + div .text-white,
+html[data-theme="light"] #about .aspect-\[4\/5\] + div [class*="text-white/"] {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] #about .aspect-\[4\/5\] + div [class*="bg-[#050B18]"] {
+  background-color: rgba(5, 11, 24, 0.8) !important;
 }
 
 html[data-theme="light"] [class*="bg-black/"],

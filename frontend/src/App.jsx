@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { fetchProjects } from './api.js'
 import { brand, projects as fallbackProjects } from './data.js'
-import Experience from './components/Experience.jsx'
 import BackToTop from './components/BackToTop.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollSkeletonGuard from './components/ScrollSkeletonGuard.jsx'
 import { About, Contact, FAQ, Hero, Industries, Portfolio, Process, Services } from './components/Sections.jsx'
 import { initScroll, pauseScroll, resumeScroll, scrollToId } from './lib/scroll.js'
+
+const Experience = lazy(() => import('./components/Experience.jsx'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -29,8 +30,22 @@ export default function App() {
   const [menu, setMenu] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [inquiryPreset, setInquiryPreset] = useState(null)
+  const [show3D, setShow3D] = useState(false)
 
   useEffect(() => initScroll(), [])
+
+  useEffect(() => {
+    const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 768
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!isDesktop || reduced) return undefined
+    const start = () => setShow3D(true)
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(start, { timeout: 1400 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const timer = window.setTimeout(start, 600)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   useEffect(() => {
     let alive = true
@@ -137,7 +152,19 @@ export default function App() {
 
   return (
     <>
-      <Experience />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-20 bg-[#05060f]"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 80% 18%, rgba(34, 211, 238, 0.14), transparent 42%), radial-gradient(circle at 18% 72%, rgba(16, 185, 129, 0.08), transparent 45%)',
+        }}
+      />
+      {show3D && (
+        <Suspense fallback={null}>
+          <Experience />
+        </Suspense>
+      )}
 
       <header>
         <nav
@@ -154,11 +181,13 @@ export default function App() {
           <img
             src={brand.logo}
             alt={brand.name}
-            className="h-10 w-10 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(103,232,249,0.35)] transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11"
+            width="44"
+            height="44"
+            className="h-9 w-9 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(103,232,249,0.35)] transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11"
           />
-          <span className="hidden leading-tight sm:block">
-            <span className="block text-sm font-semibold text-white">{brand.shortName}</span>
-            <span className="block text-[9.5px] font-semibold uppercase tracking-[0.14em] text-cyan-300/85">
+          <span className="block leading-tight">
+            <span className="block text-[13px] font-semibold text-white sm:text-sm">{brand.shortName}</span>
+            <span className="block text-[8.5px] font-semibold uppercase tracking-[0.14em] text-cyan-300/85 sm:text-[9.5px]">
               Digital Solutions
             </span>
           </span>

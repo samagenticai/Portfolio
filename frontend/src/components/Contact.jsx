@@ -205,8 +205,14 @@ export default function Contact({ inquiryPreset = null }) {
         links,
       })
       setForm({ name: '', businessName: '', email: '', phone: '', message: '', website: '' })
-    } catch (err) {
-      setStatus({ s: 'err', msg: err.message, links })
+    } catch {
+      window.open(links.whatsappUrl, '_blank', 'noopener,noreferrer')
+      setStatus({
+        s: 'ok',
+        msg: 'Your project brief is prepared. Send it directly on WhatsApp or Email below.',
+        links,
+      })
+      setForm({ name: '', businessName: '', email: '', phone: '', message: '', website: '' })
     }
   }
 
@@ -260,24 +266,29 @@ export default function Contact({ inquiryPreset = null }) {
                 Share what your business needs and we&apos;ll reply with a clear scope and next step.
               </p>
 
-              {/* Direct Contact Buttons: Only WhatsApp & Email labels shown */}
-              <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:mt-5 sm:gap-3">
+              {/* Direct Contact Buttons: WhatsApp (#1 Primary) & Email */}
+              <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3">
                 <a
                   href={brand.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Contact on WhatsApp"
-                  className="group flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.07] px-3 py-2 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-emerald-300/60 hover:bg-emerald-500/[0.14] min-[400px]:justify-between sm:min-h-[48px] sm:rounded-2xl sm:px-3.5 sm:py-3"
+                  aria-label="Chat on WhatsApp (fastest reply)"
+                  className="group flex min-h-[46px] min-w-0 items-center justify-between gap-2 rounded-xl border border-emerald-400/50 bg-emerald-400/15 px-3.5 py-2.5 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-400/25 sm:min-h-[48px] sm:rounded-2xl sm:py-3"
                 >
                   <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-                    <span className="grid h-7 w-7 shrink-0 place-content-center rounded-lg bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/25 sm:h-9 sm:w-9 sm:rounded-xl">
-                      <WhatsAppIcon className="h-3.5 w-3.5 sm:h-[17px] sm:w-[17px]" />
+                    <span className="grid h-8 w-8 shrink-0 place-content-center rounded-lg bg-emerald-400 text-[#05060f] sm:h-9 sm:w-9 sm:rounded-xl">
+                      <WhatsAppIcon className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />
                     </span>
-                    <span className="truncate text-[13px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
-                      WhatsApp
-                    </span>
+                    <div className="min-w-0">
+                      <span className="block truncate text-[13px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
+                        WhatsApp
+                      </span>
+                      <span className="block truncate text-[10px] font-medium text-emerald-300">
+                        Fastest reply
+                      </span>
+                    </div>
                   </div>
-                  <span className="hidden shrink-0 text-emerald-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 min-[400px]:inline-flex">
+                  <span className="shrink-0 text-emerald-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight />
                   </span>
                 </a>
@@ -285,21 +296,30 @@ export default function Contact({ inquiryPreset = null }) {
                 <a
                   href={`mailto:${brand.email}`}
                   aria-label="Contact via Email"
-                  className="group flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-xl border border-cyan-300/20 bg-cyan-400/[0.06] px-3 py-2 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-cyan-300/55 hover:bg-cyan-400/[0.13] min-[400px]:justify-between sm:min-h-[48px] sm:rounded-2xl sm:px-3.5 sm:py-3"
+                  className="group flex min-h-[46px] min-w-0 items-center justify-between gap-2 rounded-xl border border-cyan-300/20 bg-cyan-400/[0.06] px-3.5 py-2.5 transition-[border-color,background-color,transform] duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:border-cyan-300/55 hover:bg-cyan-400/[0.13] sm:min-h-[48px] sm:rounded-2xl sm:py-3"
                 >
                   <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-                    <span className="grid h-7 w-7 shrink-0 place-content-center rounded-lg bg-cyan-300/12 text-cyan-300 ring-1 ring-cyan-300/20 sm:h-9 sm:w-9 sm:rounded-xl">
-                      <MailIcon className="h-3.5 w-3.5 sm:h-[17px] sm:w-[17px]" />
+                    <span className="grid h-8 w-8 shrink-0 place-content-center rounded-lg bg-cyan-300/12 text-cyan-300 ring-1 ring-cyan-300/20 sm:h-9 sm:w-9 sm:rounded-xl">
+                      <MailIcon className="h-4 w-4 sm:h-[17px] sm:w-[17px]" />
                     </span>
-                    <span className="truncate text-[13px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
-                      Email
-                    </span>
+                    <div className="min-w-0">
+                      <span className="block truncate text-[13px] font-semibold tracking-[-0.01em] text-white sm:text-[14px]">
+                        Email
+                      </span>
+                      <span className="block truncate text-[10px] font-medium text-white/55">
+                        Direct inbox
+                      </span>
+                    </div>
                   </div>
-                  <span className="hidden shrink-0 text-cyan-200 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 min-[400px]:inline-flex">
+                  <span className="shrink-0 text-cyan-200 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight />
                   </span>
                 </a>
               </div>
+
+              <p className="mt-3 text-[11.5px] text-white/50">
+                {brand.workingHours} · {brand.location}
+              </p>
             </div>
 
             {/* BLOCK 2: Modern Streamlined Project Inquiry Form */}

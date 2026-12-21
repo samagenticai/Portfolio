@@ -3,9 +3,11 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   aboutContent,
+  brand,
   faqs,
   heroContent,
   industries,
+  projects,
   services,
   teamMembers,
 } from '../data.js'
@@ -36,13 +38,14 @@ function Label({ no, children }) {
 
 const sectionBase = 'relative flex items-center overflow-x-clip px-4 py-14 sm:px-8 sm:py-16 md:px-16 md:py-24 lg:px-20'
 
-const AUTO_MS = 6500
-
-export function Hero({ onRequestQuote }) {
+export function Hero() {
   const root = useRef(null)
   const modes = heroContent.modes
   const [modeIdx, setModeIdx] = useState(0)
+  const [previewIdx, setPreviewIdx] = useState(0)
   const mode = modes[modeIdx]
+  const liveProjects = projects.filter((p) => p && p.live)
+  const mobilePreview = liveProjects[previewIdx] || liveProjects[0]
 
   useLayoutEffect(() => {
     const el = root.current
@@ -65,68 +68,59 @@ export function Hero({ onRequestQuote }) {
     return () => ctx.revert()
   }, [])
 
-  // Gently cycle the 3D studio ambient monitor & lighting in the background
+  // Gently cycle the 3D studio ambient monitor & lighting on desktop
   useEffect(() => {
     window.__sceneMood = mode.id
     window.dispatchEvent(new CustomEvent('scene:mood', { detail: mode.id }))
   }, [mode.id])
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = setTimeout(() => setModeIdx((i) => (i + 1) % modes.length), AUTO_MS)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const timer = setTimeout(() => setModeIdx((i) => (i + 1) % modes.length), 6500)
     return () => clearTimeout(timer)
   }, [modeIdx, modes.length])
-
-  const startProject = () => {
-    if (onRequestQuote) onRequestQuote({ service: 'Website Development' })
-    else scrollToId('contact')
-  }
-
-  const selectMoodById = (moodId) => {
-    const found = modes.findIndex((m) => m.id === moodId)
-    if (found >= 0) setModeIdx(found)
-  }
 
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="fade-left relative overflow-x-clip px-4 pb-12 pt-24 sm:px-8 sm:pt-28 md:px-14 md:pt-32 lg:px-16"
+      className="fade-left relative overflow-x-clip px-4 pb-10 pt-20 sm:px-8 sm:pt-24 md:px-14 md:pt-28 lg:px-16"
     >
-      <div className="mx-auto flex min-h-[80svh] w-full max-w-7xl flex-col justify-center">
-        <div className="flex items-center justify-between gap-8">
+      <div className="mx-auto flex w-full max-w-7xl flex-col justify-center md:min-h-[76svh]">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
           <div ref={root} className="pe w-full min-w-0 max-w-[560px]">
             <h1
               id="hero-heading"
               data-hero="title"
-              className="text-[clamp(2.15rem,4.1vw,3.55rem)] font-semibold leading-[1.09] tracking-[-0.035em] text-white"
+              className="text-[clamp(1.95rem,4.1vw,3.5rem)] font-semibold leading-[1.09] tracking-[-0.035em] text-white"
             >
-              Websites, Design &amp;
+              {heroContent.headlineLead}
               <br />
-              Marketing Built for{' '}
               <span className="bg-gradient-to-r from-cyan-300 via-teal-200 to-cyan-100 bg-clip-text text-transparent">
-                Real Growth.
+                {heroContent.headlineAccent}
               </span>
             </h1>
 
             <p
               data-hero="copy"
-              className="mt-4 max-w-[470px] text-[15px] leading-[1.68] text-white/68 sm:text-[16px]"
+              className="mt-3.5 max-w-[470px] text-[15px] leading-[1.65] text-white/70 sm:text-[16px]"
             >
-              We help clinics, restaurants and growing businesses stand out with fast websites, sharp branding and results-driven digital marketing.
+              {heroContent.subheadline}
             </p>
 
             <div
               data-hero="actions"
-              className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5"
+              className="mt-5 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5"
             >
-              <button
-                onClick={startProject}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-300 to-teal-300 px-6 py-3 text-sm font-semibold text-[#05060f] shadow-[0_10px_28px_rgba(103,232,249,0.24)] transition-[filter,box-shadow] duration-200 hover:brightness-110 hover:shadow-[0_12px_34px_rgba(103,232,249,0.34)] sm:w-auto"
+              <a
+                href={brand.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-300 px-6 py-3 text-sm font-semibold text-[#05060f] shadow-[0_10px_28px_rgba(52,211,153,0.24)] transition-[filter,box-shadow] duration-200 hover:brightness-110 hover:shadow-[0_12px_34px_rgba(52,211,153,0.34)] sm:w-auto"
               >
                 <span>{heroContent.primaryCta}</span>
-                <span>→</span>
-              </button>
+                <span>↗</span>
+              </a>
               <button
                 onClick={() => scrollToId('portfolio')}
                 className="inline-flex w-full items-center justify-center rounded-full border border-white/18 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/90 transition-colors duration-200 hover:border-white/45 hover:bg-white/10 sm:w-auto"
@@ -137,26 +131,59 @@ export function Hero({ onRequestQuote }) {
 
             <div
               data-hero="proof"
-              className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-white/50"
+              className="mt-5 flex flex-wrap items-center gap-2"
             >
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-cyan-300">✓</span> Founder-led delivery
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-cyan-300">✓</span> Mobile-first builds
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-cyan-300">✓</span> Direct support
-              </span>
+              {liveProjects.map((project) => (
+                <a
+                  key={project._id}
+                  href={project.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[11.5px] font-medium text-white/80 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-white"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span>Live: {project.clientName || project.spineTitle}</span>
+                  <span className="text-cyan-300">↗</span>
+                </a>
+              ))}
             </div>
+
+            {/* Compact Live Client Proof on Mobile First Screen */}
+            {mobilePreview && (
+              <a
+                href={mobilePreview.live}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 flex items-center gap-3 rounded-2xl border border-white/12 bg-[#0a0f1f]/90 p-2.5 shadow-lg transition hover:border-cyan-300/35 lg:hidden"
+              >
+                <img
+                  src={mobilePreview.coverImage}
+                  alt={`${mobilePreview.clientName} live preview`}
+                  width="120"
+                  height="76"
+                  className="h-16 w-24 shrink-0 rounded-xl object-cover object-top"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Live Client Work
+                  </p>
+                  <p className="truncate text-sm font-semibold text-white">
+                    {mobilePreview.clientName}
+                  </p>
+                  <p className="truncate text-[11px] text-white/60">
+                    {mobilePreview.industry}
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full border border-cyan-300/35 bg-cyan-300/10 px-3 py-1 text-[11px] font-semibold text-cyan-200">
+                  Open ↗
+                </span>
+              </a>
+            )}
           </div>
 
-          {/* Right Side Working 3D Interactive Studio Smartphone (keeps 3D robot 100% clear) */}
-          <HeroShowcaseRail
-            activeMoodId={mode.id}
-            onSelectMood={selectMoodById}
-            onRequestQuote={onRequestQuote}
-          />
+          {/* Right Side Live Client Screenshot Preview */}
+          <HeroShowcaseRail activeIdx={previewIdx} onSelectIdx={setPreviewIdx} />
         </div>
       </div>
     </section>

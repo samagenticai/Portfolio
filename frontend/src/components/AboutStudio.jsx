@@ -23,25 +23,7 @@ const PRINCIPLES = [
   },
 ]
 
-const SQUAD_META = [
-  {
-    initials: 'SA',
-    accent: '#67e8f9',
-    skills: ['React & MERN', 'WordPress', 'Lead Strategy'],
-  },
-  {
-    initials: 'GD',
-    accent: '#fbbf24',
-    skills: ['Brand Identity', 'Menus & Flyers', 'Social Visuals'],
-  },
-  {
-    initials: 'DM',
-    accent: '#34d399',
-    skills: ['Local SEO', 'Google Profile', 'Social Growth'],
-  },
-]
-
-const FOUNDER_STACK = ['React', 'MERN Stack', 'UI Design', 'WordPress', 'SEO']
+const FOUNDER_STACK = ['React', 'MERN Stack', 'Node.js', 'Tailwind CSS', 'SEO']
 
 function PrincipleIcon({ id, className = 'h-4 w-4' }) {
   const p = {
@@ -166,7 +148,7 @@ function FounderPassCard() {
               Syed Ahmad Mohayyudin
             </h3>
             <p className="text-[12.5px] font-medium text-cyan-300/90 sm:text-[13px]">
-              Founder &amp; MERN Stack Developer
+              Founder · MERN Stack Developer, Multan
             </p>
             <p className="mt-0.5 text-[11.5px] text-white/50 sm:text-[12px]">
               Syed Ahmad Digital Solutions
@@ -175,23 +157,27 @@ function FounderPassCard() {
         </div>
 
         {/* Founder Bio */}
-        <p className="relative z-10 mt-3 text-[13px] leading-[1.6] text-white/68 sm:mt-4 sm:text-[13.5px]">
-          Builds clean, fast websites and leads strategy, communication and delivery personally from first call to launch.
+        <p className="relative z-10 mt-3 text-[13px] leading-[1.6] text-white/70 sm:mt-4 sm:text-[13.5px]">
+          Founder-led studio, clear from day one. You talk directly with the developer building your site. Design and marketing specialists join per project, and their names are shared in your proposal before work starts.
         </p>
 
-        {/* 3 Crisp Studio Proof Stats */}
+        {/* 3 Real Proof Chips */}
         <div className="relative z-10 mt-4 grid grid-cols-3 divide-x divide-white/[0.08] rounded-xl border border-white/[0.08] bg-[#040712]/70 py-2.5 text-center sm:mt-5 sm:rounded-2xl sm:py-3">
+          <button
+            type="button"
+            onClick={() => scrollToId('portfolio')}
+            className="px-2 transition hover:text-cyan-300"
+          >
+            <span className="block text-sm font-semibold text-white sm:text-base">3 Live</span>
+            <span className="text-[10.5px] text-white/50">Client Projects</span>
+          </button>
           <div className="px-2">
-            <span className="block text-base font-semibold tabular-nums text-white">100%</span>
-            <span className="text-[10.5px] text-white/48">Founder-led</span>
+            <span className="block text-sm font-semibold text-cyan-300 sm:text-base">Multan</span>
+            <span className="text-[10.5px] text-white/50">Remote Worldwide</span>
           </div>
           <div className="px-2">
-            <span className="block text-base font-semibold tabular-nums text-cyan-300">24h</span>
-            <span className="text-[10.5px] text-white/48">Fast reply</span>
-          </div>
-          <div className="px-2">
-            <span className="block text-base font-semibold tabular-nums text-emerald-300">Global</span>
-            <span className="text-[10.5px] text-white/48">Remote work</span>
+            <span className="block text-sm font-semibold text-emerald-300 sm:text-base">Mon–Sat</span>
+            <span className="text-[10.5px] text-white/50">10 AM–10 PM PKT</span>
           </div>
         </div>
 
@@ -205,6 +191,28 @@ function FounderPassCard() {
               {skill}
             </span>
           ))}
+        </div>
+
+        {/* GitHub & LinkedIn Proof Links */}
+        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2">
+          <a
+            href="https://github.com/samagenticai"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition hover:border-cyan-300/50 hover:text-cyan-200"
+          >
+            <span>GitHub</span>
+            <span>↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/syed-ahmad-mohayyudin/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition hover:border-cyan-300/50 hover:text-cyan-200"
+          >
+            <span>LinkedIn</span>
+            <span>↗</span>
+          </a>
         </div>
 
         {/* Direct CTA inside Pass */}
@@ -223,10 +231,7 @@ function FounderPassCard() {
   )
 }
 
-export default function AboutStudio({ aboutContent, teamMembers }) {
-  const [lens, setLens] = useState('edge') // 'edge' | 'squad'
-  const [activeMember, setActiveMember] = useState(0)
-
+export default function AboutStudio({ aboutContent }) {
   return (
     <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
       {/* LEFT: Interactive 3D Tiltable Founder Studio Pass */}
@@ -259,150 +264,58 @@ export default function AboutStudio({ aboutContent, teamMembers }) {
             aria-hidden="true"
           />
 
-          {/* Interactive Lens Switcher Bar */}
+          {/* Interactive Studio Approach Header */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-            <div className="grid w-full grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-[#040712]/75 p-1 sm:w-auto sm:min-w-[260px]">
-              <button
-                type="button"
-                onClick={() => setLens('edge')}
-                className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                  lens === 'edge'
-                    ? 'bg-white font-semibold text-[#05060f] shadow-sm'
-                    : 'text-white/60 hover:text-white'
-                }`}
-              >
-                Mission &amp; Edge
-              </button>
-              <button
-                type="button"
-                onClick={() => setLens('squad')}
-                className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                  lens === 'squad'
-                    ? 'bg-white font-semibold text-[#05060f] shadow-sm'
-                    : 'text-white/60 hover:text-white'
-                }`}
-              >
-                Studio Squad
-              </button>
-            </div>
-
-            <span className="hidden text-[11.5px] font-medium text-white/45 sm:inline">
-              {lens === 'edge' ? 'How we deliver' : '3 core disciplines'}
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
+              How Our Studio Works
+            </span>
+            <span className="text-[11.5px] font-medium text-white/45">
+              Transparent delivery from proposal to launch
             </span>
           </div>
 
-          {lens === 'edge' ? (
-            <div key="edge" className="hero-fade space-y-4">
-              {/* Highlighted Mission Statement */}
-              <div className="relative overflow-hidden rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.05] p-4 pl-5">
-                <span
-                  className="pointer-events-none absolute top-3 bottom-3 left-0 w-[3px] rounded-r-full bg-cyan-300"
-                  aria-hidden="true"
-                />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
-                  Our Mission
-                </span>
-                <p className="mt-1.5 text-[15px] font-medium leading-relaxed text-white">
-                  {aboutContent.mission}
-                </p>
-              </div>
-
-              {/* 3 Principle Cards */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {PRINCIPLES.map((item) => (
-                  <div
-                    key={item.id}
-                    className="rounded-2xl border border-white/[0.08] bg-[#040712]/65 p-4 transition-colors duration-200 hover:border-white/20"
-                  >
-                    <span
-                      className="mb-3 grid h-9 w-9 place-content-center rounded-xl border"
-                      style={{
-                        borderColor: `${item.accent}40`,
-                        backgroundColor: `${item.accent}15`,
-                        color: item.accent,
-                      }}
-                    >
-                      <PrincipleIcon id={item.id} />
-                    </span>
-                    <h4 className="text-[14px] font-semibold tracking-[-0.01em] text-white">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-white/60">
-                      {item.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
+          <div className="space-y-4">
+            {/* Highlighted Mission Statement */}
+            <div className="relative overflow-hidden rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.05] p-4 pl-5">
+              <span
+                className="pointer-events-none absolute top-3 bottom-3 left-0 w-[3px] rounded-r-full bg-cyan-300"
+                aria-hidden="true"
+              />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
+                Founder-Led Studio
+              </span>
+              <p className="mt-1.5 text-[15px] font-medium leading-relaxed text-white">
+                {aboutContent.mission}
+              </p>
             </div>
-          ) : (
-            <div key="squad" className="hero-fade space-y-2.5">
-              {teamMembers.map((member, i) => {
-                const meta = SQUAD_META[i] || SQUAD_META[0]
-                const isSelected = i === activeMember
 
-                return (
-                  <button
-                    key={member.name}
-                    type="button"
-                    onMouseEnter={() => setActiveMember(i)}
-                    onClick={() => setActiveMember(i)}
-                    className="flex w-full items-start gap-3.5 rounded-2xl border p-3.5 text-left transition-[border-color,background-color] duration-200 sm:p-4"
-                    style={
-                      isSelected
-                        ? {
-                            borderColor: `${meta.accent}52`,
-                            background: `radial-gradient(240px circle at 6% 50%, ${meta.accent}18, rgba(255,255,255,0.03) 72%)`,
-                          }
-                        : {
-                            borderColor: 'rgba(255,255,255,0.07)',
-                            backgroundColor: 'rgba(255,255,255,0.02)',
-                          }
-                    }
+            {/* 3 Principle Cards */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {PRINCIPLES.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-2xl border border-white/[0.08] bg-[#040712]/65 p-4 transition-colors duration-200 hover:border-white/20"
+                >
+                  <span
+                    className="mb-3 grid h-9 w-9 place-content-center rounded-xl border"
+                    style={{
+                      borderColor: `${item.accent}40`,
+                      backgroundColor: `${item.accent}15`,
+                      color: item.accent,
+                    }}
                   >
-                    <span
-                      className="grid h-10 w-10 shrink-0 place-content-center rounded-xl border text-xs font-bold tracking-tight"
-                      style={{
-                        borderColor: `${meta.accent}45`,
-                        backgroundColor: `${meta.accent}18`,
-                        color: meta.accent,
-                      }}
-                    >
-                      {meta.initials}
-                    </span>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                          <h4 className="text-[14.5px] font-semibold text-white">{member.name}</h4>
-                          <p className="text-[12px] font-medium" style={{ color: meta.accent }}>
-                            {member.role}
-                          </p>
-                        </div>
-                        <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 text-[10.5px] font-medium text-white/70">
-                          {member.type}
-                        </span>
-                      </div>
-
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-white/68">
-                        {member.bio}
-                      </p>
-
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        {meta.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="rounded-md border border-white/[0.07] bg-[#040712]/70 px-2 py-0.5 text-[11px] text-white/70"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </button>
-                )
-              })}
+                    <PrincipleIcon id={item.id} />
+                  </span>
+                  <h4 className="text-[14px] font-semibold tracking-[-0.01em] text-white">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-white/60">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>

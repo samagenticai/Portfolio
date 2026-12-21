@@ -100,7 +100,7 @@ export const services = [
     shortLabel: 'Design',
     title: 'Graphic Design & Branding',
     description: 'Consistent, clean visuals across your brand and social channels.',
-    accent: '#fbbf24',
+    accent: '#5eead4',
     items: [
       'Social media posts & ad creatives',
       'Restaurant menus, flyers & banners',
@@ -114,7 +114,7 @@ export const services = [
     shortLabel: 'SEO & Marketing',
     title: 'Digital Marketing & SEO',
     description: 'Practical search optimization so local customers find you first.',
-    accent: '#34d399',
+    accent: '#6ee7b7',
     items: [
       'On-page SEO & keyword research',
       'Local SEO & Google Business Profile',
@@ -128,7 +128,7 @@ export const services = [
     shortLabel: 'Social Media',
     title: 'Social Media Management',
     description: 'Planned posts and visuals to keep your pages active and professional.',
-    accent: '#a78bfa',
+    accent: '#22d3ee',
     items: [
       'Monthly content calendars',
       'Post designs & captions',
@@ -156,7 +156,7 @@ export const services = [
     shortLabel: 'Digital Support',
     title: 'Business Digital Support',
     description: 'Everyday content, brochures and digital admin handled cleanly.',
-    accent: '#fb7185',
+    accent: '#2dd4bf',
     items: [
       'Website & service copywriting',
       'Brochures & company profiles',
@@ -196,7 +196,7 @@ export const industries = [
       'Promotional offer graphics & local SEO',
     ],
     extra: 'Marketing: Menu design, seasonal offers, social calendars & local search setup.',
-    accent: '#fbbf24',
+    accent: '#5eead4',
     businessPreset: 'Restaurant / Café',
   },
   {

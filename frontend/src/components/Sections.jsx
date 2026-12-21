@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -40,10 +40,7 @@ const sectionBase = 'relative flex items-center overflow-x-clip px-4 py-14 sm:px
 
 export function Hero() {
   const root = useRef(null)
-  const modes = heroContent.modes
-  const [modeIdx, setModeIdx] = useState(0)
   const [previewIdx, setPreviewIdx] = useState(0)
-  const mode = modes[modeIdx]
   const liveProjects = projects.filter((p) => p && p.live)
   const mobilePreview = liveProjects[previewIdx] || liveProjects[0]
 
@@ -67,18 +64,6 @@ export function Hero() {
 
     return () => ctx.revert()
   }, [])
-
-  // Gently cycle the 3D studio ambient monitor & lighting on desktop
-  useEffect(() => {
-    window.__sceneMood = mode.id
-    window.dispatchEvent(new CustomEvent('scene:mood', { detail: mode.id }))
-  }, [mode.id])
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const timer = setTimeout(() => setModeIdx((i) => (i + 1) % modes.length), 6500)
-    return () => clearTimeout(timer)
-  }, [modeIdx, modes.length])
 
   return (
     <section

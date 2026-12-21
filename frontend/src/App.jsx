@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { fetchProjects } from './api.js'
@@ -8,8 +8,6 @@ import Footer from './components/Footer.jsx'
 import ScrollSkeletonGuard from './components/ScrollSkeletonGuard.jsx'
 import { About, Contact, FAQ, Hero, Industries, Portfolio, Process, Services } from './components/Sections.jsx'
 import { initScroll, pauseScroll, resumeScroll, scrollToId } from './lib/scroll.js'
-
-const Experience = lazy(() => import('./components/Experience.jsx'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -30,22 +28,19 @@ export default function App() {
   const [menu, setMenu] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [inquiryPreset, setInquiryPreset] = useState(null)
-  const [show3D, setShow3D] = useState(false)
-
-  useEffect(() => initScroll(), [])
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'dark'
+    return window.localStorage.getItem('sa-theme') || 'dark'
+  })
 
   useEffect(() => {
-    const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 768
-    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!isDesktop || reduced) return undefined
-    const start = () => setShow3D(true)
-    if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(start, { timeout: 1400 })
-      return () => window.cancelIdleCallback(id)
-    }
-    const timer = window.setTimeout(start, 600)
-    return () => window.clearTimeout(timer)
-  }, [])
+    document.documentElement.dataset.theme = theme
+    window.localStorage.setItem('sa-theme', theme)
+  }, [theme])
+
+  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
+
+  useEffect(() => initScroll(), [])
 
   useEffect(() => {
     let alive = true
@@ -154,23 +149,23 @@ export default function App() {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-20 bg-[#05060f]"
+        className={`pointer-events-none fixed inset-0 -z-20 transition-colors duration-300 ${
+          theme === 'light' ? 'bg-[#f2f7fb]' : 'bg-[#050B18]'
+        }`}
         style={{
           backgroundImage:
-            'radial-gradient(circle at 80% 18%, rgba(34, 211, 238, 0.14), transparent 42%), radial-gradient(circle at 18% 72%, rgba(16, 185, 129, 0.08), transparent 45%)',
+            theme === 'light'
+              ? 'radial-gradient(circle at 82% 16%, rgba(83, 234, 253, 0.16), transparent 46%), radial-gradient(circle at 16% 78%, rgba(129, 245, 219, 0.14), transparent 48%)'
+              : 'linear-gradient(135deg, #050B18 0%, #0B192F 100%)',
         }}
       />
-      {show3D && (
-        <Suspense fallback={null}>
-          <Experience />
-        </Suspense>
-      )}
 
       <header>
         <nav
           aria-label="Primary navigation"
-          className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 border-none px-4 py-3.5 transition-[background-color,backdrop-filter] duration-300 sm:px-5 md:px-12 lg:px-16 ${scrolled || menu ? 'nav-glass' : 'bg-[#05060f]/0'
-            }`}
+          className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 border-none px-4 py-3.5 transition-[background-color,backdrop-filter] duration-300 sm:px-5 md:px-12 lg:px-16 ${
+            scrolled || menu ? 'nav-glass' : theme === 'light' ? 'bg-transparent' : 'bg-[#080F1F]/80 backdrop-blur-md'
+          }`}
           style={{ paddingTop: 'max(0.85rem, env(safe-area-inset-top))' }}
         >
         <button
@@ -208,6 +203,24 @@ export default function App() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            className="grid h-10 w-10 place-content-center rounded-full border border-white/15 bg-black/30 text-white transition hover:border-cyan-300/60 hover:text-cyan-300"
+          >
+            {theme === 'dark' ? (
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            ) : (
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
+          </button>
           <button
             onClick={() => go('contact')}
             className="hidden rounded-full border border-white/25 px-4 py-2 text-xs font-semibold transition duration-200 hover:bg-white hover:text-black sm:inline-flex md:text-sm"

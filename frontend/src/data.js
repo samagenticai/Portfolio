@@ -13,7 +13,7 @@ export const brand = {
   whatsappHref: 'https://wa.me/923236177455',
   location: 'Multan, Pakistan · Remote Worldwide',
   workingHours: 'Mon to Sat, 10:00 AM to 10:00 PM PKT',
-  photo: '',
+  photo: '/founder.webp',
   socials: [
     { id: 'github', label: 'GitHub', href: 'https://github.com/samagenticai' },
     { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/syed-ahmad-mohayyudin/' },

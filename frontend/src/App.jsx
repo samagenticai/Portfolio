@@ -82,7 +82,6 @@ export default function App() {
   }, [menu])
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true })
     const ctx = gsap.context(() => {
       ALL_SECTIONS.forEach((id) => {
@@ -112,24 +111,6 @@ export default function App() {
           }
         },
       })
-
-      if (!reduced) {
-        gsap.utils.toArray('[data-reveal]').forEach((el, i) =>
-          gsap.from(el, {
-            y: 22,
-            opacity: 0,
-            duration: 0.65,
-            delay: Math.min(i * 0.02, 0.1),
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 90%',
-              toggleActions: 'play none none none',
-              fastScrollEnd: true,
-            },
-          }),
-        )
-      }
     })
     return () => ctx.revert()
   }, [])

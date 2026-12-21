@@ -1,321 +1,125 @@
-import { useState } from 'react'
 import { brand } from '../data.js'
 import { scrollToId } from '../lib/scroll.js'
 
-const PRINCIPLES = [
+const PILLARS = [
   {
-    id: 'contact',
-    title: 'One Direct Contact',
-    text: 'Talk directly with the founder from first idea to launch, never passed around.',
-    accent: '#67e8f9',
+    no: '01',
+    title: 'Direct Founder Contact',
+    text: 'Talk directly with the developer building your site from kickoff to launch.',
   },
   {
-    id: 'timeline',
-    title: 'Clear Scope & Timelines',
-    text: 'Exact deliverables, honest schedules and regular visual previews.',
-    accent: '#34d399',
+    no: '02',
+    title: 'Transparent Proposals',
+    text: 'Design and marketing specialists join per project, named clearly before work starts.',
   },
   {
-    id: 'remote',
-    title: 'Pakistan & Worldwide',
-    text: 'Smooth remote collaboration across timezones with fast WhatsApp & email replies.',
-    accent: '#a78bfa',
+    no: '03',
+    title: 'Multan · Remote Worldwide',
+    text: 'Available Mon–Sat, 10 AM–10 PM PKT for local businesses and global clients.',
   },
 ]
 
-const FOUNDER_STACK = ['React', 'MERN Stack', 'Node.js', 'Tailwind CSS', 'SEO']
-
-function PrincipleIcon({ id, className = 'h-4 w-4' }) {
-  const p = {
-    className,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: '1.8',
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    'aria-hidden': 'true',
-  }
-  if (id === 'contact') {
-    return (
-      <svg {...p}>
-        <circle cx="12" cy="8" r="3.5" />
-        <path d="M5 20a7 7 0 0 1 14 0" />
-      </svg>
-    )
-  }
-  if (id === 'timeline') {
-    return (
-      <svg {...p}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </svg>
-    )
-  }
-  return (
-    <svg {...p}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
-    </svg>
-  )
-}
-
-function FounderPassCard() {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 30, gy: 20 })
-
-  const handleMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    const nx = (e.clientX - r.left) / r.width - 0.5
-    const ny = (e.clientY - r.top) / r.height - 0.5
-    setTilt({
-      rx: -ny * 10,
-      ry: nx * 12,
-      gx: Math.round((nx + 0.5) * 100),
-      gy: Math.round((ny + 0.5) * 100),
-    })
-  }
-
-  const handleLeave = () => setTilt({ rx: 0, ry: 0, gx: 30, gy: 20 })
-
-  return (
-    <div
-      data-reveal
-      className="min-w-0"
-      style={{ perspective: '1000px' }}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-    >
-      <div
-        className="relative overflow-hidden rounded-2xl border border-white/[0.13] bg-[#070b18]/90 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.65)] backdrop-blur-2xl transition-transform duration-300 ease-out sm:rounded-[26px] sm:p-6"
-        style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          transformStyle: 'preserve-3d',
-        }}
-      >
-        {/* Top metallic sheen hairline */}
-        <span
-          className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/80 to-transparent"
-          aria-hidden="true"
-        />
-
-        {/* Cursor-tracked holographic foil glare */}
-        <div
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(260px circle at ${tilt.gx}% ${tilt.gy}%, rgba(103,232,249,0.14), rgba(167,139,250,0.06) 42%, transparent 70%)`,
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Subtle Studio Pass Lanyard Slot Detail */}
-        <div className="relative z-10 mb-3.5 flex items-center justify-between gap-2 sm:mb-5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.08] px-2.5 py-1 text-[11px] font-medium text-emerald-200">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            </span>
-            Studio Pass
-          </span>
-
-          <span
-            className="h-1.5 w-10 rounded-full border border-white/15 bg-black/60"
-            aria-hidden="true"
-          />
-
-          <span className="text-[11px] font-semibold tracking-[0.06em] text-cyan-300/85">
-            FOUNDER
-          </span>
-        </div>
-
-        {/* Founder Identity Header */}
-        <div className="relative z-10 flex items-center gap-3.5 sm:gap-4">
-          <div className="relative grid h-13 w-13 shrink-0 place-content-center rounded-2xl border border-cyan-300/35 bg-gradient-to-br from-cyan-300/18 via-teal-300/8 to-[#040712] shadow-[0_10px_28px_rgba(103,232,249,0.2)] sm:h-16 sm:w-16">
-            <img
-              src={brand.logo}
-              alt={brand.name}
-              className="h-9 w-9 object-contain drop-shadow-[0_0_12px_rgba(103,232,249,0.45)] sm:h-12 sm:w-12"
-            />
-            <span
-              className="absolute -right-1 -bottom-1 grid h-5 w-5 place-content-center rounded-full border border-[#070b18] bg-cyan-300 text-[10px] font-bold text-[#05060f]"
-              aria-hidden="true"
-            >
-              ✓
-            </span>
-          </div>
-
-          <div className="min-w-0">
-            <h3 className="truncate text-lg font-semibold tracking-[-0.02em] text-white sm:text-xl">
-              Syed Ahmad Mohayyudin
-            </h3>
-            <p className="text-[12.5px] font-medium text-cyan-300/90 sm:text-[13px]">
-              Founder · MERN Stack Developer, Multan
-            </p>
-            <p className="mt-0.5 text-[11.5px] text-white/50 sm:text-[12px]">
-              Syed Ahmad Digital Solutions
-            </p>
-          </div>
-        </div>
-
-        {/* Founder Bio */}
-        <p className="relative z-10 mt-3 text-[13px] leading-[1.6] text-white/70 sm:mt-4 sm:text-[13.5px]">
-          Founder-led studio, clear from day one. You talk directly with the developer building your site. Design and marketing specialists join per project, and their names are shared in your proposal before work starts.
-        </p>
-
-        {/* 3 Real Proof Chips */}
-        <div className="relative z-10 mt-4 grid grid-cols-3 divide-x divide-white/[0.08] rounded-xl border border-white/[0.08] bg-[#040712]/70 py-2.5 text-center sm:mt-5 sm:rounded-2xl sm:py-3">
-          <button
-            type="button"
-            onClick={() => scrollToId('portfolio')}
-            className="px-2 transition hover:text-cyan-300"
-          >
-            <span className="block text-sm font-semibold text-white sm:text-base">3 Live</span>
-            <span className="text-[10.5px] text-white/50">Client Projects</span>
-          </button>
-          <div className="px-2">
-            <span className="block text-sm font-semibold text-cyan-300 sm:text-base">Multan</span>
-            <span className="text-[10.5px] text-white/50">Remote Worldwide</span>
-          </div>
-          <div className="px-2">
-            <span className="block text-sm font-semibold text-emerald-300 sm:text-base">Mon–Sat</span>
-            <span className="text-[10.5px] text-white/50">10 AM–10 PM PKT</span>
-          </div>
-        </div>
-
-        {/* Core Craft Stack Pills */}
-        <div className="relative z-10 mt-4 flex flex-wrap gap-1.5">
-          {FOUNDER_STACK.map((skill) => (
-            <span
-              key={skill}
-              className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11.5px] font-medium text-white/75"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-
-        {/* GitHub & LinkedIn Proof Links */}
-        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2">
-          <a
-            href="https://github.com/samagenticai"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition hover:border-cyan-300/50 hover:text-cyan-200"
-          >
-            <span>GitHub</span>
-            <span>↗</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/syed-ahmad-mohayyudin/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition hover:border-cyan-300/50 hover:text-cyan-200"
-          >
-            <span>LinkedIn</span>
-            <span>↗</span>
-          </a>
-        </div>
-
-        {/* Direct CTA inside Pass */}
-        <div className="relative z-10 mt-4 border-t border-white/[0.08] pt-3.5 sm:mt-5 sm:pt-4">
-          <button
-            type="button"
-            onClick={() => scrollToId('contact')}
-            className="flex min-h-[42px] w-full items-center justify-between rounded-xl bg-gradient-to-r from-cyan-300 to-teal-300 px-4 py-2 text-[13px] font-semibold text-[#05060f] shadow-[0_10px_28px_rgba(103,232,249,0.22)] transition-[filter,transform] duration-200 active:scale-[0.99] hover:brightness-110 sm:min-h-[44px] sm:py-2.5"
-          >
-            <span>Start a conversation</span>
-            <span>→</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export default function AboutStudio({ aboutContent }) {
   return (
-    <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-      {/* LEFT: Interactive 3D Tiltable Founder Studio Pass */}
-      <div className="min-w-0 lg:col-span-5">
-        <FounderPassCard />
+    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      {/* LEFT: Editorial Agency Founder Portrait */}
+      <div className="lg:col-span-5">
+        <div className="group relative mx-auto max-w-[380px] overflow-hidden rounded-[26px] border border-white/12 bg-[#111C30] shadow-[0_24px_60px_rgba(0,0,0,0.45)] lg:max-w-none">
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#080F1F]">
+            <img
+              src={brand.photo || '/founder.webp'}
+              alt="Syed Ahmad Mohayyudin — Founder & MERN Stack Developer"
+              width="720"
+              height="900"
+              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050B18] via-[#050B18]/25 to-transparent"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/35 bg-[#050B18]/80 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-cyan-300 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+              Founder &amp; Lead Developer
+            </span>
+            <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">
+              Syed Ahmad Mohayyudin
+            </h3>
+            <p className="mt-0.5 text-xs text-white/75">
+              MERN Stack Developer · Multan, Pakistan
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* RIGHT: Editorial Philosophy + Interactive Studio Lens Card */}
+      {/* RIGHT: Clean Agency Editorial Story */}
       <div className="min-w-0 space-y-6 lg:col-span-7">
         <div>
           <h2
             id="about-heading"
-            className="text-[clamp(1.6rem,3vw,2.45rem)] font-semibold leading-[1.14] tracking-[-0.028em] text-white"
+            className="text-[clamp(1.65rem,3.1vw,2.55rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-white"
           >
             {aboutContent.headingLead}{' '}
             <span className="text-white/55">{aboutContent.headingAccent}</span>
           </h2>
-          <p className="mt-3 text-[15px] leading-[1.68] text-white/66">
-            {aboutContent.summary}
+          <p className="mt-3.5 max-w-xl text-[15px] leading-[1.68] text-white/70">
+            Founder-led studio, clear from day one. You work directly with the developer engineering your website, while specialist designers and marketers join per project as needed.
           </p>
         </div>
 
-        {/* Unified Interactive Studio Lens Panel */}
-        <div
-          data-reveal
-          className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070b18]/85 p-4 shadow-[0_22px_65px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:rounded-[24px] sm:p-6"
-        >
-          <span
-            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/55 to-transparent"
-            aria-hidden="true"
-          />
-
-          {/* Interactive Studio Approach Header */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
-              How Our Studio Works
-            </span>
-            <span className="text-[11.5px] font-medium text-white/45">
-              Transparent delivery from proposal to launch
-            </span>
-          </div>
-
-          <div className="space-y-4">
-            {/* Highlighted Mission Statement */}
-            <div className="relative overflow-hidden rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.05] p-4 pl-5">
-              <span
-                className="pointer-events-none absolute top-3 bottom-3 left-0 w-[3px] rounded-r-full bg-cyan-300"
-                aria-hidden="true"
-              />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
-                Founder-Led Studio
+        {/* Minimal Editorial Pillars (no heavy nested cards) */}
+        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          {PILLARS.map((item) => (
+            <div key={item.no} className="flex items-start gap-4 py-4">
+              <span className="mt-0.5 text-xs font-bold tabular-nums text-cyan-300">
+                {item.no}
               </span>
-              <p className="mt-1.5 text-[15px] font-medium leading-relaxed text-white">
-                {aboutContent.mission}
-              </p>
+              <div className="min-w-0">
+                <h4 className="text-[15px] font-semibold text-white">{item.title}</h4>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-white/65">{item.text}</p>
+              </div>
             </div>
+          ))}
+        </div>
 
-            {/* 3 Principle Cards */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {PRINCIPLES.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-2xl border border-white/[0.08] bg-[#040712]/65 p-4 transition-colors duration-200 hover:border-white/20"
-                >
-                  <span
-                    className="mb-3 grid h-9 w-9 place-content-center rounded-xl border"
-                    style={{
-                      borderColor: `${item.accent}40`,
-                      backgroundColor: `${item.accent}15`,
-                      color: item.accent,
-                    }}
-                  >
-                    <PrincipleIcon id={item.id} />
-                  </span>
-                  <h4 className="text-[14px] font-semibold tracking-[-0.01em] text-white">
-                    {item.title}
-                  </h4>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-white/60">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+        {/* Clean Action & Proof Strip */}
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="button"
+            onClick={() => scrollToId('contact')}
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 py-2.5 text-xs font-semibold text-[#050B18] transition hover:brightness-110"
+          >
+            <span>Start a Conversation</span>
+            <span>→</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollToId('portfolio')}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition hover:border-cyan-300/50 hover:text-cyan-200"
+          >
+            3 Live Projects
+          </button>
+
+          <a
+            href="https://github.com/samagenticai"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/12 px-3.5 py-2.5 text-xs font-medium text-white/80 transition hover:border-white/30 hover:text-white"
+          >
+            GitHub ↗
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/syed-ahmad-mohayyudin/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/12 px-3.5 py-2.5 text-xs font-medium text-white/80 transition hover:border-white/30 hover:text-white"
+          >
+            LinkedIn ↗
+          </a>
         </div>
       </div>
     </div>

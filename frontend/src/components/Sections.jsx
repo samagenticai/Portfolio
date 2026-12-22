@@ -237,12 +237,13 @@ export function Portfolio({ projects, onRequestQuote }) {
 
 export function Process({ onRequestQuote }) {
   return (
-    <section id="process" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <ScrollSkeletonGuard>
-          <Label no="04">Project Builder</Label>
-          <ProcessAndPackages onRequestQuote={onRequestQuote} />
-        </ScrollSkeletonGuard>
+    <section
+      id="process"
+      aria-labelledby="process-heading"
+      className="pe relative overflow-x-clip border-t border-line bg-canvas px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-white"
+    >
+      <div className="mx-auto w-full max-w-7xl">
+        <ProcessAndPackages onRequestQuote={onRequestQuote} />
       </div>
     </section>
   )

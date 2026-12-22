@@ -1,243 +1,222 @@
-import { useState } from 'react'
-import { brand } from '../data.js'
+import { useEffect, useRef, useState } from 'react'
 
 const STAGES = [
   {
     no: '01',
-    title: 'Discovery',
-    window: 'Day 1',
-    headline: 'Align on goals, audience & scope',
-    summary: 'We review your business, competitors and target customers so every page has a clear purpose.',
-    outputs: ['Clear Project Scope', 'Timeline & Milestone Plan'],
-    service: 'Website Development',
+    title: 'Discover',
+    description: 'We understand your business, goals and customers.',
   },
   {
     no: '02',
     title: 'Design',
-    window: 'Days 2–4',
-    headline: 'Craft a modern visual direction',
-    summary: 'We design clean, mobile-first layouts and brand visuals that build instant trust with visitors.',
-    outputs: ['Interactive UI Preview', 'Brand & Color System'],
-    service: 'Graphic Design & Branding',
+    description: 'We create the visual direction and user experience.',
   },
   {
     no: '03',
-    title: 'Build',
-    window: 'Days 5–10',
-    headline: 'Engineer fast, responsive code',
-    summary: 'Production MERN or modern React build with WhatsApp lead capture, speed tuning and local SEO.',
-    outputs: ['Responsive Web Build', 'On-Page SEO & Speed'],
-    service: 'Website Development',
+    title: 'Develop',
+    description: 'We build, integrate and test your solution.',
   },
   {
     no: '04',
-    title: 'Launch',
-    window: 'Launch & Care',
-    headline: 'Go live smoothly with full support',
-    summary: 'Final device testing, live domain deployment, handover and optional ongoing updates.',
-    outputs: ['Live Domain Launch', 'Direct WhatsApp Support'],
-    service: 'Website Care & Support',
+    title: 'Launch & Support',
+    description: 'We launch your project and provide ongoing support.',
   },
 ]
 
-export default function ProcessAndPackages({ onRequestQuote }) {
-  const [activeIdx, setActiveIdx] = useState(0)
-  const stage = STAGES[activeIdx] || STAGES[0]
-  const progressPct = ((activeIdx + 1) / STAGES.length) * 100
+function DiagonalArrow({ className = 'h-4 w-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+    </svg>
+  )
+}
 
-  const handleStart = () => {
+export default function ProcessAndPackages({ onRequestQuote }) {
+  const sectionRef = useRef(null)
+  const [progress, setProgress] = useState(() => {
+    if (typeof window === 'undefined') return 1
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.25
+  })
+
+  // Subtle scroll-based timeline progress fill (respects prefers-reduced-motion)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    let rafId = 0
+    const computeProgress = () => {
+      rafId = 0
+      const el = sectionRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const vh = window.innerHeight || 800
+      // Start filling as section enters lower 82% of viewport; complete around upper 32%
+      const start = vh * 0.82
+      const end = vh * 0.22
+      const raw = (start - rect.top) / Math.max(1, start - end)
+      const clamped = Math.max(0.18, Math.min(1, raw))
+      setProgress(clamped)
+    }
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(computeProgress)
+    }
+
+    computeProgress()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  const handleStartProject = () => {
     onRequestQuote?.({
-      service: stage.service,
-      message: `Interested in starting a project (Stage ${stage.no}: ${stage.title}). Please share next steps.`,
+      service: 'Website Development',
+      message: 'Ready to start a new project. Please share how we can kick off discovery.',
     })
   }
 
   return (
-    <div className="space-y-8">
+    <div ref={sectionRef} className="space-y-14 md:space-y-20">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-        <div>
-          <h2 className="text-[clamp(1.65rem,3vw,2.45rem)] font-semibold leading-[1.14] tracking-[-0.028em] text-white">
-            How we deliver,{' '}
-            <span className="text-white/55">from brief to launch.</span>
-          </h2>
-        </div>
-        <span className="text-xs font-medium text-white/55">
-          Click any stage to inspect our workflow
-        </span>
+      <div className="max-w-2xl space-y-3">
+        <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
+          Process
+        </p>
+        <h2
+          id="process-heading"
+          className="font-display text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.032em] text-foreground"
+        >
+          From idea to launch.
+        </h2>
       </div>
 
-      {/* DESKTOP (md+): Connected Interactive Studio Pipeline */}
-      <div className="hidden space-y-6 md:block">
-        {/* Connected Milestone Rail */}
-        <div className="relative px-4 pt-2">
-          {/* Background track */}
+      {/* DESKTOP (md+): Minimal Horizontal Editorial Timeline */}
+      <div className="hidden md:block">
+        <div className="relative">
+          {/* Connecting Horizontal Line + Subtle Scroll Progress */}
           <div
-            className="absolute top-[26px] right-12 left-12 h-[2px] rounded-full bg-white/10"
+            className="relative mb-10 h-px w-full bg-line"
             aria-hidden="true"
-          />
-          {/* Active glowing progress fill */}
-          <div
-            className="absolute top-[26px] left-12 h-[2px] rounded-full bg-cyan-300 shadow-[0_0_12px_#53EAFD] transition-all duration-300"
-            style={{ width: `calc(${((activeIdx) / (STAGES.length - 1)) * 100}% - ${activeIdx === 0 ? 0 : 6}rem)` }}
-            aria-hidden="true"
-          />
+          >
+            <div
+              className="absolute inset-y-0 left-0 h-[1.5px] bg-brand transition-[width] duration-150 ease-out"
+              style={{ width: `${Math.round(progress * 100)}%` }}
+            />
+          </div>
 
-          <div className="relative grid grid-cols-4 gap-4">
-            {STAGES.map((item, idx) => {
-              const isCurrent = idx === activeIdx
-              const isDone = idx <= activeIdx
-
+          <ol className="grid grid-cols-4 gap-8 lg:gap-12">
+            {STAGES.map((stage, idx) => {
+              const stageThreshold = idx / (STAGES.length - 1)
+              const reached = progress >= stageThreshold - 0.08
               return (
-                <button
-                  key={item.no}
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  className="group flex flex-col items-start text-left focus:outline-none"
-                >
+                <li key={stage.no} className="relative min-w-0">
+                  {/* Minimal Milestone Node aligned directly onto the horizontal line above */}
                   <span
-                    className={`grid h-10 w-10 place-content-center rounded-full border text-xs font-bold tabular-nums transition-all duration-300 ${
-                      isCurrent
-                        ? 'scale-110 border-cyan-300 bg-cyan-300 text-[#050B18] shadow-[0_0_20px_rgba(83,234,253,0.45)]'
-                        : isDone
-                          ? 'border-cyan-300/60 bg-[#111C30] text-cyan-300'
-                          : 'border-white/15 bg-[#111C30] text-white/50 group-hover:border-white/35 group-hover:text-white'
+                    aria-hidden="true"
+                    className={`absolute -top-[45px] left-0 h-2.5 w-2.5 rounded-full border transition-colors duration-300 ${
+                      reached
+                        ? 'border-brand bg-brand'
+                        : 'border-line-strong bg-canvas'
                     }`}
-                  >
-                    {item.no}
-                  </span>
+                  />
 
                   <span
-                    className={`mt-3 text-base font-semibold transition-colors ${
-                      isCurrent ? 'text-white' : 'text-white/65 group-hover:text-white'
+                    className={`block font-display text-[clamp(2.5rem,3.8vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em] tabular-nums transition-colors duration-300 ${
+                      reached ? 'text-accent-text' : 'text-foreground/20'
                     }`}
                   >
-                    {item.title}
+                    {stage.no}
                   </span>
-                  <span className="text-[11.5px] font-medium text-white/45">{item.window}</span>
-                </button>
+
+                  <h3 className="mt-5 font-display text-[clamp(1.25rem,1.6vw,1.5rem)] font-bold tracking-[-0.02em] text-foreground">
+                    {stage.title}
+                  </h3>
+
+                  <p className="mt-2.5 text-[15px] leading-[1.65] text-secondary">
+                    {stage.description}
+                  </p>
+                </li>
               )
             })}
-          </div>
-        </div>
-
-        {/* Single Sleek Editorial Stage Spotlight */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111C30]/92 p-7 shadow-[0_22px_60px_rgba(0,0,0,0.45)]">
-          <div
-            className="pointer-events-none absolute top-0 left-0 h-[2px] bg-cyan-300 transition-all duration-300"
-            style={{ width: `${progressPct}%` }}
-            aria-hidden="true"
-          />
-
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-xl space-y-2">
-              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">
-                <span>Stage {stage.no}</span>
-                <span className="text-white/25">·</span>
-                <span className="text-white/60">{stage.window}</span>
-              </div>
-              <h3 className="text-2xl font-semibold tracking-[-0.02em] text-white">
-                {stage.headline}
-              </h3>
-              <p className="text-sm leading-relaxed text-white/70">{stage.summary}</p>
-            </div>
-
-            <div className="flex shrink-0 flex-col gap-3 lg:items-end">
-              <div className="flex flex-wrap gap-2">
-                {stage.outputs.map((out) => (
-                  <span
-                    key={out}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#080F1F]/80 px-3.5 py-1.5 text-xs font-medium text-white/85"
-                  >
-                    <span className="text-cyan-300">✓</span>
-                    <span>{out}</span>
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={handleStart}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 py-2.5 text-xs font-semibold text-[#050B18] transition hover:brightness-110"
-                >
-                  <span>Start Project</span>
-                  <span>→</span>
-                </button>
-                <a
-                  href={brand.whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-white transition hover:border-cyan-300/50 hover:text-cyan-200"
-                >
-                  WhatsApp ↗
-                </a>
-              </div>
-            </div>
-          </div>
+          </ol>
         </div>
       </div>
 
-      {/* MOBILE (< md): Clean Vertical Connected Timeline */}
-      <div className="relative space-y-4 pl-6 md:hidden">
+      {/* MOBILE (< md): Clean Vertical Editorial Timeline */}
+      <div className="relative pl-8 md:hidden">
+        {/* Vertical Connecting Line + Scroll Progress */}
         <div
-          className="absolute top-3 bottom-3 left-[13px] w-[2px] rounded-full bg-white/12"
+          className="absolute top-2 bottom-2 left-[5px] w-px bg-line"
           aria-hidden="true"
-        />
+        >
+          <div
+            className="w-[1.5px] bg-brand transition-[height] duration-150 ease-out"
+            style={{ height: `${Math.round(progress * 100)}%` }}
+          />
+        </div>
 
-        {STAGES.map((item, idx) => {
-          const isOpen = idx === activeIdx
-          return (
-            <div key={item.no} className="relative">
-              <button
-                type="button"
-                onClick={() => setActiveIdx(idx)}
-                className={`absolute top-3 -left-6 grid h-7 w-7 place-content-center rounded-full border text-[10px] font-bold tabular-nums transition ${
-                  isOpen
-                    ? 'border-cyan-300 bg-cyan-300 text-[#050B18]'
-                    : 'border-white/20 bg-[#111C30] text-white/70'
-                }`}
-                aria-label={`Stage ${item.no}: ${item.title}`}
-              >
-                {item.no}
-              </button>
+        <ol className="space-y-10">
+          {STAGES.map((stage, idx) => {
+            const stageThreshold = idx / (STAGES.length - 1)
+            const reached = progress >= stageThreshold - 0.08
+            return (
+              <li key={stage.no} className="relative min-w-0">
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-2 -left-[31px] h-2.5 w-2.5 rounded-full border transition-colors duration-300 ${
+                    reached
+                      ? 'border-brand bg-brand'
+                      : 'border-line-strong bg-canvas'
+                  }`}
+                />
 
-              <div
-                onClick={() => setActiveIdx(idx)}
-                className={`rounded-2xl border p-4 transition ${
-                  isOpen
-                    ? 'border-cyan-300/45 bg-[#111C30]'
-                    : 'border-white/10 bg-[#111C30]/60'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-[15px] font-semibold text-white">{item.title}</h3>
-                  <span className="text-[11px] font-medium text-cyan-300">{item.window}</span>
-                </div>
+                <span
+                  className={`block font-display text-[2.25rem] font-extrabold leading-none tracking-[-0.04em] tabular-nums ${
+                    reached ? 'text-accent-text' : 'text-foreground/25'
+                  }`}
+                >
+                  {stage.no}
+                </span>
 
-                {isOpen ? (
-                  <div className="mt-2 space-y-3">
-                    <p className="text-[13px] leading-relaxed text-white/70">{item.summary}</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.outputs.map((out) => (
-                        <span
-                          key={out}
-                          className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#080F1F] px-2.5 py-1 text-[11px] text-white/80"
-                        >
-                          <span className="text-cyan-300">✓</span>
-                          <span>{out}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <p className="mt-1 text-xs text-white/55">{item.headline}</p>
-                )}
-              </div>
-            </div>
-          )
-        })}
+                <h3 className="mt-3 font-display text-[1.25rem] font-bold tracking-[-0.02em] text-foreground">
+                  {stage.title}
+                </h3>
+
+                <p className="mt-1.5 text-[15px] leading-[1.65] text-secondary">
+                  {stage.description}
+                </p>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+
+      {/* Single Clear CTA Footer Strip */}
+      <div className="flex flex-col items-start justify-between gap-5 border-t border-line pt-10 sm:flex-row sm:items-center">
+        <p className="max-w-lg text-[15.5px] leading-relaxed text-secondary">
+          Have a project in mind? Let&apos;s map out the right approach together.
+        </p>
+
+        <button
+          type="button"
+          onClick={handleStartProject}
+          className="group inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-[10px] bg-brand px-6 py-3 text-[14.5px] font-semibold text-navy transition-colors duration-200 hover:bg-[#47DEF2] sm:w-auto"
+        >
+          <span>Start a Project</span>
+          <DiagonalArrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </button>
       </div>
     </div>
   )

@@ -1,330 +1,342 @@
 import { useState } from 'react'
-import { brand } from '../data.js'
 
-const SERVICE_META = {
-  'website-development': { tag: 'Fast Launch', timeline: '7–14 days' },
-  'graphic-design': { tag: 'Brand Ready', timeline: '3–7 days' },
-  'digital-marketing': { tag: 'Local Growth', timeline: 'Ongoing / 14 days' },
-  'social-media': { tag: 'Monthly Plan', timeline: 'Monthly cycle' },
-  'website-care': { tag: '24/48h Care', timeline: 'Priority care' },
-  'business-support': { tag: 'All-in-One', timeline: 'Flexible scope' },
+function ArrowIcon({ type = 'right', className = 'h-4 w-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {type === 'diag' ? (
+        <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+      ) : type === 'down' ? (
+        <path d="M3.5 6 8 10.5 12.5 6" />
+      ) : (
+        <path d="M3 8h10M9 4l4 4-4 4" />
+      )}
+    </svg>
+  )
 }
 
-function ServiceIcon({ id, className = 'h-5 w-5' }) {
-  const props = {
-    className,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: '1.75',
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    'aria-hidden': 'true',
+/**
+ * Custom architectural editorial illustrations for non-screenshot disciplines
+ * (UI/UX & Design, SEO & Marketing, AI & Automation). Clean, restrained, zero fake stats.
+ */
+function ServiceVisual({ svc }) {
+  if (svc.previewImage) {
+    return (
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-line bg-navy">
+        <img
+          src={svc.previewImage}
+          alt={`${svc.title} showcase`}
+          loading="lazy"
+          width="1280"
+          height="800"
+          className="h-full w-full object-cover object-top"
+        />
+      </div>
+    )
   }
 
-  switch (id) {
-    case 'website-development':
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="16" rx="3" />
-          <path d="M3 9h18" />
-          <path d="m10 13-2 2 2 2" />
-          <path d="m14 13 2 2-2 2" />
+  if (svc.previewType === 'design') {
+    return (
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-line bg-[#0B1424] p-6">
+        <svg viewBox="0 0 480 280" className="h-full w-full" fill="none" aria-hidden="true">
+          {/* Editorial grid & typography specimen */}
+          <rect x="16" y="16" width="210" height="248" rx="10" fill="#101C32" stroke="rgba(255,255,255,0.10)" />
+          <text x="36" y="54" fill="#22D3EE" fontSize="11" fontWeight="600" letterSpacing="2">DESIGN SYSTEM</text>
+          <text x="36" y="114" fill="#FFFFFF" fontSize="48" fontWeight="800" fontFamily="Manrope, sans-serif">Aa</text>
+          <text x="36" y="142" fill="#98A2B3" fontSize="12" fontFamily="Inter, sans-serif">Manrope · Inter</text>
+          <line x1="36" y1="166" x2="206" y2="166" stroke="rgba(255,255,255,0.10)" />
+          {/* Palette Swatches */}
+          <rect x="36" y="186" width="36" height="36" rx="6" fill="#080F1C" stroke="rgba(255,255,255,0.18)" />
+          <rect x="82" y="186" width="36" height="36" rx="6" fill="#22D3EE" />
+          <rect x="128" y="186" width="36" height="36" rx="6" fill="#F7F8FA" />
+          <rect x="174" y="186" width="32" height="36" rx="6" fill="#667085" />
+          <text x="36" y="242" fill="#667085" fontSize="10" fontFamily="Inter, sans-serif">IDENTITY · UI · PRINT</text>
+
+          {/* Wireframe layout preview */}
+          <rect x="244" y="16" width="220" height="148" rx="10" fill="#101C32" stroke="rgba(255,255,255,0.10)" />
+          <rect x="262" y="34" width="76" height="10" rx="5" fill="rgba(255,255,255,0.85)" />
+          <rect x="262" y="54" width="144" height="7" rx="3.5" fill="rgba(152,162,179,0.45)" />
+          <rect x="262" y="68" width="112" height="7" rx="3.5" fill="rgba(152,162,179,0.35)" />
+          <rect x="262" y="92" width="84" height="54" rx="6" fill="rgba(34,211,238,0.16)" stroke="#22D3EE" strokeOpacity="0.45" />
+          <rect x="358" y="92" width="88" height="54" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.10)" />
+
+          <rect x="244" y="180" width="220" height="84" rx="10" fill="#101C32" stroke="rgba(255,255,255,0.10)" />
+          <rect x="262" y="198" width="94" height="8" rx="4" fill="#22D3EE" fillOpacity="0.85" />
+          <rect x="262" y="216" width="174" height="6" rx="3" fill="rgba(152,162,179,0.4)" />
+          <rect x="262" y="230" width="140" height="6" rx="3" fill="rgba(152,162,179,0.3)" />
         </svg>
-      )
-    case 'graphic-design':
-      return (
-        <svg {...props}>
-          <path d="m12 19 7-7 3 3-7 7-3-3Z" />
-          <path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z" />
-          <path d="m2 2 7.586 7.586" />
-          <circle cx="11" cy="11" r="2" />
-        </svg>
-      )
-    case 'digital-marketing':
-      return (
-        <svg {...props}>
-          <path d="M3 20h18" />
-          <path d="M6 16v-4" />
-          <path d="M11 16V9" />
-          <path d="M16 16v-6" />
-          <path d="m6 9 5-4 4 3 5-5" />
-          <path d="M16 3h4v4" />
-        </svg>
-      )
-    case 'social-media':
-      return (
-        <svg {...props}>
-          <circle cx="18" cy="5" r="2.5" />
-          <circle cx="6" cy="12" r="2.5" />
-          <circle cx="18" cy="19" r="2.5" />
-          <path d="m8.2 10.8 7.5-4.4" />
-          <path d="m8.2 13.2 7.5 4.4" />
-        </svg>
-      )
-    case 'website-care':
-      return (
-        <svg {...props}>
-          <path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z" />
-          <path d="m9 12 2 2 4-4" />
-        </svg>
-      )
-    default:
-      return (
-        <svg {...props}>
-          <rect x="3" y="4" width="18" height="6" rx="2" />
-          <rect x="3" y="14" width="18" height="6" rx="2" />
-          <path d="M7 7h.01" />
-          <path d="M7 17h.01" />
-        </svg>
-      )
+      </div>
+    )
   }
+
+  if (svc.previewType === 'marketing') {
+    return (
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-line bg-[#0B1424] p-6">
+        <svg viewBox="0 0 480 280" className="h-full w-full" fill="none" aria-hidden="true">
+          {/* Search & Visibility Blueprint */}
+          <rect x="20" y="20" width="440" height="44" rx="8" fill="#101C32" stroke="rgba(255,255,255,0.12)" />
+          <circle cx="44" cy="42" r="7" stroke="#22D3EE" strokeWidth="2" />
+          <line x1="49" y1="47" x2="54" y2="52" stroke="#22D3EE" strokeWidth="2" strokeLinecap="round" />
+          <rect x="68" y="38" width="170" height="8" rx="4" fill="rgba(255,255,255,0.75)" />
+          <rect x="368" y="32" width="74" height="20" rx="5" fill="rgba(34,211,238,0.18)" />
+          <text x="383" y="46" fill="#22D3EE" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">LOCAL SEO</text>
+
+          {/* Clean organic growth trajectory */}
+          <rect x="20" y="82" width="440" height="178" rx="10" fill="#101C32" stroke="rgba(255,255,255,0.10)" />
+          <line x1="48" y1="224" x2="432" y2="224" stroke="rgba(255,255,255,0.08)" />
+          <line x1="48" y1="184" x2="432" y2="184" stroke="rgba(255,255,255,0.06)" strokeDasharray="4 4" />
+          <line x1="48" y1="144" x2="432" y2="144" stroke="rgba(255,255,255,0.06)" strokeDasharray="4 4" />
+
+          <path
+            d="M54 214 C118 206, 152 186, 214 172 C276 158, 326 130, 424 106"
+            stroke="#22D3EE"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          <circle cx="214" cy="172" r="4.5" fill="#0B1424" stroke="#22D3EE" strokeWidth="2.2" />
+          <circle cx="424" cy="106" r="5.5" fill="#22D3EE" />
+
+          <text x="48" y="246" fill="#98A2B3" fontSize="10.5" fontFamily="Inter, sans-serif">ON-PAGE SEO</text>
+          <text x="190" y="246" fill="#98A2B3" fontSize="10.5" fontFamily="Inter, sans-serif">GOOGLE PROFILE</text>
+          <text x="342" y="246" fill="#98A2B3" fontSize="10.5" fontFamily="Inter, sans-serif">SOCIAL REACH</text>
+        </svg>
+      </div>
+    )
+  }
+
+  // AI & Business Automation workflow architecture
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-line bg-[#0B1424] p-6">
+      <svg viewBox="0 0 480 280" className="h-full w-full" fill="none" aria-hidden="true">
+        <text x="24" y="34" fill="#22D3EE" fontSize="10.5" fontWeight="600" letterSpacing="2" fontFamily="Inter, sans-serif">
+          WORKFLOW AUTOMATION
+        </text>
+
+        {/* Connector Lines */}
+        <path d="M148 140 H188" stroke="#22D3EE" strokeWidth="2" strokeDasharray="4 4" />
+        <path d="M292 140 H332" stroke="#22D3EE" strokeWidth="2" strokeDasharray="4 4" />
+
+        {/* Node 1: Trigger */}
+        <rect x="24" y="94" width="124" height="92" rx="10" fill="#101C32" stroke="rgba(255,255,255,0.14)" />
+        <text x="40" y="122" fill="#98A2B3" fontSize="10" fontWeight="600" letterSpacing="1.2">01 · TRIGGER</text>
+        <text x="40" y="148" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily="Manrope, sans-serif">Lead Inquiry</text>
+        <text x="40" y="168" fill="#667085" fontSize="10.5" fontFamily="Inter, sans-serif">Web · WhatsApp</text>
+
+        {/* Node 2: AI Logic */}
+        <rect x="188" y="84" width="104" height="112" rx="10" fill="rgba(34,211,238,0.10)" stroke="#22D3EE" strokeOpacity="0.65" />
+        <text x="204" y="114" fill="#22D3EE" fontSize="10" fontWeight="600" letterSpacing="1.2">02 · ROUTE</text>
+        <text x="204" y="142" fill="#FFFFFF" fontSize="14" fontWeight="700" fontFamily="Manrope, sans-serif">AI Assist</text>
+        <text x="204" y="164" fill="#98A2B3" fontSize="10.5" fontFamily="Inter, sans-serif">Qualify &amp; tag</text>
+
+        {/* Node 3: Action */}
+        <rect x="332" y="94" width="124" height="92" rx="10" fill="#101C32" stroke="rgba(255,255,255,0.14)" />
+        <text x="348" y="122" fill="#98A2B3" fontSize="10" fontWeight="600" letterSpacing="1.2">03 · ACTION</text>
+        <text x="348" y="148" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily="Manrope, sans-serif">Instant Sync</text>
+        <text x="348" y="168" fill="#667085" fontSize="10.5" fontFamily="Inter, sans-serif">CRM · Reply</text>
+
+        <line x1="24" y1="234" x2="456" y2="234" stroke="rgba(255,255,255,0.08)" />
+        <text x="24" y="256" fill="#98A2B3" fontSize="10.5" fontFamily="Inter, sans-serif">
+          CONNECTED FORMS · WHATSAPP · CRM · OPERATIONS
+        </text>
+      </svg>
+    </div>
+  )
 }
 
-export default function ServiceCards({ services, onRequestQuote }) {
+export default function ServiceCards({ services = [], onRequestQuote }) {
   const [activeIdx, setActiveIdx] = useState(0)
-  const activeSvc = services[activeIdx] || services[0]
-  const activeMeta = SERVICE_META[activeSvc?.id] || { tag: 'Studio Service', timeline: 'Custom' }
+  const active = services[activeIdx] || services[0]
 
-  const handleQuote = (svc) => {
+  const handleDiscuss = (svc) => {
     onRequestQuote?.({
       service: svc.title,
-      message: `Interested in ${svc.title}. Please share timeline and pricing options.`,
+      message: `Interested in ${svc.title}. Please share approach, timeline and estimate.`,
     })
   }
 
   return (
-    <div className="space-y-6">
-      {/* MOBILE & TABLET (< lg): Sleek Agency Accordion Rows */}
-      <div className="divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070b18]/85 backdrop-blur-xl lg:hidden">
+    <div>
+      {/* DESKTOP (lg+): Editorial Split — Interactive List Left, Dynamic Visual Preview Right */}
+      <div className="hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
+        {/* Left: Large Typographic Service List with Horizontal Separators */}
+        <div className="lg:col-span-7">
+          <div className="divide-y divide-line border-y border-line">
+            {services.map((svc, idx) => {
+              const isSelected = idx === activeIdx
+              return (
+                <button
+                  key={svc.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onFocus={() => setActiveIdx(idx)}
+                  onClick={() => setActiveIdx(idx)}
+                  aria-current={isSelected ? 'true' : undefined}
+                  className="group relative flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  <div className="flex min-w-0 items-baseline gap-5">
+                    <span
+                      className={`text-xs font-semibold tabular-nums tracking-[0.1em] transition-colors duration-200 ${
+                        isSelected
+                          ? 'text-accent-text'
+                          : 'text-secondary group-hover:text-foreground'
+                      }`}
+                    >
+                      {svc.code}
+                    </span>
+
+                    <span
+                      className={`font-display text-[clamp(1.625rem,2.2vw,2.125rem)] font-bold leading-[1.15] tracking-[-0.025em] transition-colors duration-200 ${
+                        isSelected
+                          ? 'text-foreground'
+                          : 'text-secondary group-hover:text-foreground'
+                      }`}
+                    >
+                      {svc.title}
+                    </span>
+                  </div>
+
+                  <span
+                    className={`shrink-0 transition-all duration-200 ${
+                      isSelected
+                        ? 'translate-x-1 text-accent-text opacity-100'
+                        : 'translate-x-0 text-secondary opacity-40 group-hover:translate-x-1 group-hover:text-foreground group-hover:opacity-100'
+                    }`}
+                  >
+                    <ArrowIcon type="right" className="h-5 w-5" />
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Right: Dynamic Visual Preview Panel */}
+        {active && (
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <div key={active.id} className="hero-fade space-y-6">
+              <ServiceVisual svc={active} />
+
+              <div className="space-y-4">
+                <p className="text-[15.5px] leading-[1.65] text-secondary">
+                  {active.description}
+                </p>
+
+                <ul className="space-y-2.5 border-t border-line pt-4">
+                  {active.items.slice(0, 4).map((deliverable) => (
+                    <li
+                      key={deliverable}
+                      className="flex items-start gap-2.5 text-[14px] leading-snug text-foreground"
+                    >
+                      <span
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                        aria-hidden="true"
+                      />
+                      <span>{deliverable}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => handleDiscuss(active)}
+                    className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] bg-brand px-5 py-2.5 text-[14px] font-semibold text-navy transition-colors duration-200 hover:bg-[#47DEF2]"
+                  >
+                    <span>Discuss Your Project</span>
+                    <ArrowIcon
+                      type="diag"
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* MOBILE & TABLET (< lg): Clean Editorial Accordion */}
+      <div className="divide-y divide-line border-y border-line lg:hidden">
         {services.map((svc, idx) => {
           const isOpen = idx === activeIdx
-          const meta = SERVICE_META[svc.id] || { tag: 'Studio Service', timeline: 'Custom' }
-
           return (
-            <div key={svc.id} className="transition-colors">
+            <div key={svc.id}>
               <button
                 type="button"
-                onClick={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(isOpen ? -1 : idx)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition-colors active:bg-white/[0.03]"
+                className="flex min-h-[60px] w-full items-center justify-between gap-4 py-4 text-left"
               >
-                <div className="flex min-w-0 items-center gap-3">
+                <div className="flex min-w-0 items-baseline gap-3.5">
                   <span
-                    className="grid h-10 w-10 shrink-0 place-content-center rounded-xl border"
-                    style={{
-                      borderColor: `${svc.accent}40`,
-                      backgroundColor: isOpen ? `${svc.accent}20` : `${svc.accent}10`,
-                      color: svc.accent,
-                    }}
+                    className={`text-xs font-semibold tabular-nums ${
+                      isOpen ? 'text-accent-text' : 'text-secondary'
+                    }`}
                   >
-                    <ServiceIcon id={svc.id} className="h-4 w-4" />
+                    {svc.code}
                   </span>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold tabular-nums" style={{ color: svc.accent }}>
-                        {svc.code}
-                      </span>
-                      <span className="text-[11px] font-medium text-white/50">{meta.tag}</span>
-                    </div>
-                    <h3 className="truncate text-[15px] font-semibold text-white">{svc.title}</h3>
-                  </div>
+                  <h3
+                    className={`font-display text-[19px] font-bold leading-snug tracking-[-0.02em] sm:text-[22px] ${
+                      isOpen ? 'text-foreground' : 'text-secondary'
+                    }`}
+                  >
+                    {svc.title}
+                  </h3>
                 </div>
 
                 <span
-                  className={`grid h-7 w-7 shrink-0 place-content-center rounded-full border border-white/12 text-xs text-white/70 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 border-cyan-300/40 text-cyan-300' : ''
+                  className={`shrink-0 transition-transform duration-200 ${
+                    isOpen ? 'rotate-180 text-accent-text' : 'text-secondary'
                   }`}
-                  aria-hidden="true"
                 >
-                  ▾
+                  <ArrowIcon type="down" className="h-4 w-4" />
                 </span>
               </button>
 
               {isOpen && (
-                <div className="border-t border-white/[0.06] bg-white/[0.02] px-4 pt-3 pb-4">
-                  <p className="text-[13px] leading-relaxed text-white/70">{svc.description}</p>
-                  <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {svc.items.map((point) => (
-                      <li key={point} className="flex items-start gap-2 text-[12.5px] text-white/85">
-                        <span className="mt-0.5 font-bold" style={{ color: svc.accent }} aria-hidden="true">
-                          ✓
-                        </span>
-                        <span>{point}</span>
+                <div className="hero-fade space-y-4 pb-6 pt-1">
+                  <ServiceVisual svc={svc} />
+
+                  <p className="text-[14.5px] leading-[1.65] text-secondary">
+                    {svc.description}
+                  </p>
+
+                  <ul className="space-y-2">
+                    {svc.items.slice(0, 4).map((deliverable) => (
+                      <li
+                        key={deliverable}
+                        className="flex items-start gap-2.5 text-[13.5px] leading-snug text-foreground"
+                      >
+                        <span
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
+                          aria-hidden="true"
+                        />
+                        <span>{deliverable}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => handleQuote(svc)}
-                      className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-teal-300 px-4 py-2 text-xs font-semibold text-[#05060f]"
-                    >
-                      <span>Get a quote</span>
-                      <span>→</span>
-                    </button>
-                    <a
-                      href={brand.whatsappHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white"
-                    >
-                      WhatsApp ↗
-                    </a>
-                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDiscuss(svc)}
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2] sm:w-auto"
+                  >
+                    <span>Discuss Your Project</span>
+                    <ArrowIcon type="diag" className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               )}
             </div>
           )
         })}
-      </div>
-
-      {/* DESKTOP (lg+): Agency Editorial Split — Numbered Index + Sticky Capability Spotlight */}
-      <div className="hidden grid-cols-12 items-start gap-8 lg:grid">
-        {/* Left: Clean Editorial Capability Index */}
-        <div className="col-span-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {services.map((svc, idx) => {
-            const isSelected = idx === activeIdx
-            const meta = SERVICE_META[svc.id] || { tag: 'Studio Service' }
-
-            return (
-              <button
-                key={svc.id}
-                type="button"
-                onMouseEnter={() => setActiveIdx(idx)}
-                onClick={() => setActiveIdx(idx)}
-                className="group relative flex w-full items-center justify-between gap-4 py-4.5 pr-4 pl-3 text-left transition-colors duration-200 hover:bg-white/[0.025]"
-              >
-                <span
-                  className="absolute top-3 bottom-3 left-0 w-[3px] rounded-full transition-opacity duration-200"
-                  style={{
-                    backgroundColor: svc.accent,
-                    opacity: isSelected ? 1 : 0,
-                  }}
-                  aria-hidden="true"
-                />
-
-                <div className="flex min-w-0 items-center gap-4">
-                  <span
-                    className="text-sm font-bold tabular-nums transition-colors"
-                    style={{ color: isSelected ? svc.accent : 'rgba(255,255,255,0.35)' }}
-                  >
-                    {svc.code}
-                  </span>
-
-                  <div className="min-w-0">
-                    <h3
-                      className={`text-[17px] font-semibold tracking-[-0.015em] transition-colors ${
-                        isSelected ? 'text-white' : 'text-white/75 group-hover:text-white'
-                      }`}
-                    >
-                      {svc.title}
-                    </h3>
-                    <p className="mt-0.5 truncate text-[12.5px] text-white/50">
-                      {meta.tag} · {svc.items[0]}
-                    </p>
-                  </div>
-                </div>
-
-                <span
-                  className={`grid h-8 w-8 shrink-0 place-content-center rounded-full border text-xs transition-all duration-200 ${
-                    isSelected
-                      ? 'translate-x-0.5 border-transparent text-[#05060f]'
-                      : 'border-white/12 text-white/45 group-hover:border-white/30 group-hover:text-white'
-                  }`}
-                  style={isSelected ? { backgroundColor: svc.accent } : undefined}
-                  aria-hidden="true"
-                >
-                  →
-                </span>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Right: Active Service Spotlight Panel */}
-        {activeSvc && (
-          <div className="col-span-6">
-            <div className="relative overflow-hidden rounded-[24px] border border-white/[0.12] bg-[#070b18]/92 p-7 shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
-              <span
-                className="pointer-events-none absolute inset-x-10 top-0 h-px"
-                style={{
-                  background: `linear-gradient(90deg, transparent, ${activeSvc.accent}, transparent)`,
-                }}
-                aria-hidden="true"
-              />
-
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span
-                    className="grid h-11 w-11 place-content-center rounded-2xl border"
-                    style={{
-                      borderColor: `${activeSvc.accent}45`,
-                      backgroundColor: `${activeSvc.accent}18`,
-                      color: activeSvc.accent,
-                    }}
-                  >
-                    <ServiceIcon id={activeSvc.id} className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <span
-                      className="text-[11px] font-semibold uppercase tracking-[0.14em]"
-                      style={{ color: activeSvc.accent }}
-                    >
-                      {activeSvc.code} · {activeMeta.tag}
-                    </span>
-                    <p className="text-xs text-white/50">Typical delivery: {activeMeta.timeline}</p>
-                  </div>
-                </div>
-              </div>
-
-              <h3 className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-white">
-                {activeSvc.title}
-              </h3>
-              <p className="mt-2 text-[14.5px] leading-[1.65] text-white/70">
-                {activeSvc.description}
-              </p>
-
-              <div className="mt-6 border-t border-white/[0.08] pt-5">
-                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                  What&apos;s Included
-                </p>
-                <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {activeSvc.items.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-[13px] text-white/85"
-                    >
-                      <span className="mt-0.5 font-bold" style={{ color: activeSvc.accent }} aria-hidden="true">
-                        ✓
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 flex items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => handleQuote(activeSvc)}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-teal-300 px-5 py-3 text-sm font-semibold text-[#05060f] shadow-[0_10px_28px_rgba(103,232,249,0.22)] transition hover:brightness-110"
-                >
-                  <span>Request a Quote</span>
-                  <span>→</span>
-                </button>
-                <a
-                  href={brand.whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-medium text-white transition hover:border-emerald-400/50 hover:text-emerald-300"
-                >
-                  WhatsApp ↗
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   )

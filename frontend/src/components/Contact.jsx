@@ -4,11 +4,14 @@ import { hasRemoteContactApi, sendMessage } from '../api.js'
 
 const SERVICES_REQUIRED = [
   { value: 'Website Development', short: 'Website Dev' },
-  { value: 'Graphic Design & Branding', short: 'Design & Brand' },
-  { value: 'Digital Marketing & SEO', short: 'SEO & Marketing' },
-  { value: 'Social Media Management', short: 'Social Media' },
+  { value: 'Custom Software Development', short: 'Custom Software' },
+  { value: 'E-Commerce Development', short: 'E-Commerce' },
+  { value: 'UI/UX & Graphic Design', short: 'UI/UX & Design' },
+  { value: 'SEO & Digital Marketing', short: 'SEO & Marketing' },
+  { value: 'AI & Business Automation', short: 'AI & Automation' },
+  { value: 'Graphic Design & Branding', short: 'Branding' },
+  { value: 'Digital Marketing & SEO', short: 'SEO & Social' },
   { value: 'Website Care & Support', short: 'Site Care' },
-  { value: 'Business Digital Support', short: 'Digital Support' },
 ]
 
 const inputClass =

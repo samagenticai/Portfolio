@@ -150,32 +150,28 @@ export function Hero({ onRequestQuote }) {
 
 export function Services({ onRequestQuote }) {
   return (
-    <section id="services" aria-labelledby="services-heading" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <ScrollSkeletonGuard>
-          <Label no="01">Services</Label>
-          <div className="mb-6 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
-            <div>
-              <h2
-                id="services-heading"
-                className="text-[clamp(1.6rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white"
-              >
-                What we build and manage.
-              </h2>
-              <p className="mt-2 max-w-lg text-[14.5px] text-white/65 sm:text-[15px]">
-                Websites, branding, SEO and social media, all handled in one place.
-              </p>
-            </div>
-            <button
-              onClick={() => onRequestQuote?.({ service: 'Website Development' })}
-              className="hidden self-start rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-cyan-300 hover:bg-cyan-300/10 hover:text-cyan-200 md:inline-flex"
-            >
-              Request a Custom Quote →
-            </button>
-          </div>
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      className="pe relative overflow-x-clip border-t border-line bg-canvas px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-white"
+    >
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-12 max-w-2xl space-y-3 md:mb-16">
+          <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
+            Services
+          </p>
+          <h2
+            id="services-heading"
+            className="font-display text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.032em] text-foreground"
+          >
+            What we do best.
+          </h2>
+          <p className="max-w-xl text-[clamp(1rem,1.2vw,1.125rem)] leading-[1.65] text-secondary">
+            Everything your business needs to build, launch and grow its digital presence.
+          </p>
+        </div>
 
-          <ServiceCards services={services} onRequestQuote={onRequestQuote} />
-        </ScrollSkeletonGuard>
+        <ServiceCards services={services} onRequestQuote={onRequestQuote} />
       </div>
     </section>
   )

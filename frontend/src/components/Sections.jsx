@@ -288,31 +288,28 @@ export function Industries({ onRequestQuote }) {
 
 export function Portfolio({ projects, onRequestQuote }) {
   return (
-    <section id="portfolio" aria-labelledby="portfolio-heading" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <ScrollSkeletonGuard>
-          <Label no="03">Portfolio</Label>
-          <div className="mb-6 flex flex-col justify-between gap-4 md:mb-8 md:flex-row md:items-end">
-            <div>
-              <h2
-                id="portfolio-heading"
-                className="text-[clamp(1.6rem,3vw,2.55rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white"
-              >
-                Real work. <span className="text-white/55">Live projects.</span>
-              </h2>
-              <p className="mt-2 max-w-lg text-[14.5px] text-white/65 sm:text-[15px]">
-                Filter by category to inspect live builds, deliverables and measurable outcomes.
-              </p>
-            </div>
-            <span className="inline-flex self-start items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 md:self-auto">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              Live Production Projects
-            </span>
-          </div>
+    <section
+      id="portfolio"
+      aria-labelledby="portfolio-heading"
+      className="pe relative overflow-x-clip border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-offwhite"
+    >
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-12 max-w-2xl space-y-3 md:mb-16">
+          <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
+            Selected Work
+          </p>
+          <h2
+            id="portfolio-heading"
+            className="font-display text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.032em] text-foreground"
+          >
+            Projects we&apos;re proud of.
+          </h2>
+          <p className="max-w-xl text-[clamp(1rem,1.2vw,1.125rem)] leading-[1.65] text-secondary">
+            Explore the websites and digital products we&apos;ve designed and developed.
+          </p>
+        </div>
 
-          {/* Filterable Screenshot Cards FIRST -> Interactive 3D Book Shelf BELOW */}
-          <PortfolioShowcase projects={projects} onRequestQuote={onRequestQuote} />
-        </ScrollSkeletonGuard>
+        <PortfolioShowcase projects={projects} onRequestQuote={onRequestQuote} />
       </div>
     </section>
   )

@@ -12,7 +12,7 @@ import { initScroll, pauseScroll, resumeScroll, scrollToId } from './lib/scroll.
 
 gsap.registerPlugin(ScrollTrigger)
 
-const ALL_SECTIONS = ['hero', 'services', 'industries', 'portfolio', 'process', 'about', 'faq', 'contact']
+const ALL_SECTIONS = ['hero', 'portfolio', 'services', 'industries', 'process', 'about', 'faq', 'contact']
 
 export default function App() {
   const [projects, setProjects] = useState(fallbackProjects)
@@ -145,9 +145,9 @@ export default function App() {
 
       <main className="pointer-events-none relative z-10 w-full overflow-x-clip">
         <Hero onRequestQuote={handleRequestQuote} />
+        <Portfolio projects={projects} onRequestQuote={handleRequestQuote} />
         <Services onRequestQuote={handleRequestQuote} />
         <Industries onRequestQuote={handleRequestQuote} />
-        <Portfolio projects={projects} onRequestQuote={handleRequestQuote} />
         <Process onRequestQuote={handleRequestQuote} />
         <About />
         <FAQ />

@@ -1,495 +1,388 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { studioShowcaseItems } from '../data.js'
 
-const FILTER_TABS = [
-  'All Work',
-  'Websites',
-  'Graphic Design',
-  'SEO & Social',
-  'Branding',
-]
-
-function ExternalIcon({ className = 'h-3.5 w-3.5' }) {
+function DiagonalArrow({ className = 'h-4 w-4' }) {
   return (
     <svg
       className={className}
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.65"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
     </svg>
   )
 }
 
-function CardVisualCover({ item }) {
-  const accent = `hsl(${item.hue ?? 195}, 86%, 64%)`
-
-  if (item.coverImage) {
+function RevealFrame({ children, className = '', delay = 0 }) {
+  const ref = useRef(null)
+  const [visible, setVisible] = useState(() => {
+    if (typeof window === 'undefined') return true
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#040712]">
-        <img
-          src={item.coverImage}
-          alt={`${item.title} website preview`}
-          loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070b18] via-transparent to-transparent opacity-60"
-          aria-hidden="true"
-        />
-      </div>
+      window.innerWidth < 768 ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
     )
-  }
+  })
 
-  if (item._id === 'grit-digital-agency') {
-    return (
-      <div
-        className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden px-4 pt-11 pb-4"
-        style={{
-          background: `radial-gradient(220px circle at 85% 15%, ${accent}30, #070b18 75%)`,
-        }}
-      >
-        <div className="flex items-center justify-end">
-          <span className="rounded-full border border-white/12 bg-white/[0.05] px-2 py-0.5 text-[10px] font-medium text-white/70">
-            gritdigitalagancy.com
-          </span>
-        </div>
+  useEffect(() => {
+    if (visible) return undefined
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined
 
-        <div>
-          <span
-            className="inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold"
-            style={{ borderColor: `${accent}45`, backgroundColor: `${accent}18`, color: accent }}
-          >
-            AI &amp; Digital Agency
-          </span>
-          <p className="mt-2 text-base font-semibold leading-tight tracking-[-0.02em] text-white">
-            Build Smarter. Work Faster with AI.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="h-1.5 w-16 rounded-full" style={{ backgroundColor: accent }} />
-          <span className="h-1.5 w-10 rounded-full bg-white/20" />
-          <span className="h-1.5 w-6 rounded-full bg-white/12" />
-        </div>
-      </div>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -60px 0px', threshold: 0.08 },
     )
-  }
+    observer.observe(el)
 
-  if (item.category === 'Graphic Design') {
-    return (
-      <div
-        className="relative flex aspect-[16/10] w-full flex-col justify-end overflow-hidden px-4 pt-11 pb-4"
-        style={{
-          background: 'linear-gradient(135deg, #1b1736 0%, #0d1124 65%, #070b18 100%)',
-        }}
-      >
-        <div className="grid grid-cols-2 gap-2">
-          {['MENU', 'FLYER', 'SOCIAL POST', 'LOGO'].map((tag, i) => (
-            <div
-              key={tag}
-              className="flex items-center justify-between rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5"
-            >
-              <span className="text-[11px] font-bold tracking-[0.06em] text-white/90">{tag}</span>
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: i % 2 === 0 ? '#fbbf24' : '#67e8f9' }}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-  }
+    // Safety fallback so content is never stuck hidden
+    const fallback = window.setTimeout(() => setVisible(true), 1200)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(fallback)
+    }
+  }, [visible])
 
-  if (item.category === 'SEO & Social') {
-    return (
-      <div
-        className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden px-4 pt-11 pb-4"
-        style={{
-          background: `radial-gradient(200px circle at 80% 20%, ${accent}28, #070b18 75%)`,
-        }}
-      >
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold text-emerald-300">Local Search &amp; Reach</span>
-          <span className="rounded-md bg-emerald-400/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-            Growth System
-          </span>
-        </div>
-        <svg viewBox="0 0 220 68" className="h-16 w-full" fill="none" aria-hidden="true">
-          <path
-            d="M4 58 C34 52, 56 44, 86 46 C116 48, 136 28, 168 22 C188 18, 202 10, 216 6"
-            stroke="#34d399"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <circle cx="214" cy="7" r="4" fill="#34d399" />
-        </svg>
-        <div className="flex items-center gap-2 text-[10.5px] text-white/60">
-          <span>Google Profile</span>
-          <span>·</span>
-          <span>On-Page SEO</span>
-          <span>·</span>
-          <span>Social Posts</span>
-        </div>
-      </div>
-    )
-  }
-
-  // Branding visual cover
   return (
     <div
-      className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden px-4 pt-11 pb-4"
-      style={{
-        background: `radial-gradient(220px circle at 20% 20%, ${accent}30, #070b18 75%)`,
-      }}
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-[opacity,transform] duration-700 ease-out ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+      } ${className}`}
     >
-      <div className="flex items-center justify-between">
-        <span className="text-[11px] font-semibold text-violet-300">Brand Identity Kit</span>
-        <div className="flex items-center gap-1.5">
-          {['#67e8f9', '#a78bfa', '#fbbf24', '#34d399'].map((sw) => (
-            <span key={sw} className="h-3 w-3 rounded-full" style={{ backgroundColor: sw }} />
-          ))}
-        </div>
-      </div>
-      <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
-        <span className="block text-sm font-semibold text-white">Logo · Typography · Profile</span>
-        <span className="mt-0.5 block text-[11px] text-white/55">Consistent print &amp; web system</span>
-      </div>
+      {children}
     </div>
   )
 }
 
 export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
-  const [activeTab, setActiveTab] = useState('All Work')
-  const [activeCaseModal, setActiveCaseModal] = useState(null)
+  const [activeCase, setActiveCase] = useState(null)
+  const closeBtnRef = useRef(null)
 
-  const allItems = [...projects, ...studioShowcaseItems]
+  const clientProjects = projects.filter((p) => p && p.isClientWork !== false)
+  const primaryPair = clientProjects.slice(0, 2)
+  const featuredThird = clientProjects[2] || null
+  const extraProjects = clientProjects.slice(3)
 
-  const visibleItems =
-    activeTab === 'All Work'
-      ? allItems
-      : allItems.filter((item) => (item.category || 'Websites') === activeTab)
+  // Close case-study sheet on Escape
+  useEffect(() => {
+    if (!activeCase) return undefined
+    closeBtnRef.current?.focus()
+    const onKey = (e) => {
+      if (e.key === 'Escape') setActiveCase(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [activeCase])
 
-  const liveClientItems = visibleItems.filter((item) => item.isClientWork !== false)
-  const studioKitItems = visibleItems.filter((item) => item.isClientWork === false)
-
-  const handleViewCase = (item) => {
-    setActiveCaseModal(item)
-  }
-
-  const renderProjectCard = (item) => {
-    const accent = `hsl(${item.hue ?? 195}, 86%, 64%)`
+  const renderGalleryItem = (item, idx, { offsetClass = '' } = {}) => {
     const hasLive = Boolean(item.live && item.live.trim() && item.live.trim() !== '#')
 
     return (
-      <article
-        key={item._id || item.title}
-        className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070b18]/88 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-2xl transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/25"
-      >
-        <div className="relative overflow-hidden border-b border-white/[0.08]">
-          <CardVisualCover item={item} />
-
-          <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-white/15 bg-[#05060f]/80 px-2.5 py-0.5 text-[10.5px] font-semibold text-white backdrop-blur-md">
-              {item.category || 'Websites'}
-            </span>
-            {item.country && (
-              <span className="rounded-full border border-white/10 bg-[#05060f]/75 px-2 py-0.5 text-[10px] font-medium text-white/75 backdrop-blur-md">
-                {item.country}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-          <div>
-            <div className="flex items-center justify-between gap-2 text-[11px] font-medium">
-              <span style={{ color: accent }}>
-                {item.clientName || item.title}
-              </span>
-              <span className={item.isClientWork === false ? 'text-amber-300/80' : 'text-emerald-300/85'}>
-                {item.isClientWork === false ? 'Concept Kit' : 'Live Client Work'}
-              </span>
+      <RevealFrame key={item._id || item.title} delay={idx * 90} className={offsetClass}>
+        <article className="group">
+          {/* 16:10 Image-First Preview (16px radius, subtle hover zoom) */}
+          <button
+            type="button"
+            onClick={() => setActiveCase(item)}
+            aria-label={`Inspect project details for ${item.title}`}
+            className="block w-full overflow-hidden rounded-[16px] bg-navy text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          >
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
+              {item.coverImage ? (
+                <img
+                  src={item.coverImage}
+                  alt={`${item.title} — ${item.industry}`}
+                  loading="lazy"
+                  width="1280"
+                  height="800"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                />
+              ) : (
+                <div className="grid h-full w-full place-content-center bg-surface text-sm text-secondary">
+                  Preview unavailable
+                </div>
+              )}
             </div>
+          </button>
 
-            <h3 className="mt-1 text-[17px] font-semibold leading-snug tracking-[-0.015em] text-white">
-              {item.title}
-            </h3>
-            <p className="mt-0.5 text-[13px] text-white/60">
-              {item.industry}
-            </p>
-
-            {item.result && (
-              <p className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-2 text-[12px] leading-snug text-emerald-200/95">
-                <span className="mt-0.5 font-bold text-emerald-300" aria-hidden="true">✓</span>
-                <span>{item.result}</span>
-              </p>
-            )}
-          </div>
-
-          <div className="mt-4 flex items-center gap-2 pt-1">
-            {hasLive ? (
-              <>
-                <a
-                  href={item.live}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-400 px-3.5 py-2 text-xs font-semibold text-[#05060f] transition-[filter,transform] active:scale-[0.98] hover:brightness-110"
-                >
-                  <span>View live site</span>
-                  <ExternalIcon />
-                </a>
+          {/* Clean Editorial Meta Row */}
+          <div className="mt-5 flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <h3 className="font-display text-[clamp(1.25rem,1.8vw,1.6rem)] font-bold leading-snug tracking-[-0.02em] text-foreground">
                 <button
                   type="button"
-                  onClick={() => handleViewCase(item)}
-                  className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white/90 transition-colors hover:border-cyan-300/60 hover:text-cyan-200"
+                  onClick={() => setActiveCase(item)}
+                  className="text-left transition-colors hover:text-accent-text"
                 >
-                  <span>Details</span>
+                  {item.title}
                 </button>
-              </>
+              </h3>
+              <p className="mt-1 text-[14.5px] text-secondary">{item.industry}</p>
+            </div>
+
+            {hasLive ? (
+              <a
+                href={item.live}
+                target="_blank"
+                rel="noreferrer"
+                className="group/link mt-1 inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-foreground transition-colors hover:text-accent-text"
+              >
+                <span>View Project</span>
+                <DiagonalArrow className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+              </a>
             ) : (
               <button
                 type="button"
-                onClick={() => handleViewCase(item)}
-                className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-300/50 hover:text-cyan-200"
+                onClick={() => setActiveCase(item)}
+                className="group/link mt-1 inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-foreground transition-colors hover:text-accent-text"
               >
-                <span>Preview Kit</span>
-                <span>→</span>
+                <span>View Project</span>
+                <DiagonalArrow className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
               </button>
             )}
           </div>
-        </div>
-      </article>
+        </article>
+      </RevealFrame>
     )
   }
 
   return (
-    <div className="space-y-10 sm:space-y-12">
-      {/* 1) Filter Tabs: All Work | Websites | Graphic Design | SEO & Social | Branding */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {FILTER_TABS.map((tab) => {
-          const active = activeTab === tab
-          return (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setActiveTab(tab)}
-              className={`min-h-[38px] shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
-                active
-                  ? 'border-cyan-300 bg-cyan-300 text-[#05060f] shadow-[0_8px_22px_rgba(103,232,249,0.22)]'
-                  : 'border-white/[0.12] bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white'
-              }`}
-            >
-              {tab}
-            </button>
-          )
-        })}
-      </div>
-
-      {/* 2) Live Client Work Section */}
-      {liveClientItems.length > 0 && (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              Client work — live right now
-            </h3>
-            <span className="hidden text-xs text-white/45 sm:inline">
-              Click any card to open the live production site
-            </span>
-          </div>
-
-          {/* Mobile (< sm): Compact Horizontal Agency Showcase Rows */}
-          <div className="space-y-3 sm:hidden">
-            {liveClientItems.map((item) => {
-              const hasLive = Boolean(item.live && item.live.trim() && item.live.trim() !== '#')
-              return (
-                <article
-                  key={item._id || item.title}
-                  className="flex items-center gap-3 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111C30]/92 p-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.35)]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => handleViewCase(item)}
-                    className="relative h-[70px] w-[96px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#080F1F]"
-                    aria-label={`View details for ${item.title}`}
-                  >
-                    {item.coverImage ? (
-                      <img
-                        src={item.coverImage}
-                        alt={item.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top"
-                      />
-                    ) : (
-                      <div className="grid h-full w-full place-content-center text-[10px] font-bold text-cyan-300">
-                        {item.clientName}
-                      </div>
-                    )}
-                    <span className="absolute top-1.5 left-1.5 h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-[#080F1F]" />
-                  </button>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 text-[10px] font-semibold text-cyan-300">
-                      <span className="truncate">{item.country || 'Live'}</span>
-                      <span className="text-white/25">·</span>
-                      <span className="text-emerald-300">Live</span>
-                    </div>
-                    <h4 className="mt-0.5 truncate text-[14.5px] font-semibold text-white">
-                      {item.title}
-                    </h4>
-                    <p className="truncate text-[11.5px] text-white/60">
-                      {item.industry}
-                    </p>
-                    <div className="mt-2 flex items-center gap-2">
-                      {hasLive && (
-                        <a
-                          href={item.live}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#53EAFD] px-2.5 py-1 text-[11px] font-semibold text-[#050B18]"
-                        >
-                          <span>Live Site</span>
-                          <ExternalIcon className="h-3 w-3" />
-                        </a>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleViewCase(item)}
-                        className="rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/85"
-                      >
-                        Details
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
-
-          {/* Desktop & Tablet (sm+): Unchanged Full Card Grid */}
-          <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {liveClientItems.map(renderProjectCard)}
-          </div>
+    <div className="space-y-20 md:space-y-28">
+      {/* 1) Curated Editorial Two-Column Gallery */}
+      <div className="space-y-14 md:space-y-20">
+        {/* Primary Asymmetrical Pair (Laila Shamsi + Grit Digital) */}
+        <div className="grid grid-cols-1 gap-y-12 md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
+          {primaryPair.map((item, idx) =>
+            renderGalleryItem(item, idx, {
+              offsetClass: idx === 1 ? 'md:mt-16' : '',
+            }),
+          )}
         </div>
-      )}
 
-      {/* 3) Studio Showcase Concept Kits (Clearly Separated) */}
-      {studioKitItems.length > 0 && (
-        <div className="space-y-4 border-t border-white/[0.08] pt-8">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-amber-300/90">
-              <span className="h-2 w-2 rounded-full bg-amber-300" />
-              Studio showcase — concept kits, not client work
-            </h3>
-            <span className="hidden text-xs text-white/45 sm:inline">
-              Sample templates &amp; growth systems available for new projects
-            </span>
-          </div>
-
-          {/* Mobile (< sm): Compact Horizontal Swipe Strip */}
-          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:hidden">
-            {studioKitItems.map((item) => (
-              <article
-                key={item._id || item.title}
-                onClick={() => handleViewCase(item)}
-                className="flex w-[240px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-white/[0.1] bg-[#111C30]/90 p-3.5 shadow-md"
+        {/* Asymmetrical Wide Editorial Feature (Pulse Social) */}
+        {featuredThird && (
+          <RevealFrame delay={120}>
+            <article className="group grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10 lg:gap-14">
+              <button
+                type="button"
+                onClick={() => setActiveCase(featuredThird)}
+                aria-label={`Inspect project details for ${featuredThird.title}`}
+                className="block w-full overflow-hidden rounded-[16px] bg-navy text-left md:col-span-7 lg:col-span-8"
               >
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    src={featuredThird.coverImage}
+                    alt={`${featuredThird.title} — ${featuredThird.industry}`}
+                    loading="lazy"
+                    width="1280"
+                    height="800"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                  />
+                </div>
+              </button>
+
+              <div className="min-w-0 space-y-4 md:col-span-5 lg:col-span-4">
                 <div>
-                  <span className="inline-block rounded-full border border-white/12 bg-[#080F1F] px-2.5 py-0.5 text-[10px] font-semibold text-cyan-300">
-                    {item.category}
-                  </span>
-                  <h4 className="mt-2 text-[14.5px] font-semibold text-white">{item.title}</h4>
-                  <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-white/60">
-                    {item.industry}
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-secondary">
+                    {featuredThird.industry}
+                  </p>
+                  <h3 className="mt-2 font-display text-[clamp(1.45rem,2.2vw,2rem)] font-bold leading-[1.15] tracking-[-0.025em] text-foreground">
+                    <button
+                      type="button"
+                      onClick={() => setActiveCase(featuredThird)}
+                      className="text-left transition-colors hover:text-accent-text"
+                    >
+                      {featuredThird.title}
+                    </button>
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-[1.65] text-secondary">
+                    {featuredThird.workSummary || featuredThird.goal}
                   </p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-cyan-300">
-                  Preview Kit →
-                </span>
-              </article>
-            ))}
+
+                <div className="flex flex-wrap items-center gap-5 pt-2">
+                  {featuredThird.live && featuredThird.live !== '#' && (
+                    <a
+                      href={featuredThird.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group/link inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-foreground transition-colors hover:text-accent-text"
+                    >
+                      <span>View Project</span>
+                      <DiagonalArrow className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setActiveCase(featuredThird)}
+                    className="text-[14px] font-medium text-secondary underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                  >
+                    Project Details
+                  </button>
+                </div>
+              </div>
+            </article>
+          </RevealFrame>
+        )}
+
+        {/* Any additional verified client projects */}
+        {extraProjects.length > 0 && (
+          <div className="grid grid-cols-1 gap-y-12 md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
+            {extraProjects.map((item, idx) => renderGalleryItem(item, idx))}
+          </div>
+        )}
+      </div>
+
+      {/* 2) Clearly Separated Studio Concepts (Editorial Index — Not Client Work) */}
+      {studioShowcaseItems.length > 0 && (
+        <div className="border-t border-line pt-14 md:pt-16">
+          <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-secondary">
+                Studio Concepts
+              </p>
+              <h3 className="mt-2 font-display text-[clamp(1.35rem,2.2vw,1.85rem)] font-bold tracking-[-0.025em] text-foreground">
+                Internal explorations &amp; brand systems.
+              </h3>
+            </div>
+            <p className="text-[13.5px] text-secondary">
+              Concept directions — distinct from live client work
+            </p>
           </div>
 
-          {/* Desktop & Tablet (sm+): Unchanged Full Card Grid */}
-          <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {studioKitItems.map(renderProjectCard)}
+          <div className="grid grid-cols-1 divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0">
+            {studioShowcaseItems.map((concept, idx) => (
+              <div
+                key={concept._id}
+                className="flex flex-col justify-between gap-5 py-6 md:px-6 md:first:pl-0 md:last:pr-0"
+              >
+                <div>
+                  <span className="text-xs font-medium tabular-nums text-accent-text">
+                    0{idx + 1}
+                  </span>
+                  <h4 className="mt-2.5 font-display text-lg font-bold tracking-[-0.015em] text-foreground">
+                    {concept.title}
+                  </h4>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-secondary">
+                    {concept.industry}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveCase(concept)}
+                  className="group/c inline-flex w-fit items-center gap-1.5 text-[13.5px] font-medium text-foreground transition-colors hover:text-accent-text"
+                >
+                  <span>Inspect concept</span>
+                  <DiagonalArrow className="h-3.5 w-3.5 transition-transform duration-200 group-hover/c:translate-x-0.5 group-hover/c:-translate-y-0.5" />
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       )}
 
-      {/* Case Study Quick-View Panel */}
-      {activeCaseModal && (
-        <div className="hero-fade relative overflow-hidden rounded-2xl border border-cyan-300/30 bg-[#070b18]/95 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
-            <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-cyan-300">
-                {activeCaseModal.category || 'Websites'} · {activeCaseModal.country || 'Remote'}
-              </span>
-              <h3 className="mt-1 text-xl font-semibold text-white">{activeCaseModal.title}</h3>
-              <p className="mt-1 text-sm text-white/65">{activeCaseModal.goal}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActiveCaseModal(null)}
-              className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/75 hover:text-white"
-            >
-              Close ✕
-            </button>
-          </div>
-
-          {activeCaseModal.deliverables?.length > 0 && (
-            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {activeCaseModal.deliverables.map((d) => (
-                <li key={d} className="flex items-start gap-2 text-xs text-white/80">
-                  <span className="mt-0.5 font-bold text-emerald-300" aria-hidden="true">✓</span>
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
-              {(activeCaseModal.tags || activeCaseModal.gallery || [])
-                .filter((t) => !String(t).startsWith('/'))
-                .map((g) => (
-                  <span
-                    key={g}
-                    className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/85"
-                  >
-                    {g}
-                  </span>
-                ))}
+      {/* 3) Clean Accessible Project Details Modal */}
+      {activeCase && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-navy/75 p-4 backdrop-blur-sm sm:p-6"
+          onClick={() => setActiveCase(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[16px] border border-line bg-surface p-6 shadow-2xl sm:p-8"
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent-text">
+                  {activeCase.isClientWork === false ? 'Studio Concept' : activeCase.industry}
+                </p>
+                <h3
+                  id="case-modal-title"
+                  className="mt-1.5 font-display text-2xl font-bold tracking-[-0.025em] text-foreground"
+                >
+                  {activeCase.title}
+                </h3>
+              </div>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={() => setActiveCase(null)}
+                aria-label="Close project details"
+                className="grid h-9 w-9 shrink-0 place-content-center rounded-[8px] border border-line text-secondary transition-colors hover:border-line-strong hover:text-foreground"
+              >
+                ✕
+              </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {activeCaseModal.live && activeCaseModal.live !== '#' && (
+            {activeCase.coverImage && (
+              <div className="mt-5 aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-navy">
+                <img
+                  src={activeCase.coverImage}
+                  alt={activeCase.title}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            )}
+
+            <p className="mt-5 text-[15px] leading-[1.68] text-secondary">
+              {activeCase.goal}
+            </p>
+
+            {activeCase.deliverables?.length > 0 && (
+              <div className="mt-6 border-t border-line pt-5">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-secondary">
+                  Deliverables
+                </p>
+                <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {activeCase.deliverables.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-[14px] text-foreground">
+                      <span className="mt-1 text-xs text-accent-text" aria-hidden="true">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-5">
+              {activeCase.live && activeCase.live !== '#' && (
                 <a
-                  href={activeCaseModal.live}
+                  href={activeCase.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:border-cyan-300 hover:text-cyan-200"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2]"
                 >
-                  <span>Live Demo</span>
-                  <ExternalIcon />
+                  <span>Visit Live Website</span>
+                  <DiagonalArrow className="h-4 w-4" />
                 </a>
               )}
               <button
                 type="button"
                 onClick={() => {
-                  onRequestQuote?.({ service: activeCaseModal.servicePreset || 'Website Development' })
-                  setActiveCaseModal(null)
+                  onRequestQuote?.({
+                    service: activeCase.servicePreset || 'Website Development',
+                    message: `Interested in a project similar to ${activeCase.title}.`,
+                  })
+                  setActiveCase(null)
                 }}
-                className="rounded-xl bg-cyan-300 px-4 py-2 text-xs font-semibold text-[#05060f] hover:bg-white"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-line-strong px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-canvas-subtle"
               >
-                Request Similar Work →
+                Start a Similar Project
               </button>
             </div>
           </div>

@@ -1,5 +1,5 @@
+import { Link } from 'react-router-dom'
 import { brand, footerData } from '../data.js'
-import { scrollToId } from '../lib/scroll.js'
 
 function SocialIcon({ id, className = 'h-[17px] w-[17px]' }) {
   switch (id) {
@@ -41,17 +41,16 @@ export default function Footer() {
   return (
     <footer
       id="footer"
-      className="pe relative z-20 overflow-x-clip border-t border-[rgba(255,255,255,0.08)] bg-[#080F1C] px-5 pt-16 pb-10 text-[#FFFFFF] sm:px-6 sm:pt-20 md:pt-24 lg:px-8"
+      className="relative z-20 overflow-x-clip border-t border-[rgba(255,255,255,0.08)] bg-[#080F1C] px-5 pt-16 pb-10 text-[#FFFFFF] sm:px-6 sm:pt-20 md:pt-24 lg:px-8"
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Column 1: Agency Identity & Short Introduction */}
           <div className="space-y-5 sm:col-span-2 lg:col-span-4">
-            <button
-              type="button"
-              onClick={() => scrollToId('hero')}
+            <Link
+              to="/"
               className="inline-flex items-center gap-3 text-left"
-              aria-label={`${brand.name} — Back to top`}
+              aria-label={`${brand.name} — Home`}
             >
               <img
                 src={brand.logo}
@@ -65,14 +64,14 @@ export default function Footer() {
                 <span className="block font-display text-[15.5px] font-bold tracking-[-0.02em] text-[#FFFFFF]">
                   {brand.shortName}
                 </span>
-                <span className="block text-[10px] font-medium uppercase tracking-[0.14em] text-[#98A2B3]">
-                  Digital Solutions
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
+                  {brand.subtitle}
                 </span>
               </span>
-            </button>
+            </Link>
 
             <p className="max-w-xs text-[14.5px] leading-[1.68] text-[#98A2B3]">
-              Founder-led digital agency in Multan, Pakistan — crafting websites, custom software and digital growth systems for businesses worldwide.
+              Founder-led development, design, digital marketing and AI automation agency in Multan, Pakistan — serving ambitious businesses worldwide.
             </p>
           </div>
 
@@ -83,14 +82,13 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5">
               {footerData.quickLinks.map((link) => (
-                <li key={link.id}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToId(link.id)}
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
                     className="text-[14px] text-[#98A2B3] transition-colors duration-200 hover:text-[#FFFFFF]"
                   >
                     {link.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -102,15 +100,14 @@ export default function Footer() {
               Services
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {footerData.serviceLinks.map((label) => (
-                <li key={label}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToId('services')}
-                    className="text-left text-[14px] text-[#98A2B3] transition-colors duration-200 hover:text-[#FFFFFF]"
+              {footerData.serviceLinks.map((svc) => (
+                <li key={svc.to}>
+                  <Link
+                    to={svc.to}
+                    className="text-[14px] text-[#98A2B3] transition-colors duration-200 hover:text-[#FFFFFF]"
                   >
-                    {label}
-                  </button>
+                    {svc.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -149,11 +146,24 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Verified Social Profiles */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[rgba(255,255,255,0.10)] pt-7 sm:flex-row sm:items-center">
-          <p className="text-[13px] text-[#98A2B3]">
-            © {new Date().getFullYear()} {brand.name}. All rights reserved.
-          </p>
+        {/* Bottom Copyright, Verified Legal Links & Social Profiles */}
+        <div className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-[rgba(255,255,255,0.10)] pt-7 md:flex-row md:items-center">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
+            <p className="text-[13px] text-[#98A2B3]">
+              © {new Date().getFullYear()} {brand.name}. All rights reserved.
+            </p>
+            <nav aria-label="Legal" className="flex flex-wrap items-center gap-4 text-[12.5px] text-[#98A2B3]">
+              {footerData.legalLinks.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="transition-colors duration-200 hover:text-[#FFFFFF]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
           <div className="flex items-center gap-5">
             {brand.socials.map((soc) => (

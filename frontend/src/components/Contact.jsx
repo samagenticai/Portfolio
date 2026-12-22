@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { brand } from '../data.js'
 import { hasRemoteContactApi, sendMessage } from '../api.js'
 
@@ -41,7 +42,7 @@ function DiagonalArrow({ className = 'h-4 w-4' }) {
 
 function buildDirectLinks({ name, email, phone, budget, service, message }) {
   const lines = [
-    'Hello Syed Ahmad Digital Solutions,',
+    `Hello ${brand.name},`,
     name.trim() ? `Name: ${name.trim()}` : null,
     email.trim() ? `Email: ${email.trim()}` : null,
     `Service Required: ${service || 'General Inquiry'}`,
@@ -59,7 +60,9 @@ function buildDirectLinks({ name, email, phone, budget, service, message }) {
   }
 }
 
-export default function Contact({ inquiryPreset = null }) {
+export default function Contact({ inquiryPreset: propPreset = null, embedded = true }) {
+  const location = useLocation()
+  const inquiryPreset = propPreset || location.state?.inquiryPreset || null
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -69,12 +72,16 @@ export default function Contact({ inquiryPreset = null }) {
     website: '',
   })
   const [service, setService] = useState('')
-  const [lastPresetTs, setLastPresetTs] = useState(null)
+  const [lastPresetKey, setLastPresetKey] = useState(null)
   const [status, setStatus] = useState({ s: 'idle', msg: '', links: null })
 
+  const presetKey = inquiryPreset
+    ? `${inquiryPreset._ts || ''}|${inquiryPreset.service || ''}|${inquiryPreset.businessType || ''}|${inquiryPreset.message || ''}`
+    : null
+
   // Carry over selected service, industry or project seamlessly into the form
-  if (inquiryPreset && inquiryPreset._ts && inquiryPreset._ts !== lastPresetTs) {
-    setLastPresetTs(inquiryPreset._ts)
+  if (presetKey && presetKey !== lastPresetKey) {
+    setLastPresetKey(presetKey)
     if (inquiryPreset.service) {
       const normalized = LEGACY_SERVICE_MAP[inquiryPreset.service] || inquiryPreset.service
       if (SERVICES_REQUIRED.includes(normalized)) {
@@ -161,7 +168,11 @@ export default function Contact({ inquiryPreset = null }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="pe relative overflow-x-clip border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-offwhite"
+      className={`relative overflow-x-clip ${
+        embedded
+          ? "border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-offwhite"
+          : 'bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8'
+      }`}
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">

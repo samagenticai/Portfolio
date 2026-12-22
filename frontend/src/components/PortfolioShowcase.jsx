@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import { studioShowcaseItems } from '../data.js'
 import { pauseScroll, resumeScroll } from '../lib/scroll.js'
 
@@ -128,13 +129,22 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
           <div className="mt-5 flex items-start justify-between gap-4">
             <div className="min-w-0">
               <h3 className="font-display text-[clamp(1.25rem,1.8vw,1.6rem)] font-bold leading-snug tracking-[-0.02em] text-foreground">
-                <button
-                  type="button"
-                  onClick={() => setActiveCase(item)}
-                  className="text-left transition-colors hover:text-accent-text"
-                >
-                  {item.title}
-                </button>
+                {item.slug ? (
+                  <Link
+                    to={`/work/${item.slug}`}
+                    className="transition-colors hover:text-accent-text"
+                  >
+                    {item.title}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setActiveCase(item)}
+                    className="text-left transition-colors hover:text-accent-text"
+                  >
+                    {item.title}
+                  </button>
+                )}
               </h3>
               <p className="mt-1 text-[14.5px] text-secondary">{item.industry}</p>
             </div>
@@ -206,13 +216,22 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
                     {featuredThird.industry}
                   </p>
                   <h3 className="mt-2 font-display text-[clamp(1.45rem,2.2vw,2rem)] font-bold leading-[1.15] tracking-[-0.025em] text-foreground">
-                    <button
-                      type="button"
-                      onClick={() => setActiveCase(featuredThird)}
-                      className="text-left transition-colors hover:text-accent-text"
-                    >
-                      {featuredThird.title}
-                    </button>
+                    {featuredThird.slug ? (
+                      <Link
+                        to={`/work/${featuredThird.slug}`}
+                        className="transition-colors hover:text-accent-text"
+                      >
+                        {featuredThird.title}
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setActiveCase(featuredThird)}
+                        className="text-left transition-colors hover:text-accent-text"
+                      >
+                        {featuredThird.title}
+                      </button>
+                    )}
                   </h3>
                   <p className="mt-3 text-[15px] leading-[1.65] text-secondary">
                     {featuredThird.workSummary || featuredThird.goal}
@@ -231,13 +250,22 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
                       <DiagonalArrow className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                     </a>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => setActiveCase(featuredThird)}
-                    className="text-[14px] font-medium text-secondary underline-offset-4 transition-colors hover:text-foreground hover:underline"
-                  >
-                    Project Details
-                  </button>
+                  {featuredThird.slug ? (
+                    <Link
+                      to={`/work/${featuredThird.slug}`}
+                      className="text-[14px] font-medium text-secondary underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                    >
+                      Case Study
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setActiveCase(featuredThird)}
+                      className="text-[14px] font-medium text-secondary underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                    >
+                      Project Details
+                    </button>
+                  )}
                 </div>
               </div>
             </article>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import { pauseScroll, resumeScroll } from '../lib/scroll.js'
 
 function DiagonalArrow({ className = 'h-4 w-4' }) {
@@ -171,15 +172,24 @@ export default function IndustriesShowcase({ industries = [], onRequestQuote }) 
                     </div>
                   </div>
 
-                  <div className="border-t border-line pt-5">
+                  <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
                     <button
                       type="button"
                       onClick={() => handleInquire(selected)}
-                      className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2] sm:w-auto"
+                      className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2] sm:flex-none"
                     >
                       <span>Discuss Your {selected.shortLabel} Project</span>
                       <DiagonalArrow className="h-4 w-4 shrink-0" />
                     </button>
+                    {selected.slug && (
+                      <Link
+                        to={`/industries/${selected.slug}`}
+                        onClick={() => setSelected(null)}
+                        className="inline-flex min-h-[46px] items-center justify-center rounded-[10px] border border-line-strong px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+                      >
+                        Full Overview →
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

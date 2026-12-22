@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 function ArrowIcon({ type = 'right', className = 'h-4 w-4' }) {
   return (
@@ -244,7 +245,7 @@ export default function ServiceCards({ services = [], onRequestQuote }) {
                   ))}
                 </ul>
 
-                <div className="pt-2">
+                <div className="flex flex-wrap items-center gap-4 pt-2">
                   <button
                     type="button"
                     onClick={() => handleDiscuss(active)}
@@ -256,6 +257,16 @@ export default function ServiceCards({ services = [], onRequestQuote }) {
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </button>
+
+                  {active.slug && (
+                    <Link
+                      to={`/services/${active.slug}`}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-foreground transition-colors hover:text-accent-text"
+                    >
+                      <span>Service details</span>
+                      <ArrowIcon type="right" className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
@@ -324,14 +335,25 @@ export default function ServiceCards({ services = [], onRequestQuote }) {
                     ))}
                   </ul>
 
-                  <button
-                    type="button"
-                    onClick={() => handleDiscuss(svc)}
-                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2] sm:w-auto"
-                  >
-                    <span>Discuss Your Project</span>
-                    <ArrowIcon type="diag" className="h-3.5 w-3.5" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleDiscuss(svc)}
+                      className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2] sm:flex-none"
+                    >
+                      <span>Discuss Your Project</span>
+                      <ArrowIcon type="diag" className="h-3.5 w-3.5" />
+                    </button>
+                    {svc.slug && (
+                      <Link
+                        to={`/services/${svc.slug}`}
+                        className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-[10px] border border-line-strong px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+                      >
+                        <span>Details</span>
+                        <ArrowIcon type="right" className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
               )}
             </div>

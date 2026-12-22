@@ -1,5 +1,5 @@
+import { Link } from 'react-router-dom'
 import { brand } from '../data.js'
-import { scrollToId } from '../lib/scroll.js'
 
 const DIFFERENTIATORS = [
   {
@@ -43,13 +43,13 @@ export default function AboutStudio() {
 
   return (
     <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14 xl:gap-20">
-      {/* LEFT: Clean Unobstructed Founder Portrait (No overlays, no decorative badges) */}
+      {/* LEFT: Clean Unobstructed Founder Portrait */}
       <div className="lg:col-span-5">
         <figure className="mx-auto max-w-[420px] lg:max-w-none">
           <div className="overflow-hidden rounded-[16px] bg-surface">
             <img
               src={brand.photo || '/founder.webp'}
-              alt="Syed Ahmad Mohayyudin — Founder & Lead Developer"
+              alt={`Syed Ahmad Mohayyudin — Founder & Lead Developer at ${brand.name}`}
               loading="lazy"
               width="720"
               height="900"
@@ -88,7 +88,7 @@ export default function AboutStudio() {
           </h2>
 
           <p className="max-w-xl text-[clamp(1.0625rem,1.2vw,1.15rem)] leading-[1.68] text-secondary">
-            Syed Ahmad Digital Solutions is a founder-led digital agency based in Multan, Pakistan. We help businesses build a stronger online presence through thoughtful design, custom development and practical digital solutions.
+            Syed Ahmad Digital is a founder-led development, design, digital marketing and AI automation agency based in Multan, Pakistan. We help businesses build a stronger online presence and work smarter through thoughtful engineering and practical digital solutions.
           </p>
         </div>
 
@@ -111,25 +111,31 @@ export default function AboutStudio() {
           ))}
         </div>
 
-        {/* Minimal Actions: Let's Work Together + LinkedIn */}
+        {/* Minimal Actions */}
         <div className="flex flex-wrap items-center gap-5 pt-1">
-          <button
-            type="button"
-            onClick={() => scrollToId('contact')}
+          <Link
+            to="/contact"
             className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] bg-brand px-6 py-3 text-[14.5px] font-semibold text-navy transition-colors duration-200 hover:bg-[#47DEF2]"
           >
             <span>Let&apos;s Work Together</span>
             <DiagonalArrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+          </Link>
+
+          <Link
+            to="/team"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-medium text-foreground transition-colors hover:text-accent-text"
+          >
+            <span>How We Team Up →</span>
+          </Link>
 
           <a
             href={linkedinHref}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-medium text-foreground transition-colors hover:text-accent-text"
+            className="group inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-medium text-secondary transition-colors hover:text-accent-text"
           >
             <span>LinkedIn</span>
-            <DiagonalArrow className="h-3.5 w-3.5 text-secondary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text" />
+            <DiagonalArrow className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
       </div>

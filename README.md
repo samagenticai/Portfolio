@@ -1,6 +1,6 @@
-# Syed Ahmad Digital Solutions
+# Syed Ahmad Digital
 
-Official web platform for **Syed Ahmad Digital Solutions** ([syedahmad.site](https://syedahmad.site)) featuring an interactive Three.js 3D studio, modern glassmorphic portfolio shelf, mobile 3D card deck & cover-flow, and an Express + MongoDB contact API.
+Official multi-page digital agency platform for **Syed Ahmad Digital** ([syedahmad.site](https://syedahmad.site)) — development, design, digital marketing, and AI automation agency based in Multan, Pakistan. Built with React, Vite, React Router, Tailwind CSS, and an optional Express + MongoDB contact API.
 
 ## Production Deployment
 

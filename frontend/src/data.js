@@ -1,11 +1,16 @@
-// ✏️ Update your verified business contact details here before launching on syedahmad.site
+// Centralized Brand, Navigation, Services, Projects, Industries & FAQ Data
+// Re-exports blog & legal data for single-source imports across the multi-page app.
+
+export { blogPosts } from './data/blogPosts.js'
+export { legalPages } from './data/legalPages.js'
 
 export const brand = {
-  name: 'Syed Ahmad Digital Solutions',
+  name: 'Syed Ahmad Digital',
   shortName: 'Syed Ahmad',
+  subtitle: 'DIGITAL',
   monogram: 'SA',
   logo: '/sa-logo.webp',
-  tagline: 'Websites, design and digital marketing for growing businesses.',
+  tagline: 'Development, design, digital marketing and AI automation for ambitious businesses.',
   website: 'https://syedahmad.site',
   domain: 'syedahmad.site',
   email: 'syedahmadmohayyudin@gmail.com',
@@ -21,72 +26,27 @@ export const brand = {
   ],
 }
 
-export const heroContent = {
-  headlineLead: 'Websites, Design & Marketing',
-  headlineAccent: 'Built for Real Growth.',
-  subheadline:
-    'For clinics, restaurants and growing businesses in Multan and beyond.',
-  primaryCta: 'Chat on WhatsApp',
-  secondaryCta: 'View Our Work',
-  // Interactive "Choose your business" switcher. Each mode personalizes the hero
-  // copy and transforms the live 3D studio behind it.
-  modes: [
-    {
-      id: 'clinic',
-      label: 'Clinic',
-      word: 'Clinic',
-      color: '#5eead4',
-      packageName: 'Clinic Online Presence',
-      deliverable: 'Website + Booking + Local SEO',
-      sub: 'Help patients trust your clinic, explore treatments and request appointments easily from any phone.',
-      businessPreset: 'Clinic / Healthcare',
-      perks: [
-        { title: 'Clinic Website', text: 'Services, doctor profiles, timings and map in one clean site.' },
-        { title: 'Appointment Inquiries', text: 'Simple booking form with direct WhatsApp and call buttons.' },
-        { title: 'Local Visibility', text: 'Google Business Profile and local SEO for nearby patients.' },
-      ],
-    },
-    {
-      id: 'restaurant',
-      label: 'Restaurant',
-      word: 'Restaurant',
-      color: '#fbbf24',
-      packageName: 'Restaurant Digital Presence',
-      deliverable: 'Website + Digital Menu + Social',
-      sub: 'Showcase your digital menu, bring more diners to your tables and keep your social pages active.',
-      businessPreset: 'Restaurant / Café',
-      perks: [
-        { title: 'Digital Menu', text: 'Clear food categories and verified prices that are easy to update.' },
-        { title: 'Food Visuals', text: 'Menu designs, seasonal offer flyers and branded social posts.' },
-        { title: 'Orders & Bookings', text: 'One-tap WhatsApp inquiry, directions and reservation links.' },
-      ],
-    },
-    {
-      id: 'business',
-      label: 'Business',
-      word: 'Business',
-      color: '#a78bfa',
-      packageName: 'Business Starter',
-      deliverable: 'Website + Brand + On-Page SEO',
-      sub: 'Get a fast website, consistent branding and practical marketing support from one reliable partner.',
-      businessPreset: 'Small / Medium Business',
-      perks: [
-        { title: 'Business Website', text: 'Clean, mobile-friendly site built to turn visitors into leads.' },
-        { title: 'Brand & Design', text: 'Cohesive social creatives, logo cleanup and company profile.' },
-        { title: 'SEO & Growth', text: 'On-page SEO foundations and monthly digital support.' },
-      ],
-    },
-  ],
-}
+export const navigationLinks = [
+  { to: '/', label: 'Home' },
+  { to: '/work', label: 'Work' },
+  { to: '/services', label: 'Services' },
+  { to: '/ai-automation', label: 'AI & Automation' },
+  { to: '/industries', label: 'Industries' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
+]
 
 export const services = [
   {
     id: 'website-development',
+    slug: 'website-development',
     code: '01',
     shortLabel: 'Websites',
     title: 'Website Development',
     description:
       'High-performing websites for businesses, clinics and restaurants — complete with speed optimization and ongoing maintenance.',
+    overview:
+      'We engineer fast, responsive websites built around clarity, mobile usability and conversion. From company websites to clinic and restaurant platforms, every build is tailored to how your customers browse and inquire.',
     previewImage: '/portfolio/grit-digital.webp',
     previewType: 'image',
     items: [
@@ -95,14 +55,18 @@ export const services = [
       'Direct WhatsApp, booking & inquiry flows',
       'Ongoing website care, updates & maintenance',
     ],
+    idealFor: ['Clinics & healthcare practices', 'Restaurants & cafés', 'Service agencies & local brands'],
   },
   {
     id: 'custom-software',
+    slug: 'custom-software-development',
     code: '02',
     shortLabel: 'Custom Software',
     title: 'Custom Software Development',
     description:
       'Full-stack MERN web applications, internal tools and client portals engineered for reliability and everyday business speed.',
+    overview:
+      'When off-the-shelf tools slow your team down, we design and build full-stack web applications using React, Node.js, Express and MongoDB with clean APIs and maintainable architecture.',
     previewImage: '/portfolio/pulse-social.webp',
     previewType: 'image',
     items: [
@@ -111,14 +75,18 @@ export const services = [
       'Authentication, APIs & database architecture',
       'Production deployment & technical support',
     ],
+    idealFor: ['Growing startups & SaaS products', 'Teams needing internal portals', 'Custom booking or inventory apps'],
   },
   {
     id: 'ecommerce-development',
+    slug: 'ecommerce-development',
     code: '03',
     shortLabel: 'E-Commerce',
     title: 'E-Commerce Development',
     description:
       'Conversion-focused online stores with structured collections, mobile-first checkout and clean product management.',
+    overview:
+      'We craft refined online stores engineered for effortless mobile shopping, clean product discovery, reliable cart/checkout flows and straightforward catalog management.',
     previewImage: '/portfolio/laila-shamsi-desktop.webp',
     previewType: 'image',
     items: [
@@ -127,14 +95,18 @@ export const services = [
       'Mobile-first cart & seamless checkout flow',
       'Order workflows & ongoing store maintenance',
     ],
+    idealFor: ['Fashion & apparel brands', 'Retail stores expanding online', 'Direct-to-consumer businesses'],
   },
   {
     id: 'ui-ux-graphic-design',
+    slug: 'ui-ux-graphic-design',
     code: '04',
     shortLabel: 'UI/UX & Design',
     title: 'UI/UX & Graphic Design',
     description:
       'Cohesive interfaces, brand identities, restaurant menus, brochures and social creatives designed for lasting credibility.',
+    overview:
+      'Strong visual identity builds immediate trust. We design clean digital interfaces, logo systems, menus, brochures and social creatives that keep your brand consistent everywhere customers see you.',
     previewImage: null,
     previewType: 'design',
     items: [
@@ -143,14 +115,18 @@ export const services = [
       'Social media creatives, menus & promo flyers',
       'Company profiles, brochures & business collateral',
     ],
+    idealFor: ['New businesses launching a brand', 'Brands refreshing outdated visuals', 'Hospitality & retail teams'],
   },
   {
     id: 'seo-digital-marketing',
+    slug: 'seo-digital-marketing',
     code: '05',
     shortLabel: 'SEO & Marketing',
     title: 'SEO & Digital Marketing',
     description:
       'Practical on-page SEO, local Google visibility and planned social media management that bring qualified inquiries.',
+    overview:
+      'We help local and international businesses show up cleanly in search results and stay active on social channels through structured technical SEO, Google Business Profile setup and consistent content calendars.',
     previewImage: null,
     previewType: 'marketing',
     items: [
@@ -159,14 +135,18 @@ export const services = [
       'Social media calendars, posts & page management',
       'Campaign planning & content recommendations',
     ],
+    idealFor: ['Clinics & local practices', 'Restaurants & retail shops', 'Service companies targeting local search'],
   },
   {
     id: 'ai-business-automation',
+    slug: 'ai-business-automation',
     code: '06',
     shortLabel: 'AI & Automation',
     title: 'AI & Business Automation',
     description:
       'Smart lead routing, automated customer workflows and practical digital business support that save daily team hours.',
+    overview:
+      'We design practical AI assistants and workflow automations that connect your website, WhatsApp inquiries, spreadsheets and CRM so repetitive tasks happen reliably in the background.',
     previewImage: null,
     previewType: 'automation',
     items: [
@@ -175,16 +155,20 @@ export const services = [
       'Forms, CRM & spreadsheet process automation',
       'Digital business operations & content support',
     ],
+    idealFor: ['Clinics managing daily bookings', 'Real estate & service teams', 'E-commerce & operations teams'],
   },
 ]
 
 export const industries = [
   {
     id: 'healthcare',
+    slug: 'healthcare-dental-clinics',
     code: '01',
     shortLabel: 'Healthcare',
     title: 'Healthcare & Dental Clinics',
     subtitle: 'Make appointments easier and build patient confidence.',
+    overview:
+      'Patients judge clinical professionalism online before they ever call. We build calm, trustworthy clinic websites with structured treatment guides, doctor profiles, local Google SEO and one-tap appointment inquiries.',
     image: '/industries/healthcare.webp',
     servicePreset: 'Website Development',
     businessPreset: 'Healthcare & Dental Clinic',
@@ -197,10 +181,13 @@ export const industries = [
   },
   {
     id: 'restaurants',
+    slug: 'restaurants-cafes',
     code: '02',
     shortLabel: 'Restaurants',
     title: 'Restaurants & Cafés',
     subtitle: 'Turn menu views into reservations and direct orders.',
+    overview:
+      'Diners want to browse your menu, see real food visuals and book or order in seconds from their phones. We combine clean hospitality websites, scannable digital menus and cohesive promotional design.',
     image: '/industries/restaurants.webp',
     servicePreset: 'Website Development',
     businessPreset: 'Restaurant & Café',
@@ -213,10 +200,13 @@ export const industries = [
   },
   {
     id: 'real-estate',
+    slug: 'real-estate',
     code: '03',
     shortLabel: 'Real Estate',
     title: 'Real Estate',
     subtitle: 'Showcase properties and capture qualified inquiries.',
+    overview:
+      'Property buyers expect refined visual presentation and fast response times. We build filterable property showcases, clean project brochures and automated lead routing so serious inquiries reach your agents immediately.',
     image: '/industries/real-estate.webp',
     servicePreset: 'Custom Software Development',
     businessPreset: 'Real Estate Agency / Developer',
@@ -229,10 +219,13 @@ export const industries = [
   },
   {
     id: 'retail-ecommerce',
+    slug: 'retail-ecommerce',
     code: '04',
     shortLabel: 'Retail & E-Commerce',
     title: 'Retail & E-Commerce',
     subtitle: 'Create seamless shopping and inventory experiences.',
+    overview:
+      'From seasonal fashion collections to local retail catalogs, we build fast, mobile-first e-commerce storefronts with clean product hierarchies, smooth checkout flows and reliable store care.',
     image: '/portfolio/laila-shamsi-desktop.webp',
     servicePreset: 'E-Commerce Development',
     businessPreset: 'Retail & E-Commerce Brand',
@@ -245,69 +238,26 @@ export const industries = [
   },
 ]
 
-export const processSteps = [
-  { no: '01', title: 'Discovery', text: 'Tell us your goals and audience.' },
-  { no: '02', title: 'Plan & Quote', text: 'We share a clear scope, timeline and quote.' },
-  { no: '03', title: 'Create', text: 'We build your website, visuals or marketing assets.' },
-  { no: '04', title: 'Review', text: 'You check the work and request revisions.' },
-  { no: '05', title: 'Launch & Support', text: 'We hand over cleanly or continue ongoing care.' },
-]
-
-export const packages = [
-  {
-    shortLabel: 'Starter',
-    name: 'Business Starter',
-    tag: 'Small Business',
-    description: 'Clean business website, essential pages, contact setup and basic on-page SEO.',
-    servicePreset: 'Website Development',
-    businessPreset: 'Small / Medium Business',
-  },
-  {
-    shortLabel: 'Clinic',
-    name: 'Clinic Online Presence',
-    tag: 'Healthcare',
-    description: 'Service pages, doctor profiles, appointment inquiries and branded social graphics.',
-    servicePreset: 'Website Development',
-    businessPreset: 'Clinic / Healthcare',
-  },
-  {
-    shortLabel: 'Restaurant',
-    name: 'Restaurant Digital Presence',
-    tag: 'Food & Café',
-    description: 'Website, digital menu, location details and promotional social media designs.',
-    servicePreset: 'Website Development',
-    businessPreset: 'Restaurant / Café',
-  },
-  {
-    shortLabel: 'Monthly',
-    name: 'Monthly Creative & Marketing',
-    tag: 'Ongoing Support',
-    description: 'Ongoing post design, social media management, website updates and SEO tasks.',
-    servicePreset: 'Social Media Management',
-    businessPreset: 'Small / Medium Business',
-  },
-]
-
 // Real live production projects built by Syed Ahmad
 export const projects = [
   {
     _id: 'laila-shamsi',
+    slug: 'laila-shamsi',
     volume: 'VOL. 01',
     badge: 'Live Project',
     category: 'Websites',
     clientName: 'Laila Shamsi',
     country: 'Pakistan',
     coverImage: '/portfolio/laila-shamsi-desktop.webp',
+    mobileImage: '/portfolio/laila-shamsi-mobile.webp',
     gallery: ['/portfolio/laila-shamsi-desktop.webp', '/portfolio/laila-shamsi-mobile.webp'],
     result: 'Full-stack MERN store live with mobile-first checkout',
-    testimonial: 'Refined storefront built for effortless mobile shopping across seasonal collections.',
     featured: true,
     isClientWork: true,
     spineTitle: 'Laila Shamsi',
     title: 'Laila Shamsi',
     industry: 'MERN Stack E-Commerce',
     year: '2026',
-    hue: 192,
     goal: 'Build a refined, fast MERN stack e-commerce store for Pakistani Eastern wear, showcasing unstitched suits, luxury pret and formal collections with smooth shopping on desktop and mobile.',
     workSummary: 'Developed full-stack with MongoDB, Express, React and Node.js, combining luxury storefront presentation, structured product collections and seamless customer checkout.',
     ourWork: [
@@ -322,28 +272,28 @@ export const projects = [
       'Live production deployment at lailashamsi.com',
     ],
     tags: ['MERN Stack', 'E-Commerce', 'React', 'Node.js', 'MongoDB'],
-    servicePreset: 'Website Development',
-    businessPreset: 'Small / Medium Business',
+    servicePreset: 'E-Commerce Development',
+    businessPreset: 'Retail & E-Commerce Brand',
     live: 'https://www.lailashamsi.com/',
   },
   {
     _id: 'grit-digital-agency',
+    slug: 'grit-digital-agency',
     volume: 'VOL. 02',
     badge: 'Live Project',
     category: 'Websites',
     clientName: 'Grit Digital',
     country: 'International',
     coverImage: '/portfolio/grit-digital.webp',
+    mobileImage: null,
     gallery: ['/portfolio/grit-digital.webp'],
     result: 'Conversion-focused AI & agency site with direct lead flow',
-    testimonial: 'Clear service positioning and responsive dark-light visual system built for booked calls.',
     featured: true,
     isClientWork: true,
     spineTitle: 'Grit Digital',
     title: 'Grit Digital Agency',
     industry: 'Digital & AI Agency Website',
     year: '2026',
-    hue: 34,
     goal: 'Create a bold, high-converting agency website for Grit Digital showcasing AI automation, voice agents, chatbots, web development and growth services.',
     workSummary: 'Built a modern agency experience with clear service positioning, responsive layouts and streamlined lead capture designed to turn visitors into booked clients.',
     ourWork: [
@@ -359,27 +309,27 @@ export const projects = [
     ],
     tags: ['Agency Website', 'Web Development', 'Modern UI', 'Responsive'],
     servicePreset: 'Website Development',
-    businessPreset: 'Small / Medium Business',
+    businessPreset: 'Agency / Service Business',
     live: 'https://www.gritdigitalagancy.com',
   },
   {
     _id: 'pulse-social-app',
+    slug: 'pulse-social-app',
     volume: 'VOL. 03',
     badge: 'Live Project',
     category: 'Websites',
     clientName: 'Pulse Social',
     country: 'Global Web App',
     coverImage: '/portfolio/pulse-social.webp',
+    mobileImage: null,
     gallery: ['/portfolio/pulse-social.webp'],
     result: 'Interactive full-stack social web app deployed live on Vercel',
-    testimonial: 'Smooth feed interactions and responsive dark interface across desktop and mobile.',
     featured: true,
     isClientWork: true,
     spineTitle: 'Pulse Social',
     title: 'Pulse Social Media App',
     industry: 'Full-Stack Social Web App',
     year: '2026',
-    hue: 270,
     goal: 'Build an interactive full-stack social media web application where users can connect, share posts, engage with feeds and experience smooth real-time style interactions.',
     workSummary: 'Engineered a sleek social web platform with user feeds, interactive post actions, profile views and responsive mobile-ready interface deployed live on Vercel.',
     ourWork: [
@@ -394,13 +344,13 @@ export const projects = [
       'Live cloud deployment on Vercel',
     ],
     tags: ['Social Media App', 'Web App', 'Full-Stack', 'Vercel'],
-    servicePreset: 'Website Development',
-    businessPreset: 'Other',
+    servicePreset: 'Custom Software Development',
+    businessPreset: 'Startup / Product Team',
     live: 'https://code-alpha-social-media-app-psi.vercel.app/',
   },
 ]
 
-// Studio Showcase Items for Design Gallery, SEO & Social Growth Proof, and Branding tabs
+// Studio Showcase Items (Internal concept explorations — clearly distinct from client work)
 export const studioShowcaseItems = [
   {
     _id: 'design-gallery-showcase',
@@ -413,9 +363,8 @@ export const studioShowcaseItems = [
     result: 'Print-ready menus, flyers & cohesive social post templates',
     coverImage: '',
     gallery: ['Restaurant Menus', 'Promo Flyers', 'Social Posts', 'Brand Logos'],
-    hue: 42,
     isClientWork: false,
-    servicePreset: 'Graphic Design & Branding',
+    servicePreset: 'UI/UX & Graphic Design',
     goal: 'Consistent visual assets crafted for restaurants, clinics and growing local brands across print and social channels.',
   },
   {
@@ -429,9 +378,8 @@ export const studioShowcaseItems = [
     result: 'Structured on-page SEO, Google Business & monthly social reach',
     coverImage: '',
     gallery: ['On-Page SEO', 'Google Business Profile', 'Monthly Calendars'],
-    hue: 158,
     isClientWork: false,
-    servicePreset: 'Digital Marketing & SEO',
+    servicePreset: 'SEO & Digital Marketing',
     goal: 'Help clinics, restaurants and service businesses rank locally on Google and maintain active, trustworthy social pages.',
   },
   {
@@ -445,33 +393,9 @@ export const studioShowcaseItems = [
     result: 'Unified brand guidelines, digital brochures & visual assets',
     coverImage: '',
     gallery: ['Logo Lockup', 'Color & Type', 'Digital Brochure'],
-    hue: 262,
     isClientWork: false,
-    servicePreset: 'Graphic Design & Branding',
+    servicePreset: 'UI/UX & Graphic Design',
     goal: 'Give growing businesses one clean, memorable visual identity across their website, print materials and social feeds.',
-  },
-]
-
-export const aboutContent = {
-  headingLead: 'Digital support for businesses that want to',
-  headingAccent: 'grow with confidence.',
-  summary:
-    'Syed Ahmad Digital Solutions brings website development, visual design and digital marketing together under one roof, focused on practical results, clear communication and realistic timelines.',
-  mission: 'Making practical, professional digital services accessible to businesses in Pakistan and worldwide.',
-  whyPoints: [
-    'One point of contact for web, design & marketing',
-    'Clear deliverables and realistic timelines',
-    'Remote collaboration across Pakistan & worldwide',
-  ],
-}
-
-export const teamMembers = [
-  {
-    shortLabel: 'Founder',
-    name: 'Syed Ahmad Mohayyudin',
-    role: 'Founder · MERN Stack Developer, Multan',
-    type: 'Founder',
-    bio: 'You talk directly with the developer building your site. Design and marketing specialists join per project, and their names are shared in your proposal before work starts.',
   },
 ]
 
@@ -506,25 +430,26 @@ export const faqs = [
   },
   {
     q: 'How do we get started?',
-    a: 'Send your project brief through the contact form below or message us directly on WhatsApp, and we will follow up to plan the next step.',
+    a: 'Send your project brief through the contact form or message us directly on WhatsApp, and we will follow up to plan the next step.',
   },
 ]
 
 export const footerData = {
   quickLinks: [
-    { id: 'hero', label: 'Home' },
-    { id: 'portfolio', label: 'Work' },
-    { id: 'services', label: 'Services' },
-    { id: 'industries', label: 'Industries' },
-    { id: 'about', label: 'About' },
-    { id: 'contact', label: 'Contact' },
+    { to: '/', label: 'Home' },
+    { to: '/work', label: 'Work' },
+    { to: '/services', label: 'Services' },
+    { to: '/ai-automation', label: 'AI & Automation' },
+    { to: '/industries', label: 'Industries' },
+    { to: '/about', label: 'About' },
+    { to: '/team', label: 'Team' },
+    { to: '/blog', label: 'Blog' },
+    { to: '/contact', label: 'Contact' },
   ],
-  serviceLinks: [
-    'Website Development',
-    'Custom Software Development',
-    'E-Commerce Development',
-    'UI/UX & Graphic Design',
-    'SEO & Digital Marketing',
-    'AI & Business Automation',
+  serviceLinks: services.map((s) => ({ to: `/services/${s.slug}`, label: s.title })),
+  legalLinks: [
+    { to: '/privacy-policy', label: 'Privacy Policy' },
+    { to: '/terms-and-conditions', label: 'Terms & Conditions' },
+    { to: '/cookie-policy', label: 'Cookie Policy' },
   ],
 }

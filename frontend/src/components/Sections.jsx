@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -6,13 +7,13 @@ import {
   industries,
   services,
 } from '../data.js'
-import { scrollToId } from '../lib/scroll.js'
 import AboutStudio from './AboutStudio.jsx'
 import HeroShowcaseRail from './HeroShowcaseRail.jsx'
 import IndustriesShowcase from './IndustriesShowcase.jsx'
 import PortfolioShowcase from './PortfolioShowcase.jsx'
 import ProcessAndPackages from './ProcessAndPackages.jsx'
 import ServiceCards from './ServiceCards.jsx'
+import FaqAccordion from './ui/FaqAccordion.jsx'
 export { default as Contact } from './Contact.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -49,9 +50,11 @@ export function Hero({ onRequestQuote }) {
     return () => ctx.revert()
   }, [])
 
+  const navigate = useNavigate()
+
   const handleStartProject = () => {
     if (onRequestQuote) onRequestQuote({ service: 'Website Development' })
-    else scrollToId('contact')
+    else navigate('/contact', { state: { inquiryPreset: { service: 'Website Development', _ts: Date.now() } } })
   }
 
   return (
@@ -91,7 +94,7 @@ export function Hero({ onRequestQuote }) {
               data-hero="copy"
               className="mt-6 max-w-[500px] text-[clamp(1.0625rem,1.2vw,1.1875rem)] font-normal leading-[1.65] text-secondary"
             >
-              From high-performing websites to custom software and digital marketing, we help businesses attract customers and work smarter.
+              From high-performing websites and custom software to digital marketing and AI automation, we help businesses attract customers and work smarter.
             </p>
 
             <div
@@ -112,13 +115,12 @@ export function Hero({ onRequestQuote }) {
                 </span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => scrollToId('portfolio')}
+              <Link
+                to="/work"
                 className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[10px] border border-line-strong bg-transparent px-6 py-3 text-[14.5px] font-medium text-foreground transition-colors duration-200 hover:border-foreground hover:bg-surface sm:w-auto"
               >
                 Explore Our Work
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -246,96 +248,6 @@ export function About() {
 }
 
 export function FAQ() {
-  const [openIdx, setOpenIdx] = useState(0)
-
-  return (
-    <section
-      id="faq"
-      aria-labelledby="faq-heading"
-      className="pe relative overflow-x-clip border-t border-line bg-canvas px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-white"
-    >
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column: Editorial Heading & Short Intro */}
-          <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-5">
-            <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
-              FAQ
-            </p>
-            <h2
-              id="faq-heading"
-              className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-extrabold leading-[1.08] tracking-[-0.032em] text-foreground"
-            >
-              Common questions.
-            </h2>
-            <p className="max-w-sm text-[clamp(1rem,1.2vw,1.1rem)] leading-[1.65] text-secondary">
-              Straightforward answers about how we scope, build, launch and support every project.
-            </p>
-          </div>
-
-          {/* Right Column: Minimal Hairline Accordion (No enclosing card) */}
-          <div className="lg:col-span-7">
-            <div className="divide-y divide-line border-y border-line">
-              {faqs.map((item, idx) => {
-                const isOpen = openIdx === idx
-                const panelId = `faq-panel-${idx}`
-                return (
-                  <div key={item.q}>
-                    <button
-                      type="button"
-                      onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      className="group flex w-full items-center justify-between gap-6 py-5 text-left sm:py-6"
-                    >
-                      <span
-                        className={`font-display text-[17px] font-bold leading-snug tracking-[-0.015em] transition-colors duration-200 sm:text-[19px] ${
-                          isOpen
-                            ? 'text-foreground'
-                            : 'text-foreground/90 group-hover:text-accent-text'
-                        }`}
-                      >
-                        {item.q}
-                      </span>
-
-                      <span
-                        aria-hidden="true"
-                        className={`shrink-0 transition-colors duration-200 ${
-                          isOpen ? 'text-accent-text' : 'text-secondary group-hover:text-foreground'
-                        }`}
-                      >
-                        {isOpen ? (
-                          <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
-                            <path d="M3 8h10" />
-                          </svg>
-                        ) : (
-                          <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
-                            <path d="M8 3v10M3 8h10" />
-                          </svg>
-                        )}
-                      </span>
-                    </button>
-
-                    <div
-                      id={panelId}
-                      role="region"
-                      className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                        isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                      }`}
-                    >
-                      <div className="overflow-hidden">
-                        <p className="pb-6 pr-8 text-[15px] leading-[1.68] text-secondary">
-                          {item.a}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
+  return <FaqAccordion items={faqs} />
 }
      

@@ -1,21 +1,33 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 const SHOWCASE_PROJECTS = [
   {
     id: 'laila-shamsi',
-    name: 'Laila Shamsi',
-    category: 'MERN E-Commerce',
+    slug: 'laila-shamsi',
+    name: "UMI'Z WORLD (Laila Shamsi)",
+    category: 'MERN E-Commerce · lailashamsi.com',
     desktopImage: '/portfolio/laila-shamsi-desktop.webp',
     mobileImage: '/portfolio/laila-shamsi-mobile.webp',
     live: 'https://www.lailashamsi.com/',
   },
   {
+    id: 'pulse-social',
+    slug: 'pulse-social',
+    name: 'Pulse Social',
+    category: 'Full-Stack Web Application',
+    desktopImage: '/portfolio/pulse-social.webp',
+    mobileImage: '/portfolio/pulse-social-mobile.webp',
+    live: 'https://code-alpha-social-media-app-psi.vercel.app/',
+  },
+  {
     id: 'grit-digital',
+    slug: 'grit-digital',
     name: 'Grit Digital',
-    category: 'Digital & AI Agency',
+    category: 'Digital & AI Agency Website',
     desktopImage: '/portfolio/grit-digital.webp',
     mobileImage: null,
-    live: 'https://www.gritdigitalagancy.com',
+    live: null,
   },
 ]
 
@@ -39,6 +51,29 @@ function ArrowIcon({ direction = 'right', className = 'h-4 w-4' }) {
         <path d="M5.5 3.5 10 8l-4.5 4.5" />
       )}
     </svg>
+  )
+}
+
+function ProjectSurfaceLink({ project, className, style, ariaLabel, children }) {
+  if (project.live) {
+    return (
+      <a
+        href={project.live}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={ariaLabel}
+        className={className}
+        style={style}
+      >
+        {children}
+      </a>
+    )
+  }
+
+  return (
+    <Link to={`/work/${project.slug}`} aria-label={ariaLabel} className={className} style={style}>
+      {children}
+    </Link>
   )
 }
 
@@ -80,19 +115,19 @@ export default function HeroShowcaseRail() {
     >
       {/* Composition Stage: Desktop Browser Mockup + Overlapping Real Mobile Preview */}
       <div className="relative pb-6 pr-3 sm:pb-8 sm:pr-5">
-        {/* Desktop Browser Frame */}
-        <a
+        <ProjectSurfaceLink
           key={active.id}
-          href={active.live}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Open ${active.name} live website`}
+          project={active}
+          ariaLabel={
+            active.live
+              ? `Open ${active.name} live website`
+              : `View ${active.name} case study`
+          }
           className="group block overflow-hidden rounded-[12px] border border-line bg-surface shadow-[0_24px_64px_rgba(0,0,0,0.22)] transition-transform duration-300 ease-out"
           style={{
             transform: `translate3d(${offset.x * 0.45}px, ${offset.y * 0.45}px, 0)`,
           }}
         >
-          {/* Minimal realistic window bar — no URL badges, no pills */}
           <div className="flex h-8 items-center gap-1.5 border-b border-line bg-canvas-subtle px-3.5">
             <span className="h-2 w-2 rounded-full bg-secondary/35" />
             <span className="h-2 w-2 rounded-full bg-secondary/35" />
@@ -109,15 +144,13 @@ export default function HeroShowcaseRail() {
               className="hero-fade h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
             />
           </div>
-        </a>
+        </ProjectSurfaceLink>
 
         {/* Overlapping Real Mobile Preview (Rendered only when real mobile capture exists) */}
         {active.mobileImage && (
-          <a
-            href={active.live}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Open ${active.name} mobile experience`}
+          <ProjectSurfaceLink
+            project={active}
+            ariaLabel={`Open ${active.name} mobile experience`}
             className="absolute right-0 bottom-0 z-10 block w-[28%] min-w-[96px] max-w-[162px] overflow-hidden rounded-[18px] border border-line-strong bg-navy p-[4px] shadow-[0_20px_48px_rgba(0,0,0,0.42)] transition-transform duration-300 ease-out sm:rounded-[22px] sm:p-[5px]"
             style={{
               transform: `translate3d(${offset.x * -0.8}px, ${offset.y * -0.7}px, 0)`,
@@ -132,18 +165,13 @@ export default function HeroShowcaseRail() {
                 className="hero-fade h-full w-full object-cover object-top"
               />
             </div>
-          </a>
+          </ProjectSurfaceLink>
         )}
       </div>
 
       {/* Minimal Editorial Caption + Project Counter & Controls */}
       <div className="mt-2 flex items-center justify-between gap-4 border-t border-line pt-4">
-        <a
-          href={active.live}
-          target="_blank"
-          rel="noreferrer"
-          className="group min-w-0"
-        >
+        <Link to={`/work/${active.slug}`} className="group min-w-0">
           <p className="flex items-center gap-1.5 font-display text-[15px] font-bold tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent-text">
             <span className="truncate">{active.name}</span>
             <ArrowIcon
@@ -152,7 +180,7 @@ export default function HeroShowcaseRail() {
             />
           </p>
           <p className="truncate text-[13px] text-secondary">{active.category}</p>
-        </a>
+        </Link>
 
         <div className="flex shrink-0 items-center gap-3">
           <span className="text-xs font-medium tabular-nums tracking-[0.08em] text-secondary">

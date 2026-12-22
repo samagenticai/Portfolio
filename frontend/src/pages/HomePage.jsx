@@ -17,7 +17,7 @@ export default function HomePage({ projects, onRequestQuote }) {
         path="/"
         description="Syed Ahmad Digital is a founder-led development, design, digital marketing and AI automation agency based in Multan, Pakistan serving businesses worldwide."
       />
-      <Hero onRequestQuote={onRequestQuote} />
+      <Hero />
       <Portfolio projects={projects} onRequestQuote={onRequestQuote} />
       <Services onRequestQuote={onRequestQuote} />
       <Industries onRequestQuote={onRequestQuote} />

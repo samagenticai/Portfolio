@@ -4,19 +4,21 @@ import { brand } from '../data.js'
 import { hasRemoteContactApi, sendMessage } from '../api.js'
 
 const SERVICES_REQUIRED = [
-  'Website Development',
-  'Custom Software Development',
+  'Website & Software Development',
   'E-Commerce Development',
+  'AI & Business Automation',
   'UI/UX & Graphic Design',
   'SEO & Digital Marketing',
-  'AI & Business Automation',
+  'Maintenance & Technical Support',
 ]
 
 const LEGACY_SERVICE_MAP = {
+  'Website Development': 'Website & Software Development',
+  'Custom Software Development': 'Website & Software Development',
   'Graphic Design & Branding': 'UI/UX & Graphic Design',
   'Digital Marketing & SEO': 'SEO & Digital Marketing',
   'Social Media Management': 'SEO & Digital Marketing',
-  'Website Care & Support': 'Website Development',
+  'Website Care & Support': 'Maintenance & Technical Support',
   'Business Digital Support': 'AI & Business Automation',
 }
 

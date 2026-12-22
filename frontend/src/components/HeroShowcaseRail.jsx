@@ -1,129 +1,180 @@
-import { useCallback, useEffect, useState } from 'react'
-import { projects } from '../data.js'
+import { useRef, useState } from 'react'
 
-const AUTO_CYCLE_MS = 5500
+const SHOWCASE_PROJECTS = [
+  {
+    id: 'laila-shamsi',
+    name: 'Laila Shamsi',
+    category: 'MERN E-Commerce',
+    desktopImage: '/portfolio/laila-shamsi-desktop.webp',
+    mobileImage: '/portfolio/laila-shamsi-mobile.webp',
+    live: 'https://www.lailashamsi.com/',
+  },
+  {
+    id: 'grit-digital',
+    name: 'Grit Digital',
+    category: 'Digital & AI Agency',
+    desktopImage: '/portfolio/grit-digital.webp',
+    mobileImage: null,
+    live: 'https://www.gritdigitalagancy.com',
+  },
+]
 
-export default function HeroShowcaseRail({ activeIdx: controlledIdx, onSelectIdx }) {
-  const liveProjects = projects.filter((p) => p && p.live)
-  const [internalIdx, setInternalIdx] = useState(0)
-  const [paused, setPaused] = useState(false)
-
-  const activeIdx = typeof controlledIdx === 'number' ? controlledIdx : internalIdx
-  const setIdx = useCallback(
-    (next) => {
-      setInternalIdx(next)
-      if (onSelectIdx) onSelectIdx(next)
-    },
-    [onSelectIdx],
+function ArrowIcon({ direction = 'right', className = 'h-4 w-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {direction === 'left' ? (
+        <path d="M10.5 3.5 6 8l4.5 4.5" />
+      ) : direction === 'diag' ? (
+        <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+      ) : (
+        <path d="M5.5 3.5 10 8l-4.5 4.5" />
+      )}
+    </svg>
   )
+}
 
-  useEffect(() => {
-    if (paused || liveProjects.length <= 1) return undefined
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return undefined
-    }
-    const timer = window.setTimeout(() => {
-      setIdx((activeIdx + 1) % liveProjects.length)
-    }, AUTO_CYCLE_MS)
-    return () => window.clearTimeout(timer)
-  }, [activeIdx, paused, liveProjects.length, setIdx])
+export default function HeroShowcaseRail() {
+  const [index, setIndex] = useState(0)
+  const [offset, setOffset] = useState({ x: 0, y: 0 })
+  const stageRef = useRef(null)
 
-  const active = liveProjects[activeIdx] || liveProjects[0]
-  if (!active) return null
+  const active = SHOWCASE_PROJECTS[index]
+  const total = SHOWCASE_PROJECTS.length
 
-  const cleanDomain = active.live.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+  const prev = () => setIndex((i) => (i - 1 + total) % total)
+  const next = () => setIndex((i) => (i + 1) % total)
+
+  const handleMouseMove = (e) => {
+    if (typeof window === 'undefined') return
+    if (window.innerWidth < 1024) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const rect = stageRef.current?.getBoundingClientRect()
+    if (!rect) return
+    const nx = (e.clientX - rect.left) / rect.width - 0.5
+    const ny = (e.clientY - rect.top) / rect.height - 0.5
+    setOffset({ x: nx * 10, y: ny * 8 })
+  }
+
+  const handleMouseLeave = () => {
+    setOffset({ x: 0, y: 0 })
+  }
+
+  const counterLabel = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
 
   return (
     <div
-      className="pe hidden w-full max-w-[430px] shrink-0 lg:block xl:max-w-[470px]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      ref={stageRef}
+      data-hero="visual"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="w-full min-w-0"
     >
-      <div className="overflow-hidden rounded-[22px] border border-white/15 bg-[#080c18]/90 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-xl">
-        {/* Browser Chrome */}
-        <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-2.5">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+      {/* Composition Stage: Desktop Browser Mockup + Overlapping Real Mobile Preview */}
+      <div className="relative pb-6 pr-3 sm:pb-8 sm:pr-5">
+        {/* Desktop Browser Frame */}
+        <a
+          key={active.id}
+          href={active.live}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open ${active.name} live website`}
+          className="group block overflow-hidden rounded-[12px] border border-line bg-surface shadow-[0_24px_64px_rgba(0,0,0,0.22)] transition-transform duration-300 ease-out"
+          style={{
+            transform: `translate3d(${offset.x * 0.45}px, ${offset.y * 0.45}px, 0)`,
+          }}
+        >
+          {/* Minimal realistic window bar — no URL badges, no pills */}
+          <div className="flex h-8 items-center gap-1.5 border-b border-line bg-canvas-subtle px-3.5">
+            <span className="h-2 w-2 rounded-full bg-secondary/35" />
+            <span className="h-2 w-2 rounded-full bg-secondary/35" />
+            <span className="h-2 w-2 rounded-full bg-secondary/35" />
           </div>
+
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy">
+            <img
+              src={active.desktopImage}
+              alt={`${active.name} desktop interface`}
+              width="1280"
+              height="800"
+              fetchPriority="high"
+              className="hero-fade h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            />
+          </div>
+        </a>
+
+        {/* Overlapping Real Mobile Preview (Rendered only when real mobile capture exists) */}
+        {active.mobileImage && (
           <a
             href={active.live}
             target="_blank"
             rel="noreferrer"
-            className="truncate rounded-full border border-white/10 bg-black/40 px-3 py-0.5 text-[11px] font-medium text-white/75 transition hover:border-cyan-300/40 hover:text-white"
+            aria-label={`Open ${active.name} mobile experience`}
+            className="absolute right-0 bottom-0 z-10 block w-[28%] min-w-[96px] max-w-[162px] overflow-hidden rounded-[18px] border border-line-strong bg-navy p-[4px] shadow-[0_20px_48px_rgba(0,0,0,0.42)] transition-transform duration-300 ease-out sm:rounded-[22px] sm:p-[5px]"
+            style={{
+              transform: `translate3d(${offset.x * -0.8}px, ${offset.y * -0.7}px, 0)`,
+            }}
           >
-            {cleanDomain}
+            <div className="relative aspect-[9/18] w-full overflow-hidden rounded-[14px] bg-navy sm:rounded-[17px]">
+              <img
+                src={active.mobileImage}
+                alt={`${active.name} mobile interface`}
+                width="390"
+                height="780"
+                className="hero-fade h-full w-full object-cover object-top"
+              />
+            </div>
           </a>
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Live
-          </span>
-        </div>
+        )}
+      </div>
 
-        {/* Clickable Live Screenshot */}
+      {/* Minimal Editorial Caption + Project Counter & Controls */}
+      <div className="mt-2 flex items-center justify-between gap-4 border-t border-line pt-4">
         <a
           href={active.live}
           target="_blank"
           rel="noreferrer"
-          className="group relative block aspect-[16/10] w-full overflow-hidden bg-[#060914]"
-          aria-label={`Open live project: ${active.clientName || active.title}`}
+          className="group min-w-0"
         >
-          <img
-            src={active.coverImage}
-            alt={`${active.clientName || active.title} live website preview`}
-            width="960"
-            height="600"
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080c18] via-transparent to-transparent opacity-70" />
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md transition group-hover:border-cyan-300/50 group-hover:bg-cyan-300 group-hover:text-[#05060f]">
-            Open live site ↗
-          </span>
+          <p className="flex items-center gap-1.5 font-display text-[15px] font-bold tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent-text">
+            <span className="truncate">{active.name}</span>
+            <ArrowIcon
+              direction="diag"
+              className="h-3.5 w-3.5 shrink-0 text-secondary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text"
+            />
+          </p>
+          <p className="truncate text-[13px] text-secondary">{active.category}</p>
         </a>
 
-        {/* Project Summary + Switcher */}
-        <div className="space-y-3 px-4 py-3.5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-cyan-300/85">
-                {active.industry}
-              </p>
-              <h2 className="mt-0.5 truncate text-base font-semibold text-white">
-                {active.clientName || active.title}
-              </h2>
-              <p className="mt-0.5 line-clamp-1 text-xs text-white/65">{active.result}</p>
-            </div>
-            <a
-              href={active.live}
-              target="_blank"
-              rel="noreferrer"
-              className="shrink-0 rounded-full border border-cyan-300/35 bg-cyan-300/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-300 hover:text-[#05060f]"
+        <div className="flex shrink-0 items-center gap-3">
+          <span className="text-xs font-medium tabular-nums tracking-[0.08em] text-secondary">
+            {counterLabel}
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous project"
+              className="grid h-9 w-9 place-content-center rounded-[8px] border border-line text-secondary transition-colors duration-200 hover:border-line-strong hover:bg-surface hover:text-foreground"
             >
-              Visit ↗
-            </a>
-          </div>
-
-          <div className="flex items-center gap-1.5 border-t border-white/10 pt-2.5">
-            {liveProjects.map((item, idx) => {
-              const isCurrent = idx === activeIdx
-              return (
-                <button
-                  key={item._id}
-                  type="button"
-                  onClick={() => setIdx(idx)}
-                  className={`flex-1 truncate rounded-full px-2.5 py-1.5 text-[11px] font-medium transition ${
-                    isCurrent
-                      ? 'bg-white text-[#05060f] shadow-sm'
-                      : 'border border-white/10 bg-white/[0.03] text-white/65 hover:border-white/25 hover:text-white'
-                  }`}
-                >
-                  {item.clientName || item.spineTitle}
-                </button>
-              )
-            })}
+              <ArrowIcon direction="left" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next project"
+              className="grid h-9 w-9 place-content-center rounded-[8px] border border-line text-secondary transition-colors duration-200 hover:border-line-strong hover:bg-surface hover:text-foreground"
+            >
+              <ArrowIcon direction="right" />
+            </button>
           </div>
         </div>
       </div>

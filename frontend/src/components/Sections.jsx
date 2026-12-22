@@ -3,11 +3,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   aboutContent,
-  brand,
   faqs,
-  heroContent,
   industries,
-  projects,
   services,
   teamMembers,
 } from '../data.js'
@@ -38,137 +35,113 @@ function Label({ no, children }) {
 
 const sectionBase = 'relative flex items-center overflow-x-clip px-4 py-14 sm:px-8 sm:py-16 md:px-16 md:py-24 lg:px-20'
 
-export function Hero() {
+export function Hero({ onRequestQuote }) {
   const root = useRef(null)
-  const [previewIdx, setPreviewIdx] = useState(0)
-  const liveProjects = projects.filter((p) => p && p.live)
-  const mobilePreview = liveProjects[previewIdx] || liveProjects[0]
 
   useLayoutEffect(() => {
     const el = root.current
     if (!el) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Disable unnecessary hero entrance motion on mobile
+    if (window.innerWidth < 768) return
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.fromTo('[data-hero="title"]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.05)
-      tl.fromTo('[data-hero="copy"]', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.2)
+      tl.fromTo('[data-hero="eyebrow"]', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.04)
+      tl.fromTo(
+        '[data-hero="line"]',
+        { y: 26, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, stagger: 0.09 },
+        0.1,
+      )
+      tl.fromTo('[data-hero="copy"]', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 }, 0.34)
       tl.fromTo(
         '[data-hero="actions"] > *',
-        { y: 10, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, stagger: 0.08 },
-        0.3,
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.08 },
+        0.44,
       )
-      tl.fromTo('[data-hero="proof"]', { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.4)
+      tl.fromTo('[data-hero="visual"]', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.22)
     }, el)
 
     return () => ctx.revert()
   }, [])
 
+  const handleStartProject = () => {
+    if (onRequestQuote) onRequestQuote({ service: 'Website Development' })
+    else scrollToId('contact')
+  }
+
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="fade-left relative overflow-x-clip px-4 pb-10 pt-20 sm:px-8 sm:pt-24 md:px-14 md:pt-28 lg:px-16"
+      ref={root}
+      className="pe relative overflow-x-clip bg-canvas px-5 pt-[92px] pb-14 sm:px-6 sm:pt-[108px] sm:pb-16 md:pt-[120px] md:pb-20 lg:px-8 lg:pt-[124px] lg:pb-24"
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-col justify-center md:min-h-[76svh]">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-          <div ref={root} className="pe w-full min-w-0 max-w-[560px]">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,52fr)_minmax(0,48fr)] lg:gap-12 xl:gap-16">
+          {/* LEFT COLUMN (~52%): Editorial Statement & Actions */}
+          <div className="min-w-0">
+            <p
+              data-hero="eyebrow"
+              className="text-[12.5px] font-medium tracking-[0.06em] text-secondary sm:text-[13px]"
+            >
+              Digital Agency · Based in Pakistan
+            </p>
+
             <h1
               id="hero-heading"
-              data-hero="title"
-              className="text-[clamp(1.95rem,4.1vw,3.5rem)] font-semibold leading-[1.09] tracking-[-0.035em] text-white"
+              className="mt-5 font-display text-[clamp(2.5rem,5.3vw,4.85rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-foreground"
             >
-              {heroContent.headlineLead}
-              <br />
-              <span className="bg-gradient-to-r from-cyan-300 via-teal-200 to-cyan-100 bg-clip-text text-transparent">
-                {heroContent.headlineAccent}
+              <span data-hero="line" className="block">
+                We build digital
+              </span>
+              <span data-hero="line" className="block">
+                experiences that
+              </span>
+              <span data-hero="line" className="block">
+                <span className="text-accent-text">grow businesses</span>.
               </span>
             </h1>
 
             <p
               data-hero="copy"
-              className="mt-3.5 max-w-[470px] text-[15px] leading-[1.65] text-white/70 sm:text-[16px]"
+              className="mt-6 max-w-[500px] text-[clamp(1.0625rem,1.2vw,1.1875rem)] font-normal leading-[1.65] text-secondary"
             >
-              {heroContent.subheadline}
+              From high-performing websites to custom software and digital marketing, we help businesses attract customers and work smarter.
             </p>
 
             <div
               data-hero="actions"
-              className="mt-5 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5"
+              className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5"
             >
-              <a
-                href={brand.whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-300 px-6 py-3 text-sm font-semibold text-[#05060f] shadow-[0_10px_28px_rgba(52,211,153,0.24)] transition-[filter,box-shadow] duration-200 hover:brightness-110 hover:shadow-[0_12px_34px_rgba(52,211,153,0.34)] sm:w-auto"
-              >
-                <span>{heroContent.primaryCta}</span>
-                <span>↗</span>
-              </a>
               <button
-                onClick={() => scrollToId('portfolio')}
-                className="inline-flex w-full items-center justify-center rounded-full border border-white/18 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/90 transition-colors duration-200 hover:border-white/45 hover:bg-white/10 sm:w-auto"
+                type="button"
+                onClick={handleStartProject}
+                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-brand px-6 py-3 text-[14.5px] font-semibold tracking-[-0.005em] text-navy transition-colors duration-200 hover:bg-[#47DEF2] sm:w-auto"
               >
-                {heroContent.secondaryCta}
+                <span>Start a Project</span>
+                <span
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToId('portfolio')}
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[10px] border border-line-strong bg-transparent px-6 py-3 text-[14.5px] font-medium text-foreground transition-colors duration-200 hover:border-foreground hover:bg-surface sm:w-auto"
+              >
+                Explore Our Work
               </button>
             </div>
-
-            <div
-              data-hero="proof"
-              className="mt-5 flex flex-wrap items-center gap-2"
-            >
-              {liveProjects.map((project) => (
-                <a
-                  key={project._id}
-                  href={project.live}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[11.5px] font-medium text-white/80 transition hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-white"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <span>Live: {project.clientName || project.spineTitle}</span>
-                  <span className="text-cyan-300">↗</span>
-                </a>
-              ))}
-            </div>
-
-            {/* Compact Live Client Proof on Mobile First Screen */}
-            {mobilePreview && (
-              <a
-                href={mobilePreview.live}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 flex items-center gap-3 rounded-2xl border border-white/12 bg-[#0a0f1f]/90 p-2.5 shadow-lg transition hover:border-cyan-300/35 lg:hidden"
-              >
-                <img
-                  src={mobilePreview.coverImage}
-                  alt={`${mobilePreview.clientName} live preview`}
-                  width="120"
-                  height="76"
-                  className="h-16 w-24 shrink-0 rounded-xl object-cover object-top"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Live Client Work
-                  </p>
-                  <p className="truncate text-sm font-semibold text-white">
-                    {mobilePreview.clientName}
-                  </p>
-                  <p className="truncate text-[11px] text-white/60">
-                    {mobilePreview.industry}
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-full border border-cyan-300/35 bg-cyan-300/10 px-3 py-1 text-[11px] font-semibold text-cyan-200">
-                  Open ↗
-                </span>
-              </a>
-            )}
           </div>
 
-          {/* Right Side Live Client Screenshot Preview */}
-          <HeroShowcaseRail activeIdx={previewIdx} onSelectIdx={setPreviewIdx} />
+          {/* RIGHT COLUMN (~48%): Real Project Showcase Composition */}
+          <HeroShowcaseRail />
         </div>
       </div>
     </section>

@@ -477,46 +477,54 @@ export const teamMembers = [
 
 export const faqs = [
   {
-    q: 'Do you work with clients outside Pakistan?',
-    a: 'Yes. We collaborate remotely with clients in Pakistan and internationally with agreed timelines and communication hours.',
+    q: 'How is project pricing calculated?',
+    a: 'Pricing is based on your project scope, pages, features and design requirements. Share your goals and we will prepare a clear custom quote before any work starts.',
   },
   {
-    q: 'Can you build a website for my clinic?',
-    a: 'Yes. We build clinic websites with service pages, approved doctor profiles, timings, maps and appointment inquiry options.',
+    q: 'How long does a project usually take?',
+    a: 'Delivery timelines vary depending on project scope and complexity. After reviewing your brief, we outline a realistic milestone schedule tailored to your build.',
   },
   {
-    q: 'Can you design a website for my restaurant?',
-    a: 'Yes. We design restaurant websites with a categorized digital menu, food gallery, opening hours, map directions and WhatsApp or reservation links.',
+    q: 'Do you work with international clients?',
+    a: 'Yes. We collaborate remotely with clients across Pakistan and worldwide, aligning updates and meetings with your time zone.',
   },
   {
-    q: 'Do you handle social media posts and management?',
-    a: 'Yes. We provide both one-off branded post designs and monthly social media management covering calendars, captions and page support.',
+    q: 'How do payments work?',
+    a: 'Payment milestones and preferred payment methods are agreed clearly in your written proposal before kickoff so everything stays transparent.',
   },
   {
-    q: 'How much do your services cost?',
-    a: 'Pricing depends on your scope, pages, designs and timeline. Send us your requirements for a tailored quote.',
+    q: 'Do you provide ongoing website maintenance?',
+    a: 'Yes. We offer ongoing updates, content changes, speed checks and technical care whenever you need support after launch.',
+  },
+  {
+    q: 'Do you help with domain and hosting setup?',
+    a: 'Yes. We guide you in selecting reliable domain and hosting options and handle the full deployment setup on accounts you control.',
+  },
+  {
+    q: 'Who owns the website and code after launch?',
+    a: 'Once the project is completed and settled, your website, source code and agreed project assets belong to you.',
   },
   {
     q: 'How do we get started?',
-    a: 'Share your business type, current links (if any) and needed services via the form below or WhatsApp.',
+    a: 'Send your project brief through the contact form below or message us directly on WhatsApp, and we will follow up to plan the next step.',
   },
 ]
 
 export const footerData = {
   quickLinks: [
     { id: 'hero', label: 'Home' },
+    { id: 'portfolio', label: 'Work' },
     { id: 'services', label: 'Services' },
     { id: 'industries', label: 'Industries' },
-    { id: 'portfolio', label: 'Portfolio' },
     { id: 'about', label: 'About' },
     { id: 'contact', label: 'Contact' },
   ],
   serviceLinks: [
     'Website Development',
-    'Graphic Design',
-    'Digital Marketing',
-    'Social Media Management',
-    'SEO',
-    'Website Support',
+    'Custom Software Development',
+    'E-Commerce Development',
+    'UI/UX & Graphic Design',
+    'SEO & Digital Marketing',
+    'AI & Business Automation',
   ],
 }

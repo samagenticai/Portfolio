@@ -22,7 +22,7 @@ function SocialIcon({ id, className = 'h-[17px] w-[17px]' }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.9"
+          strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
@@ -37,134 +37,57 @@ function SocialIcon({ id, className = 'h-[17px] w-[17px]' }) {
   }
 }
 
-function WhatsAppIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
-    </svg>
-  )
-}
-
-function MailIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="5" width="18" height="14" rx="2.5" />
-      <path d="m3.5 7 8.5 6 8.5-6" />
-    </svg>
-  )
-}
-
-function GlobeIcon({ className = 'h-3.5 w-3.5' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
-    </svg>
-  )
-}
-
 export default function Footer() {
   return (
     <footer
       id="footer"
-      className="pe relative z-20 overflow-x-clip border-t border-white/[0.08] bg-[#04060e]/96 px-4 pt-14 pb-10 text-white backdrop-blur-2xl sm:px-8 sm:pt-16 md:px-14 lg:px-20"
+      className="pe relative z-20 overflow-x-clip border-t border-[rgba(255,255,255,0.08)] bg-[#080F1C] px-5 pt-16 pb-10 text-[#FFFFFF] sm:px-6 sm:pt-20 md:pt-24 lg:px-8"
     >
-      {/* Top subtle luminous studio hairline */}
-      <span
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/45 to-transparent"
-        aria-hidden="true"
-      />
-      <span
-        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(ellipse_55%_100%_at_50%_0%,rgba(103,232,249,0.06),transparent_70%)]"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-6xl">
-        {/* Main Executive Footer Grid */}
-        <div className="grid grid-cols-1 gap-10 border-b border-white/[0.08] pb-11 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Col 1: Brand Identity & Executive Studio Overview */}
-          <div className="lg:col-span-4">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+          {/* Column 1: Agency Identity & Short Introduction */}
+          <div className="space-y-5 sm:col-span-2 lg:col-span-4">
             <button
               type="button"
               onClick={() => scrollToId('hero')}
-              className="group mb-4 inline-flex items-center gap-3 text-left"
+              className="inline-flex items-center gap-3 text-left"
+              aria-label={`${brand.name} — Back to top`}
             >
               <img
                 src={brand.logo}
                 alt={brand.name}
-                className="h-11 w-11 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(103,232,249,0.35)] transition-transform duration-200 group-hover:scale-105"
+                loading="lazy"
+                width="38"
+                height="38"
+                className="footer-logo h-9 w-9 shrink-0 object-contain"
               />
               <span className="leading-tight">
-                <span className="block text-[15px] font-semibold tracking-[-0.015em] text-white">
+                <span className="block font-display text-[15.5px] font-bold tracking-[-0.02em] text-[#FFFFFF]">
                   {brand.shortName}
                 </span>
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.15em] text-cyan-300/85">
+                <span className="block text-[10px] font-medium uppercase tracking-[0.14em] text-[#98A2B3]">
                   Digital Solutions
                 </span>
               </span>
             </button>
 
-            <p className="max-w-xs text-[14px] leading-[1.68] text-white/62">
-              Founder-led digital studio building fast websites, modern brand visuals and growth-focused marketing.
-            </p>
-
-            {/* Studio Craft Highlights */}
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {['Web & MERN', 'Brand UI', 'SEO Growth'].map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-white/70"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <p className="mt-4 inline-flex items-center gap-2 text-xs text-white/50">
-              <GlobeIcon className="h-3.5 w-3.5 text-cyan-300/85" />
-              <span>Working with clients in Pakistan &amp; worldwide</span>
+            <p className="max-w-xs text-[14.5px] leading-[1.68] text-[#98A2B3]">
+              Founder-led digital agency in Multan, Pakistan — crafting websites, custom software and digital growth systems for businesses worldwide.
             </p>
           </div>
 
-          {/* Col 2: Quick Links */}
+          {/* Column 2: Navigation */}
           <div className="lg:col-span-2">
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-white/45">
+            <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#22D3EE]">
               Navigation
             </h3>
-            <ul className="space-y-2.5 text-[14px]">
+            <ul className="mt-4 space-y-2.5">
               {footerData.quickLinks.map((link) => (
                 <li key={link.id}>
                   <button
                     type="button"
                     onClick={() => scrollToId(link.id)}
-                    className="text-white/75 transition-colors duration-150 hover:text-cyan-300"
+                    className="text-[14px] text-[#98A2B3] transition-colors duration-200 hover:text-[#FFFFFF]"
                   >
                     {link.label}
                   </button>
@@ -173,85 +96,75 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Services */}
+          {/* Column 3: Services */}
           <div className="lg:col-span-3">
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-white/45">
+            <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#22D3EE]">
               Services
             </h3>
-            <ul className="space-y-2.5 text-[14px]">
-              {footerData.serviceLinks.map((svc) => (
-                <li key={svc}>
+            <ul className="mt-4 space-y-2.5">
+              {footerData.serviceLinks.map((label) => (
+                <li key={label}>
                   <button
                     type="button"
                     onClick={() => scrollToId('services')}
-                    className="text-left text-white/75 transition-colors duration-150 hover:text-cyan-300"
+                    className="text-left text-[14px] text-[#98A2B3] transition-colors duration-200 hover:text-[#FFFFFF]"
                   >
-                    {svc}
+                    {label}
                   </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Col 4: Direct Contact */}
+          {/* Column 4: Contact Information */}
           <div className="lg:col-span-3">
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-white/45">
-              Direct Contact
+            <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#22D3EE]">
+              Contact
             </h3>
-            <div className="space-y-2.5">
-              <a
-                href={brand.whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center justify-between rounded-xl border border-emerald-400/25 bg-emerald-500/[0.08] px-3.5 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:border-emerald-300/60 hover:bg-emerald-500/[0.15]"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <WhatsAppIcon className="h-4 w-4 text-emerald-300" />
-                  <span>WhatsApp</span>
-                </span>
-                <span className="text-xs text-emerald-300 transition-transform group-hover:translate-x-0.5">↗</span>
-              </a>
-
-              <a
-                href={`mailto:${brand.email}`}
-                className="group flex items-center justify-between rounded-xl border border-cyan-300/20 bg-cyan-400/[0.06] px-3.5 py-2.5 text-[13.5px] font-medium text-white transition-colors hover:border-cyan-300/55 hover:bg-cyan-400/[0.13]"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <MailIcon className="h-4 w-4 text-cyan-300" />
-                  <span>Email</span>
-                </span>
-                <span className="text-xs text-cyan-300 transition-transform group-hover:translate-x-0.5">↗</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() => scrollToId('contact')}
-                className="group flex w-full items-center justify-between rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 py-2.5 text-[13.5px] font-medium text-white/85 transition-colors hover:border-white/25 hover:bg-white/[0.07] hover:text-white"
-              >
-                <span>Free Consultation</span>
-                <span className="text-xs text-cyan-300 transition-transform group-hover:translate-x-0.5">→</span>
-              </button>
+            <div className="mt-4 space-y-3 text-[14px] text-[#98A2B3]">
+              <p>
+                <a
+                  href={brand.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#FFFFFF] transition-colors duration-200 hover:text-[#22D3EE]"
+                >
+                  WhatsApp ↗
+                </a>
+              </p>
+              <p>
+                <a
+                  href={`mailto:${brand.email}`}
+                  className="break-all text-[#FFFFFF] transition-colors duration-200 hover:text-[#22D3EE]"
+                >
+                  {brand.email}
+                </a>
+              </p>
+              <p className="pt-1 text-[13px] leading-relaxed text-[#98A2B3]">
+                {brand.workingHours}
+                <br />
+                {brand.location}
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright & Social Icons Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 pt-7 sm:flex-row sm:pr-14">
-          <p className="text-center text-xs text-white/48 sm:text-left">
+        {/* Bottom Copyright & Verified Social Profiles */}
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[rgba(255,255,255,0.10)] pt-7 sm:flex-row sm:items-center">
+          <p className="text-[13px] text-[#98A2B3]">
             © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </p>
 
-          {/* GitHub, Facebook, LinkedIn, Instagram Icon Links */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-5">
             {brand.socials.map((soc) => (
               <a
-                key={soc.id || soc.label}
+                key={soc.id}
                 href={soc.href}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={soc.label}
                 title={soc.label}
-                className="grid h-9 w-9 place-content-center rounded-xl border border-white/[0.1] bg-white/[0.03] text-white/70 transition-[border-color,background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-cyan-300/50 hover:bg-cyan-300/12 hover:text-cyan-200"
+                className="text-[#98A2B3] transition-colors duration-200 hover:text-[#22D3EE]"
               >
                 <SocialIcon id={soc.id} />
               </a>

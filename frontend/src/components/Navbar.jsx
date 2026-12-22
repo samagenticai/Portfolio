@@ -229,8 +229,8 @@ export default function Navbar({
       <div
         id="mobile-nav-overlay"
         ref={overlayRef}
-        role="dialog"
-        aria-modal="true"
+        role={menu ? 'dialog' : undefined}
+        aria-modal={menu ? 'true' : undefined}
         aria-label="Mobile navigation"
         aria-hidden={!menu}
         className={`fixed inset-0 z-40 flex flex-col justify-between bg-canvas transition-opacity duration-300 lg:hidden ${

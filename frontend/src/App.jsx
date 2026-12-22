@@ -6,7 +6,6 @@ import { projects as fallbackProjects } from './data.js'
 import BackToTop from './components/BackToTop.jsx'
 import Footer from './components/Footer.jsx'
 import Navbar from './components/Navbar.jsx'
-import ScrollSkeletonGuard from './components/ScrollSkeletonGuard.jsx'
 import { About, Contact, FAQ, Hero, Industries, Portfolio, Process, Services } from './components/Sections.jsx'
 import { initScroll, pauseScroll, resumeScroll, scrollToId } from './lib/scroll.js'
 
@@ -123,19 +122,6 @@ export default function App() {
 
   return (
     <>
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 -z-20 transition-colors duration-300 ${
-          theme === 'light' ? 'bg-[#f2f7fb]' : 'bg-[#050B18]'
-        }`}
-        style={{
-          backgroundImage:
-            theme === 'light'
-              ? 'radial-gradient(circle at 82% 16%, rgba(83, 234, 253, 0.16), transparent 46%), radial-gradient(circle at 16% 78%, rgba(129, 245, 219, 0.14), transparent 48%)'
-              : 'linear-gradient(135deg, #050B18 0%, #0B192F 100%)',
-        }}
-      />
-
       <Navbar
         active={active}
         scrolled={scrolled}
@@ -146,7 +132,7 @@ export default function App() {
         onNavigate={go}
       />
 
-      <main className="pointer-events-none relative z-10 w-full overflow-x-clip">
+      <main className="relative z-10 w-full overflow-x-clip">
         <Hero onRequestQuote={handleRequestQuote} />
         <Portfolio projects={projects} onRequestQuote={handleRequestQuote} />
         <Services onRequestQuote={handleRequestQuote} />
@@ -154,9 +140,7 @@ export default function App() {
         <Process onRequestQuote={handleRequestQuote} />
         <About />
         <FAQ />
-        <ScrollSkeletonGuard variant="form">
-          <Contact inquiryPreset={inquiryPreset} />
-        </ScrollSkeletonGuard>
+        <Contact inquiryPreset={inquiryPreset} />
         <Footer />
       </main>
 

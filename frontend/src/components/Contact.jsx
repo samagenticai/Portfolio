@@ -3,92 +3,26 @@ import { brand } from '../data.js'
 import { hasRemoteContactApi, sendMessage } from '../api.js'
 
 const SERVICES_REQUIRED = [
-  { value: 'Website Development', short: 'Website Dev' },
-  { value: 'Custom Software Development', short: 'Custom Software' },
-  { value: 'E-Commerce Development', short: 'E-Commerce' },
-  { value: 'UI/UX & Graphic Design', short: 'UI/UX & Design' },
-  { value: 'SEO & Digital Marketing', short: 'SEO & Marketing' },
-  { value: 'AI & Business Automation', short: 'AI & Automation' },
-  { value: 'Graphic Design & Branding', short: 'Branding' },
-  { value: 'Digital Marketing & SEO', short: 'SEO & Social' },
-  { value: 'Website Care & Support', short: 'Site Care' },
+  'Website Development',
+  'Custom Software Development',
+  'E-Commerce Development',
+  'UI/UX & Graphic Design',
+  'SEO & Digital Marketing',
+  'AI & Business Automation',
 ]
 
+const LEGACY_SERVICE_MAP = {
+  'Graphic Design & Branding': 'UI/UX & Graphic Design',
+  'Digital Marketing & SEO': 'SEO & Digital Marketing',
+  'Social Media Management': 'SEO & Digital Marketing',
+  'Website Care & Support': 'Website Development',
+  'Business Digital Support': 'AI & Business Automation',
+}
+
 const inputClass =
-  'w-full rounded-xl border border-slate-700/70 bg-[#081121] px-4 py-3 text-base text-white outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-slate-500 hover:border-slate-500/80 focus:border-[#53EAFD] focus:bg-[#060E1C] focus:shadow-[0_0_0_3px_rgba(83,234,253,0.16)] sm:py-2.5 sm:text-[14px]'
+  'w-full rounded-[10px] border border-line-strong bg-canvas px-4 py-3 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-secondary/70 hover:border-foreground/35 focus:border-brand focus:shadow-[0_0_0_3px_rgba(34,211,238,0.16)] sm:py-2.5 sm:text-[14.5px]'
 
-function WhatsAppIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
-    </svg>
-  )
-}
-
-function MailIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="5" width="18" height="14" rx="2.5" />
-      <path d="m3.5 7 8.5 6 8.5-6" />
-    </svg>
-  )
-}
-
-function ClockIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
-    </svg>
-  )
-}
-
-function PinIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
-      <circle cx="12" cy="11" r="2.2" />
-    </svg>
-  )
-}
-
-function ArrowUpRight({ className = 'h-4 w-4' }) {
+function DiagonalArrow({ className = 'h-4 w-4' }) {
   return (
     <svg
       className={className}
@@ -100,24 +34,24 @@ function ArrowUpRight({ className = 'h-4 w-4' }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
     </svg>
   )
 }
 
-function buildDirectLinks({ name, businessName, email, phone, service, message }) {
+function buildDirectLinks({ name, email, phone, budget, service, message }) {
   const lines = [
     'Hello Syed Ahmad Digital Solutions,',
     name.trim() ? `Name: ${name.trim()}` : null,
-    businessName.trim() ? `Business: ${businessName.trim()}` : null,
-    `Service Needed: ${service || 'General Inquiry'}`,
     email.trim() ? `Email: ${email.trim()}` : null,
-    phone.trim() ? `Phone: ${phone.trim()}` : null,
+    `Service Required: ${service || 'General Inquiry'}`,
+    phone.trim() ? `WhatsApp: ${phone.trim()}` : null,
+    budget.trim() ? `Estimated Budget: ${budget.trim()}` : null,
     message.trim() ? `Project Details: ${message.trim()}` : null,
   ].filter(Boolean)
 
   const body = lines.join('\n')
-  const subject = `Project Inquiry: ${service || 'General Inquiry'}${businessName.trim() ? ` (${businessName.trim()})` : ''}`
+  const subject = `Project Inquiry: ${service || 'New Project'}`
 
   return {
     whatsappUrl: `${brand.whatsappHref}?text=${encodeURIComponent(body)}`,
@@ -128,9 +62,9 @@ function buildDirectLinks({ name, businessName, email, phone, service, message }
 export default function Contact({ inquiryPreset = null }) {
   const [form, setForm] = useState({
     name: '',
-    businessName: '',
     email: '',
     phone: '',
+    budget: '',
     message: '',
     website: '',
   })
@@ -138,13 +72,23 @@ export default function Contact({ inquiryPreset = null }) {
   const [lastPresetTs, setLastPresetTs] = useState(null)
   const [status, setStatus] = useState({ s: 'idle', msg: '', links: null })
 
+  // Carry over selected service, industry or project seamlessly into the form
   if (inquiryPreset && inquiryPreset._ts && inquiryPreset._ts !== lastPresetTs) {
     setLastPresetTs(inquiryPreset._ts)
-    if (inquiryPreset.service && SERVICES_REQUIRED.some((item) => item.value === inquiryPreset.service)) {
-      setService(inquiryPreset.service)
+    if (inquiryPreset.service) {
+      const normalized = LEGACY_SERVICE_MAP[inquiryPreset.service] || inquiryPreset.service
+      if (SERVICES_REQUIRED.includes(normalized)) {
+        setService(normalized)
+      }
     }
-    if (inquiryPreset.message) {
-      setForm((f) => ({ ...f, message: inquiryPreset.message }))
+    const presetParts = [
+      inquiryPreset.businessType && !inquiryPreset.message?.includes(inquiryPreset.businessType)
+        ? `Industry: ${inquiryPreset.businessType}`
+        : null,
+      inquiryPreset.message || null,
+    ].filter(Boolean)
+    if (presetParts.length > 0) {
+      setForm((f) => ({ ...f, message: presetParts.join(' — ') }))
     }
     if (status.s === 'ok') {
       setStatus({ s: 'idle', msg: '', links: null })
@@ -153,7 +97,7 @@ export default function Contact({ inquiryPreset = null }) {
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
-  const hasDraftInput = Boolean(form.name.trim() || form.businessName.trim() || form.message.trim())
+  const hasDraftInput = Boolean(form.name.trim() || form.message.trim() || service)
   const quickWhatsappHref = hasDraftInput
     ? buildDirectLinks({ ...form, service }).whatsappUrl
     : brand.whatsappHref
@@ -166,19 +110,20 @@ export default function Contact({ inquiryPreset = null }) {
       window.open(links.whatsappUrl, '_blank', 'noopener,noreferrer')
       setStatus({
         s: 'ok',
-        msg: 'Your project brief is prepared. Send it directly on WhatsApp or Email below.',
+        msg: 'Your project brief is ready. Send it directly on WhatsApp or Email below.',
         links,
       })
-      setForm({ name: '', businessName: '', email: '', phone: '', message: '', website: '' })
+      setForm({ name: '', email: '', phone: '', budget: '', message: '', website: '' })
+      setService('')
       return
     }
 
     setStatus({ s: 'busy', msg: '', links: null })
 
     const metaParts = [
-      form.businessName.trim() ? `Business: ${form.businessName.trim()}` : null,
       `Service: ${service}`,
-      form.phone.trim() ? `Phone: ${form.phone.trim()}` : null,
+      form.phone.trim() ? `WhatsApp: ${form.phone.trim()}` : null,
+      form.budget.trim() ? `Estimated Budget: ${form.budget.trim()}` : null,
     ].filter(Boolean)
 
     const composedMessage = `[${metaParts.join(' | ')}]\n${form.message.trim()}`.slice(0, 2000)
@@ -187,26 +132,28 @@ export default function Contact({ inquiryPreset = null }) {
       await sendMessage({
         name: form.name,
         email: form.email,
-        businessName: form.businessName,
         phone: form.phone,
+        budget: form.budget,
         service,
         message: composedMessage,
         website: form.website,
       })
       setStatus({
         s: 'ok',
-        msg: 'Inquiry sent. We will review your details and reply shortly.',
+        msg: 'Thank you. Your inquiry has been received and we will respond shortly.',
         links,
       })
-      setForm({ name: '', businessName: '', email: '', phone: '', message: '', website: '' })
+      setForm({ name: '', email: '', phone: '', budget: '', message: '', website: '' })
+      setService('')
     } catch {
       window.open(links.whatsappUrl, '_blank', 'noopener,noreferrer')
       setStatus({
         s: 'ok',
-        msg: 'Your project brief is prepared. Send it directly on WhatsApp or Email below.',
+        msg: 'Your project brief is ready. Send it directly on WhatsApp or Email below.',
         links,
       })
-      setForm({ name: '', businessName: '', email: '', phone: '', message: '', website: '' })
+      setForm({ name: '', email: '', phone: '', budget: '', message: '', website: '' })
+      setService('')
     }
   }
 
@@ -214,313 +161,272 @@ export default function Contact({ inquiryPreset = null }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="fade-full relative flex items-center overflow-x-clip px-4 py-14 sm:px-8 sm:py-18 md:px-14 md:py-24 lg:px-20"
+      className="pe relative overflow-x-clip border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-offwhite"
     >
-      <div className="pe mx-auto w-full min-w-0 max-w-6xl pb-[env(safe-area-inset-bottom)]">
-        <div className="relative overflow-hidden rounded-[24px] border border-white/[0.1] bg-[#111C30] shadow-[0_28px_80px_rgba(0,0,0,0.5)] sm:rounded-[30px]">
-          {/* Subtle top cyan highlight hairline */}
-          <span
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[#53EAFD]/70 to-transparent"
-            aria-hidden="true"
-          />
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* LEFT: Editorial Statement & Direct Channels */}
+          <div className="flex flex-col justify-between space-y-10 lg:col-span-5">
+            <div className="space-y-4">
+              <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
+                Contact
+              </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* LEFT: Rich Signature Agency Brand Panel */}
-            <div
-              className="contact-brand-panel relative flex flex-col justify-between gap-6 overflow-hidden p-5 sm:p-7 lg:col-span-5 lg:p-8"
-              style={{
-                background:
-                  'radial-gradient(circle at 12% 10%, rgba(83, 234, 253, 0.16), transparent 52%), radial-gradient(circle at 90% 92%, rgba(129, 245, 219, 0.12), transparent 50%), linear-gradient(155deg, #0D1E36 0%, #091528 55%, #071020 100%)',
-              }}
-            >
-              <div className="relative z-10 space-y-5">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-300">
-                    <span className="tabular-nums text-[#53EAFD]">07</span>
-                    <span className="text-slate-600">/</span>
-                    <span>Contact</span>
-                  </p>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#81F5DB]/30 bg-[#81F5DB]/10 px-2.5 py-1 text-[11px] font-medium text-[#81F5DB]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#81F5DB]" />
-                    Available Now
-                  </span>
-                </div>
+              <h2
+                id="contact-heading"
+                className="font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.032em] text-foreground"
+              >
+                Let&apos;s build something meaningful.
+              </h2>
 
-                <div>
-                  <h2
-                    id="contact-heading"
-                    className="text-[clamp(1.8rem,3.1vw,2.55rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-white"
-                  >
-                    Let&apos;s build your{' '}
-                    <span className="bg-gradient-to-r from-[#53EAFD] to-[#81F5DB] bg-clip-text text-transparent">
-                      next project.
-                    </span>
-                  </h2>
-                  <p className="mt-3 max-w-sm text-[14.5px] leading-[1.65] text-slate-300">
-                    Share your goals or reach out directly on WhatsApp. Clear scope, timeline and quote within 24 hours.
-                  </p>
-                </div>
-
-                {/* Tactile Direct Contact Cards */}
-                <div className="space-y-3 pt-1">
-                  <a
-                    href={brand.whatsappHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Chat on WhatsApp (fastest reply)"
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-[#53EAFD]/40 bg-[#53EAFD]/[0.1] px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#81F5DB] hover:bg-[#53EAFD]/[0.16]"
-                  >
-                    <div className="flex items-center gap-3.5">
-                      <span className="grid h-10 w-10 shrink-0 place-content-center rounded-xl bg-[#53EAFD] text-[#050B18] shadow-[0_6px_18px_rgba(83,234,253,0.3)] transition-colors group-hover:bg-[#81F5DB]">
-                        <WhatsAppIcon className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <span className="block text-[14.5px] font-semibold text-white">WhatsApp</span>
-                        <span className="block text-[11.5px] font-medium text-[#81F5DB]">
-                          Fastest direct reply
-                        </span>
-                      </div>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 text-[#53EAFD] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#81F5DB]" />
-                  </a>
-
-                  <a
-                    href={`mailto:${brand.email}`}
-                    aria-label="Contact via Email"
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-700/70 bg-slate-900/45 px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-500 hover:bg-slate-800/60"
-                  >
-                    <div className="flex items-center gap-3.5">
-                      <span className="grid h-10 w-10 shrink-0 place-content-center rounded-xl border border-slate-700 bg-slate-800/80 text-[#53EAFD]">
-                        <MailIcon className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <span className="block text-[14.5px] font-semibold text-white">Email</span>
-                        <span className="block text-[11.5px] text-slate-300">
-                          Direct studio inbox
-                        </span>
-                      </div>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Clean Studio Info Footer */}
-              <div className="relative z-10 space-y-2.5 border-t border-slate-700/50 pt-5">
-                <div className="flex items-center gap-2.5 text-xs text-slate-200">
-                  <span className="grid h-7 w-7 shrink-0 place-content-center rounded-lg bg-slate-800/80 text-[#53EAFD]">
-                    <ClockIcon className="h-3.5 w-3.5" />
-                  </span>
-                  <span>{brand.workingHours}</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-slate-300">
-                  <span className="grid h-7 w-7 shrink-0 place-content-center rounded-lg bg-slate-800/80 text-[#81F5DB]">
-                    <PinIcon className="h-3.5 w-3.5" />
-                  </span>
-                  <span>{brand.location}</span>
-                </div>
-              </div>
+              <p className="max-w-md text-[clamp(1rem,1.2vw,1.125rem)] leading-[1.65] text-secondary">
+                Share your goals using the brief or reach out directly. We reply with a clear scope and next step.
+              </p>
             </div>
 
-            {/* RIGHT: Elevated Clean Project Brief Form */}
-            <div className="p-5 sm:p-7 lg:col-span-7 lg:border-l lg:border-white/[0.08] lg:p-8">
-              {status.s === 'ok' ? (
-                <div role="status" aria-live="polite" className="flex h-full flex-col items-center justify-center py-10 text-center">
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#53EAFD] text-lg font-bold text-[#050B18]">
-                    ✓
-                  </div>
-                  <h3 className="text-xl font-semibold text-white">Inquiry Ready</h3>
-                  <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-400">
-                    {status.msg}
-                  </p>
-
-                  {status.links && (
-                    <div className="mt-6 flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row">
-                      <a
-                        href={status.links.whatsappUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#53EAFD] px-5 py-2.5 text-xs font-semibold text-[#050B18] transition hover:bg-[#81F5DB] sm:w-auto"
-                      >
-                        <WhatsAppIcon className="h-4 w-4" />
-                        <span>Send on WhatsApp</span>
-                      </a>
-                      <a
-                        href={status.links.mailtoUrl}
-                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-2.5 text-xs font-semibold text-white transition hover:border-[#53EAFD] sm:w-auto"
-                      >
-                        <MailIcon className="h-4 w-4" />
-                        <span>Send via Email</span>
-                      </a>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => setStatus({ s: 'idle', msg: '', links: null })}
-                    className="mt-5 text-xs font-medium text-slate-400 transition hover:text-white"
-                  >
-                    Start another brief →
-                  </button>
+            {/* Direct Contact Links (Clean Editorial Rows, Zero Glow) */}
+            <div className="divide-y divide-line border-y border-line">
+              <a
+                href={brand.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center justify-between gap-4 py-4.5 transition-colors"
+              >
+                <div>
+                  <span className="block font-display text-[17px] font-bold text-foreground transition-colors group-hover:text-accent-text">
+                    WhatsApp
+                  </span>
+                  <span className="mt-0.5 block text-[13.5px] text-secondary">
+                    Fastest direct conversation
+                  </span>
                 </div>
-              ) : (
-                <form onSubmit={submit} className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
-                    <div>
-                      <h3 className="text-base font-semibold text-white">Start a Project Brief</h3>
-                      <p className="text-xs text-slate-400">Tell us what you want to build or grow</p>
-                    </div>
-                    <span className="rounded-full border border-[#53EAFD]/25 bg-[#53EAFD]/10 px-3 py-1 text-[11px] font-medium text-[#53EAFD]">
-                      Reply &lt; 24h
-                    </span>
+                <DiagonalArrow className="h-4 w-4 shrink-0 text-secondary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text" />
+              </a>
+
+              <a
+                href={`mailto:${brand.email}`}
+                className="group flex items-center justify-between gap-4 py-4.5 transition-colors"
+              >
+                <div className="min-w-0">
+                  <span className="block font-display text-[17px] font-bold text-foreground transition-colors group-hover:text-accent-text">
+                    Email
+                  </span>
+                  <span className="mt-0.5 block truncate text-[13.5px] text-secondary">
+                    {brand.email}
+                  </span>
+                </div>
+                <DiagonalArrow className="h-4 w-4 shrink-0 text-secondary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text" />
+              </a>
+            </div>
+
+            <div className="space-y-1 text-[13.5px] text-secondary">
+              <p className="font-medium text-foreground">{brand.workingHours}</p>
+              <p>{brand.location}</p>
+            </div>
+          </div>
+
+          {/* RIGHT: Clean High-Contrast Project Brief Form */}
+          <div className="rounded-[16px] border border-line bg-surface p-6 sm:p-8 lg:col-span-7 lg:p-10">
+            {status.s === 'ok' ? (
+              <div role="status" aria-live="polite" className="py-10 text-center">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+                  Received
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-bold text-foreground">
+                  Inquiry Ready
+                </h3>
+                <p className="mx-auto mt-2.5 max-w-md text-[15px] leading-relaxed text-secondary">
+                  {status.msg}
+                </p>
+
+                {status.links && (
+                  <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                    <a
+                      href={status.links.whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2] sm:w-auto"
+                    >
+                      <span>Send on WhatsApp</span>
+                      <DiagonalArrow className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={status.links.mailtoUrl}
+                      className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[10px] border border-line-strong px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground sm:w-auto"
+                    >
+                      <span>Send via Email</span>
+                      <DiagonalArrow className="h-4 w-4" />
+                    </a>
                   </div>
+                )}
 
-                  {/* Honeypot anti-spam */}
-                  <div className="sr-only" aria-hidden="true">
-                    <label htmlFor="contact-website">Website</label>
-                    <input
-                      id="contact-website"
-                      name="website"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={form.website}
-                      onChange={set('website')}
-                    />
-                  </div>
+                <button
+                  type="button"
+                  onClick={() => setStatus({ s: 'idle', msg: '', links: null })}
+                  className="mt-6 text-sm font-medium text-secondary underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                >
+                  Start another brief
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={submit} className="space-y-5">
+                {/* Honeypot anti-spam */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.website}
+                    onChange={set('website')}
+                  />
+                </div>
 
-                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Full Name <span className="text-[#53EAFD]">*</span>
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        required
-                        placeholder="Your name"
-                        value={form.name}
-                        onChange={set('name')}
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-email" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Email <span className="text-[#53EAFD]">*</span>
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        required
-                        placeholder="you@domain.com"
-                        value={form.email}
-                        onChange={set('email')}
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-service" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Service Needed <span className="text-[#53EAFD]">*</span>
-                      </label>
-                      <select
-                        id="contact-service"
-                        required
-                        value={service}
-                        onChange={(e) => setService(e.target.value)}
-                        className={inputClass}
-                      >
-                        <option value="" disabled>
-                          Select a service...
-                        </option>
-                        {SERVICES_REQUIRED.map((item) => (
-                          <option key={item.value} value={item.value}>
-                            {item.value}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-medium text-slate-300">
-                        WhatsApp / Phone <span className="text-slate-500">(Optional)</span>
-                      </label>
-                      <input
-                        id="contact-phone"
-                        type="tel"
-                        placeholder="Your WhatsApp or phone"
-                        value={form.phone}
-                        onChange={set('phone')}
-                        className={inputClass}
-                      />
-                    </div>
-                  </div>
-
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-business" className="mb-1.5 block text-xs font-medium text-slate-300">
-                      Business / Brand Name <span className="text-slate-500">(Optional)</span>
+                    <label
+                      htmlFor="contact-name"
+                      className="mb-2 block text-[13.5px] font-medium text-foreground"
+                    >
+                      Full Name <span className="text-accent-text">*</span>
                     </label>
                     <input
-                      id="contact-business"
+                      id="contact-name"
                       type="text"
-                      placeholder="Clinic, restaurant or brand"
-                      value={form.businessName}
-                      onChange={set('businessName')}
+                      required
+                      placeholder="Your name"
+                      value={form.name}
+                      onChange={set('name')}
                       className={inputClass}
                     />
                   </div>
 
                   <div>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <label htmlFor="contact-message" className="text-xs font-medium text-slate-300">
-                        Project Details <span className="text-[#53EAFD]">*</span>
-                      </label>
-                      <span className="text-[11px] text-slate-500 tabular-nums">
-                        {form.message.length}/1600
-                      </span>
-                    </div>
-                    <textarea
-                      id="contact-message"
-                      rows={3}
+                    <label
+                      htmlFor="contact-email"
+                      className="mb-2 block text-[13.5px] font-medium text-foreground"
+                    >
+                      Email <span className="text-accent-text">*</span>
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
                       required
-                      maxLength={1600}
-                      placeholder="Briefly describe your goals, pages or timeline..."
-                      value={form.message}
-                      onChange={set('message')}
-                      className={`${inputClass} resize-none`}
+                      placeholder="you@company.com"
+                      value={form.email}
+                      onChange={set('email')}
+                      className={inputClass}
                     />
                   </div>
 
-                  <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                      <button
-                        type="submit"
-                        disabled={status.s === 'busy'}
-                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#53EAFD] px-6 py-2.5 text-sm font-semibold text-[#050B18] shadow-[0_10px_24px_rgba(83,234,253,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#81F5DB] disabled:opacity-55"
-                      >
-                        <span>{status.s === 'busy' ? 'Sending…' : 'Send Inquiry'}</span>
-                        <span>→</span>
-                      </button>
-
-                      <a
-                        href={quickWhatsappHref}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/60 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-[#53EAFD] hover:text-[#53EAFD]"
-                      >
-                        <WhatsAppIcon className="h-4 w-4" />
-                        <span>WhatsApp</span>
-                      </a>
-                    </div>
-
-                    <p className="text-center text-xs text-slate-400 sm:text-right">
-                      Direct founder response.
-                    </p>
+                  <div>
+                    <label
+                      htmlFor="contact-service"
+                      className="mb-2 block text-[13.5px] font-medium text-foreground"
+                    >
+                      Service Required <span className="text-accent-text">*</span>
+                    </label>
+                    <select
+                      id="contact-service"
+                      required
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      className={inputClass}
+                    >
+                      <option value="" disabled>
+                        Select a service...
+                      </option>
+                      {SERVICES_REQUIRED.map((label) => (
+                        <option key={label} value={label}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
                   </div>
-                </form>
-              )}
-            </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-phone"
+                      className="mb-2 block text-[13.5px] font-medium text-foreground"
+                    >
+                      WhatsApp <span className="font-normal text-secondary">(Optional)</span>
+                    </label>
+                    <input
+                      id="contact-phone"
+                      type="tel"
+                      placeholder="Your WhatsApp number"
+                      value={form.phone}
+                      onChange={set('phone')}
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-budget"
+                    className="mb-2 block text-[13.5px] font-medium text-foreground"
+                  >
+                    Estimated Budget <span className="font-normal text-secondary">(Optional)</span>
+                  </label>
+                  <input
+                    id="contact-budget"
+                    type="text"
+                    placeholder="Flexible or target range"
+                    value={form.budget}
+                    onChange={set('budget')}
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <label
+                      htmlFor="contact-message"
+                      className="text-[13.5px] font-medium text-foreground"
+                    >
+                      Project Details <span className="text-accent-text">*</span>
+                    </label>
+                    <span className="text-xs tabular-nums text-secondary">
+                      {form.message.length}/1600
+                    </span>
+                  </div>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    required
+                    maxLength={1600}
+                    placeholder="Tell us about your business, goals and what you need built..."
+                    value={form.message}
+                    onChange={set('message')}
+                    className={`${inputClass} resize-none`}
+                  />
+                </div>
+
+                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                  <button
+                    type="submit"
+                    disabled={status.s === 'busy'}
+                    className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] bg-brand px-6 py-3 text-[14.5px] font-semibold text-navy transition-colors duration-200 hover:bg-[#47DEF2] disabled:opacity-55"
+                  >
+                    <span>{status.s === 'busy' ? 'Sending…' : 'Send Inquiry'}</span>
+                    <DiagonalArrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </button>
+
+                  <a
+                    href={quickWhatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] border border-line-strong px-5 py-3 text-[14.5px] font-medium text-foreground transition-colors duration-200 hover:border-foreground hover:bg-canvas-subtle"
+                  >
+                    <span>Message on WhatsApp</span>
+                    <DiagonalArrow className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </div>

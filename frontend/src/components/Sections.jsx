@@ -2,11 +2,9 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
-  aboutContent,
   faqs,
   industries,
   services,
-  teamMembers,
 } from '../data.js'
 import { scrollToId } from '../lib/scroll.js'
 import AboutStudio from './AboutStudio.jsx'
@@ -14,26 +12,10 @@ import HeroShowcaseRail from './HeroShowcaseRail.jsx'
 import IndustriesShowcase from './IndustriesShowcase.jsx'
 import PortfolioShowcase from './PortfolioShowcase.jsx'
 import ProcessAndPackages from './ProcessAndPackages.jsx'
-import ScrollSkeletonGuard from './ScrollSkeletonGuard.jsx'
 import ServiceCards from './ServiceCards.jsx'
 export { default as Contact } from './Contact.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
-
-function Label({ no, children }) {
-  return (
-    <p
-      data-reveal
-      className="mb-3.5 inline-flex items-center gap-2 text-xs font-medium text-white/55"
-    >
-      <span className="font-semibold tabular-nums text-cyan-300/90">{no}</span>
-      <span className="text-white/25">/</span>
-      <span>{children}</span>
-    </p>
-  )
-}
-
-const sectionBase = 'relative flex items-center overflow-x-clip px-4 py-14 sm:px-8 sm:py-16 md:px-16 md:py-24 lg:px-20'
 
 export function Hero({ onRequestQuote }) {
   const root = useRef(null)
@@ -92,7 +74,7 @@ export function Hero({ onRequestQuote }) {
 
             <h1
               id="hero-heading"
-              className="mt-5 font-display text-[clamp(2.5rem,5.3vw,4.85rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-foreground"
+              className="mt-5 font-display text-[clamp(2.5rem,5.5vw,4.85rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-foreground"
             >
               <span data-hero="line" className="block">
                 We build digital
@@ -251,12 +233,13 @@ export function Process({ onRequestQuote }) {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <ScrollSkeletonGuard>
-          <Label no="05">About Us</Label>
-          <AboutStudio aboutContent={aboutContent} teamMembers={teamMembers} />
-        </ScrollSkeletonGuard>
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="pe relative overflow-x-clip border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-offwhite"
+    >
+      <div className="mx-auto w-full max-w-7xl">
+        <AboutStudio />
       </div>
     </section>
   )
@@ -266,49 +249,91 @@ export function FAQ() {
   const [openIdx, setOpenIdx] = useState(0)
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full min-w-0 max-w-4xl">
-        <ScrollSkeletonGuard>
-          <Label no="06">FAQ</Label>
-          <h2
-            id="faq-heading"
-            className="mb-6 text-[clamp(1.6rem,3vw,2.35rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white sm:mb-7"
-          >
-            Common questions.
-          </h2>
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="pe relative overflow-x-clip border-t border-line bg-canvas px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-white"
+    >
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column: Editorial Heading & Short Intro */}
+          <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-5">
+            <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
+              FAQ
+            </p>
+            <h2
+              id="faq-heading"
+              className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-extrabold leading-[1.08] tracking-[-0.032em] text-foreground"
+            >
+              Common questions.
+            </h2>
+            <p className="max-w-sm text-[clamp(1rem,1.2vw,1.1rem)] leading-[1.65] text-secondary">
+              Straightforward answers about how we scope, build, launch and support every project.
+            </p>
+          </div>
 
-        <div className="divide-y divide-white/10 rounded-3xl border border-white/12 bg-[#070b18]/85 px-5 py-1 backdrop-blur-2xl sm:px-8">
-          {faqs.map((item, idx) => {
-            const isOpen = openIdx === idx
-            return (
-              <div key={item.q} className="py-4">
-                <button
-                  type="button"
-                  onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 text-left"
-                >
-                  <span className="text-sm font-semibold text-white sm:text-base">{item.q}</span>
-                  <span
-                    className={`grid h-7 w-7 shrink-0 place-content-center rounded-full border border-white/15 text-sm font-semibold text-cyan-300 transition-transform duration-200 ${isOpen ? 'rotate-45 border-cyan-300/60 bg-cyan-300/15' : ''
+          {/* Right Column: Minimal Hairline Accordion (No enclosing card) */}
+          <div className="lg:col-span-7">
+            <div className="divide-y divide-line border-y border-line">
+              {faqs.map((item, idx) => {
+                const isOpen = openIdx === idx
+                const panelId = `faq-panel-${idx}`
+                return (
+                  <div key={item.q}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenIdx(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className="group flex w-full items-center justify-between gap-6 py-5 text-left sm:py-6"
+                    >
+                      <span
+                        className={`font-display text-[17px] font-bold leading-snug tracking-[-0.015em] transition-colors duration-200 sm:text-[19px] ${
+                          isOpen
+                            ? 'text-foreground'
+                            : 'text-foreground/90 group-hover:text-accent-text'
+                        }`}
+                      >
+                        {item.q}
+                      </span>
+
+                      <span
+                        aria-hidden="true"
+                        className={`shrink-0 transition-colors duration-200 ${
+                          isOpen ? 'text-accent-text' : 'text-secondary group-hover:text-foreground'
+                        }`}
+                      >
+                        {isOpen ? (
+                          <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+                            <path d="M3 8h10" />
+                          </svg>
+                        ) : (
+                          <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+                            <path d="M8 3v10M3 8h10" />
+                          </svg>
+                        )}
+                      </span>
+                    </button>
+
+                    <div
+                      id={panelId}
+                      role="region"
+                      className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                        isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                       }`}
-                  >
-                    +
-                  </span>
-                </button>
-                <div
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                    }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="pt-2.5 pr-6 text-sm leading-relaxed text-white/75">{item.a}</p>
+                    >
+                      <div className="overflow-hidden">
+                        <p className="pb-6 pr-8 text-[15px] leading-[1.68] text-secondary">
+                          {item.a}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            )
-          })}
+                )
+              })}
+            </div>
+          </div>
         </div>
-        </ScrollSkeletonGuard>
       </div>
     </section>
   )

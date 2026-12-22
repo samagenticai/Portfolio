@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { studioShowcaseItems } from '../data.js'
+import { pauseScroll, resumeScroll } from '../lib/scroll.js'
 
 function DiagonalArrow({ className = 'h-4 w-4' }) {
   return (
@@ -74,15 +76,21 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
   const featuredThird = clientProjects[2] || null
   const extraProjects = clientProjects.slice(3)
 
-  // Close case-study sheet on Escape
+  // Lock background scroll & close case-study modal on Escape
   useEffect(() => {
     if (!activeCase) return undefined
+    document.body.style.overflow = 'hidden'
+    pauseScroll()
     closeBtnRef.current?.focus()
     const onKey = (e) => {
       if (e.key === 'Escape') setActiveCase(null)
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      resumeScroll()
+      window.removeEventListener('keydown', onKey)
+    }
   }, [activeCase])
 
   const renderGalleryItem = (item, idx, { offsetClass = '' } = {}) => {
@@ -293,101 +301,131 @@ export default function PortfolioShowcase({ projects = [], onRequestQuote }) {
         </div>
       )}
 
-      {/* 3) Clean Accessible Project Details Modal */}
-      {activeCase && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="case-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy/75 p-4 backdrop-blur-sm sm:p-6"
-          onClick={() => setActiveCase(null)}
-        >
+      {/* 3) Portal-Rendered Editorial Case Study Modal (Always above Navbar, no clipping) */}
+      {activeCase &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[16px] border border-line bg-surface p-6 shadow-2xl sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="case-modal-title"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/80 p-4 backdrop-blur-md sm:p-6 md:p-10"
+            onClick={() => setActiveCase(null)}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent-text">
-                  {activeCase.isClientWork === false ? 'Studio Concept' : activeCase.industry}
-                </p>
-                <h3
-                  id="case-modal-title"
-                  className="mt-1.5 font-display text-2xl font-bold tracking-[-0.025em] text-foreground"
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[88vh] w-full max-w-5xl overflow-y-auto rounded-[18px] border border-line bg-canvas shadow-[0_32px_90px_rgba(0,0,0,0.55)]"
+            >
+              {/* Clean Top Header Bar */}
+              <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-8 sm:py-5">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-accent-text">
+                    {activeCase.isClientWork === false ? 'Studio Concept' : activeCase.industry}
+                  </p>
+                  <h3
+                    id="case-modal-title"
+                    className="mt-0.5 truncate font-display text-xl font-extrabold tracking-[-0.025em] text-foreground sm:text-2xl"
+                  >
+                    {activeCase.title}
+                  </h3>
+                </div>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  onClick={() => setActiveCase(null)}
+                  aria-label="Close project details"
+                  className="grid h-10 w-10 shrink-0 place-content-center rounded-[10px] border border-line text-secondary transition-colors hover:border-line-strong hover:bg-surface hover:text-foreground"
                 >
-                  {activeCase.title}
-                </h3>
+                  <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+                    <path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" />
+                  </svg>
+                </button>
               </div>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                onClick={() => setActiveCase(null)}
-                aria-label="Close project details"
-                className="grid h-9 w-9 shrink-0 place-content-center rounded-[8px] border border-line text-secondary transition-colors hover:border-line-strong hover:text-foreground"
+
+              {/* Editorial Two-Column Body on Desktop (No awkward vertical scroll) */}
+              <div
+                className={`grid grid-cols-1 gap-6 p-5 sm:p-8 ${
+                  activeCase.coverImage ? 'lg:grid-cols-12 lg:items-start lg:gap-9' : ''
+                }`}
               >
-                ✕
-              </button>
-            </div>
+                {activeCase.coverImage && (
+                  <div className="lg:col-span-7">
+                    <div className="overflow-hidden rounded-[12px] border border-line bg-navy">
+                      <div className="aspect-[16/10] w-full overflow-hidden">
+                        <img
+                          src={activeCase.coverImage}
+                          alt={activeCase.title}
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
 
-            {activeCase.coverImage && (
-              <div className="mt-5 aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-navy">
-                <img
-                  src={activeCase.coverImage}
-                  alt={activeCase.title}
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-            )}
-
-            <p className="mt-5 text-[15px] leading-[1.68] text-secondary">
-              {activeCase.goal}
-            </p>
-
-            {activeCase.deliverables?.length > 0 && (
-              <div className="mt-6 border-t border-line pt-5">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-secondary">
-                  Deliverables
-                </p>
-                <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {activeCase.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[14px] text-foreground">
-                      <span className="mt-1 text-xs text-accent-text" aria-hidden="true">—</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-5">
-              {activeCase.live && activeCase.live !== '#' && (
-                <a
-                  href={activeCase.live}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2]"
+                <div
+                  className={`flex flex-col justify-between space-y-6 ${
+                    activeCase.coverImage ? 'lg:col-span-5' : 'max-w-2xl'
+                  }`}
                 >
-                  <span>Visit Live Website</span>
-                  <DiagonalArrow className="h-4 w-4" />
-                </a>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  onRequestQuote?.({
-                    service: activeCase.servicePreset || 'Website Development',
-                    message: `Interested in a project similar to ${activeCase.title}.`,
-                  })
-                  setActiveCase(null)
-                }}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-line-strong px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-canvas-subtle"
-              >
-                Start a Similar Project
-              </button>
+                  <div className="space-y-5">
+                    <div>
+                      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-secondary">
+                        Overview
+                      </p>
+                      <p className="mt-2 text-[14.5px] leading-[1.68] text-secondary">
+                        {activeCase.workSummary || activeCase.goal}
+                      </p>
+                    </div>
+
+                    {activeCase.deliverables?.length > 0 && (
+                      <div className="border-t border-line pt-4">
+                        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-secondary">
+                          What Was Delivered
+                        </p>
+                        <ul className="mt-2.5 space-y-2">
+                          {activeCase.deliverables.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-foreground">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-2.5 border-t border-line pt-5 sm:flex-row">
+                    {activeCase.live && activeCase.live !== '#' && (
+                      <a
+                        href={activeCase.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] bg-brand px-4 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2]"
+                      >
+                        <span>Visit Live Site</span>
+                        <DiagonalArrow className="h-4 w-4 shrink-0" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onRequestQuote?.({
+                          service: activeCase.servicePreset || 'Website Development',
+                          message: `Interested in a project similar to ${activeCase.title}.`,
+                        })
+                        setActiveCase(null)
+                      }}
+                      className="inline-flex min-h-[46px] flex-1 items-center justify-center whitespace-nowrap rounded-[10px] border border-line-strong px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-surface"
+                    >
+                      Similar Project
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   )
 }

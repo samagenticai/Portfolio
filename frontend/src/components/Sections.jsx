@@ -11,7 +11,7 @@ import {
 import { scrollToId } from '../lib/scroll.js'
 import AboutStudio from './AboutStudio.jsx'
 import HeroShowcaseRail from './HeroShowcaseRail.jsx'
-import MobileCardDeck from './MobileCardDeck.jsx'
+import IndustriesShowcase from './IndustriesShowcase.jsx'
 import PortfolioShowcase from './PortfolioShowcase.jsx'
 import ProcessAndPackages from './ProcessAndPackages.jsx'
 import ScrollSkeletonGuard from './ScrollSkeletonGuard.jsx'
@@ -178,105 +178,29 @@ export function Services({ onRequestQuote }) {
 }
 
 export function Industries({ onRequestQuote }) {
-  const renderIndustryInner = (ind, compact = false) => (
-    <div className={`flex h-full flex-col justify-between ${compact ? 'p-4' : 'p-6 sm:p-7'}`}>
-      <div>
-        <span
-          className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider"
-          style={{
-            borderColor: `${ind.accent}55`,
-            backgroundColor: `${ind.accent}15`,
-            color: ind.accent,
-          }}
-        >
-          {ind.badge}
-        </span>
-
-        <h3 className={`font-semibold tracking-[-0.015em] text-white ${compact ? 'mt-2.5 text-[16px]' : 'mt-4 text-lg'}`}>
-          {ind.title}
-        </h3>
-        <p className={`mt-1 leading-relaxed text-white/65 ${compact ? 'text-[13px]' : 'text-[14px] mt-1.5'}`}>
-          {ind.subtitle}
-        </p>
-
-        <ul className={compact ? 'mt-3 space-y-1.5' : 'mt-5 space-y-2.5'}>
-          {ind.features.map((feat) => (
-            <li key={feat} className={`flex items-start gap-2 leading-relaxed text-white/85 ${compact ? 'text-[13px]' : 'text-sm gap-2.5'}`}>
-              <span
-                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: ind.accent }}
-              />
-              <span>{feat}</span>
-            </li>
-          ))}
-        </ul>
-
-        <p className={`rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs leading-relaxed text-white/70 ${compact ? 'mt-3' : 'mt-5 px-3.5 py-2.5'}`}>
-          {ind.extra}
-        </p>
-      </div>
-
-      <div className={compact ? 'mt-3.5' : 'mt-6'}>
-        <button
-          onClick={() =>
-            onRequestQuote?.({
-              businessType: ind.businessPreset,
-              service: 'Website Development',
-            })
-          }
-          className={`inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 text-xs font-semibold text-white transition-colors hover:border-cyan-300 hover:bg-cyan-300/15 hover:text-cyan-200 ${
-            compact ? 'min-h-[40px] w-full py-2' : 'rounded-full px-5 py-2.5'
-          }`}
-        >
-          <span>Discuss {ind.shortLabel} Project</span>
-          <span>→</span>
-        </button>
-      </div>
-    </div>
-  )
-
   return (
-    <section id="industries" aria-labelledby="industries-heading" className={`fade-full ${sectionBase}`}>
-      <div className="pe mx-auto w-full min-w-0 max-w-6xl">
-        <ScrollSkeletonGuard>
-          <Label no="02">Industries</Label>
-          <div className="mb-6 max-w-2xl md:mb-10">
-            <h2
-              id="industries-heading"
-              className="text-[clamp(1.6rem,3vw,2.45rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-white"
-            >
-              Built for clinics, restaurants <span className="text-white/55">and local brands.</span>
-            </h2>
-            <p className="mt-2 text-[14.5px] text-white/65 sm:text-[15px]">
-              Practical websites and visuals tailored to how your customers find and contact you.
-            </p>
-          </div>
+    <section
+      id="industries"
+      aria-labelledby="industries-heading"
+      className="pe relative overflow-x-clip border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-offwhite"
+    >
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-12 max-w-2xl space-y-3 md:mb-16">
+          <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
+            Industries
+          </p>
+          <h2
+            id="industries-heading"
+            className="font-display text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.032em] text-foreground"
+          >
+            Built around your industry.
+          </h2>
+          <p className="max-w-xl text-[clamp(1rem,1.2vw,1.125rem)] leading-[1.65] text-secondary">
+            We understand how different businesses attract customers, manage operations and grow.
+          </p>
+        </div>
 
-          {/* Desktop 3-Column Grid */}
-          <div className="hidden grid-cols-3 gap-5 md:grid">
-            {industries.map((ind) => (
-              <article
-                key={ind.id}
-                data-reveal
-                className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#070b18]/85 backdrop-blur-2xl"
-              >
-                <div
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px"
-                  style={{ background: `linear-gradient(90deg, transparent, ${ind.accent}, transparent)` }}
-                />
-                {renderIndustryInner(ind, false)}
-              </article>
-            ))}
-          </div>
-
-          {/* Unique Mobile 3D Stacked Swipe Deck */}
-          <MobileCardDeck
-            items={industries}
-            getLabel={(ind) => ind.shortLabel}
-            getAccent={(ind) => ind.accent}
-            renderCard={(ind) => renderIndustryInner(ind, true)}
-          />
-        </ScrollSkeletonGuard>
+        <IndustriesShowcase industries={industries} onRequestQuote={onRequestQuote} />
       </div>
     </section>
   )

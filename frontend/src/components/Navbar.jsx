@@ -3,8 +3,8 @@ import { brand } from '../data.js'
 
 const NAV_LINKS = [
   { id: 'hero', label: 'Home' },
-  { id: 'services', label: 'Services' },
   { id: 'portfolio', label: 'Work' },
+  { id: 'services', label: 'Services' },
   { id: 'industries', label: 'Industries' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },

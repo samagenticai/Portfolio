@@ -75,36 +75,39 @@ export default function App() {
 
   useEffect(() => {
     ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true })
-    const ctx = gsap.context(() => {
-      ALL_SECTIONS.forEach((id) => {
-        if (!document.getElementById(id)) return
-        ScrollTrigger.create({
-          trigger: `#${id}`,
-          start: 'top 55%',
-          end: 'bottom 55%',
-          onToggle: (self) => {
-            if (!self.isActive) return
-            // Map sub-sections cleanly to their closest top-level nav tab
-            const navTarget = id === 'process' ? 'portfolio' : id === 'faq' ? 'about' : id
-            setActive(navTarget)
-          },
-        })
-      })
 
-      let last = false
-      ScrollTrigger.create({
-        start: 0,
-        end: 'max',
-        onUpdate: (self) => {
-          const next = self.scroll() > 16
-          if (next !== last) {
-            last = next
-            setScrolled(next)
-          }
-        },
-      })
-    })
-    return () => ctx.revert()
+    const updateActiveFromScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 16)
+
+      // Match active nav tab strictly to the current section below the fixed 80px navbar
+      const threshold = 160
+      let current = 'hero'
+      for (const id of ALL_SECTIONS) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        if (el.getBoundingClientRect().top <= threshold) {
+          current = id
+        }
+      }
+
+      // If near the very bottom of the page, highlight Contact
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) {
+        current = 'contact'
+      }
+
+      // Map sub-sections cleanly to their preceding top-level nav tab (strict left-to-right order)
+      const navTarget = current === 'process' ? 'industries' : current === 'faq' ? 'about' : current
+      setActive(navTarget)
+    }
+
+    updateActiveFromScroll()
+    window.addEventListener('scroll', updateActiveFromScroll, { passive: true })
+    window.addEventListener('resize', updateActiveFromScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', updateActiveFromScroll)
+      window.removeEventListener('resize', updateActiveFromScroll)
+    }
   }, [])
 
   const go = (id) => {

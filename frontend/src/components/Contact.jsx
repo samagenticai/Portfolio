@@ -62,7 +62,14 @@ function buildDirectLinks({ name, email, phone, budget, service, message }) {
   }
 }
 
-export default function Contact({ inquiryPreset: propPreset = null, embedded = true }) {
+export default function Contact({
+  inquiryPreset: propPreset = null,
+  embedded = true,
+  sectionId = 'contact',
+  eyebrow = 'Contact',
+  heading = "Let's build something meaningful.",
+  description = 'Share your goals using the brief or reach out directly. We reply with a clear scope and next step.',
+}) {
   const location = useLocation()
   const inquiryPreset = propPreset || location.state?.inquiryPreset || null
   const [form, setForm] = useState({
@@ -168,8 +175,8 @@ export default function Contact({ inquiryPreset: propPreset = null, embedded = t
 
   return (
     <section
-      id="contact"
-      aria-labelledby="contact-heading"
+      id={sectionId}
+      aria-labelledby={`${sectionId}-heading`}
       className={`relative overflow-x-clip ${
         embedded
           ? "border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-offwhite"
@@ -182,18 +189,18 @@ export default function Contact({ inquiryPreset: propPreset = null, embedded = t
           <div className="flex flex-col justify-between space-y-10 lg:col-span-5">
             <div className="space-y-4">
               <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
-                Contact
+                {eyebrow}
               </p>
 
               <h2
-                id="contact-heading"
+                id={`${sectionId}-heading`}
                 className="font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.032em] text-foreground"
               >
-                Let&apos;s build something meaningful.
+                {heading}
               </h2>
 
               <p className="max-w-md text-[clamp(1rem,1.2vw,1.125rem)] leading-[1.65] text-secondary">
-                Share your goals using the brief or reach out directly. We reply with a clear scope and next step.
+                {description}
               </p>
             </div>
 

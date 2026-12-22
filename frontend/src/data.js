@@ -4,6 +4,11 @@
 export { blogPosts } from './data/blogPosts.js'
 export { legalPages } from './data/legalPages.js'
 export {
+  findServiceDetail,
+  serviceDetailBySlug,
+  serviceDetailPages,
+} from './data/serviceDetails.js'
+export {
   allCatalogServices,
   publishedCatalogServices,
   serviceCategories,
@@ -46,28 +51,28 @@ export const serviceMenuCategories = [
     id: 'development',
     title: 'Development',
     links: [
-      { label: 'Website Development', to: '/services/business-website-development' },
-      { label: 'Full Stack Development', to: '/services/full-stack-web-development' },
-      { label: 'E-Commerce', to: '/services/custom-e-commerce-development' },
-      { label: 'Custom Software', to: '/services/custom-business-software' },
+      { label: 'Website Development', to: '/services/website-development' },
+      { label: 'Full Stack Development', to: '/services/full-stack-development' },
+      { label: 'E-Commerce', to: '/services/ecommerce-development' },
+      { label: 'Custom Software', to: '/services/custom-software-development' },
     ],
   },
   {
     id: 'creative',
     title: 'Creative',
     links: [
-      { label: 'UI/UX Design', to: '/services/website-ui-ux-design' },
-      { label: 'Graphic Design', to: '/services/social-media-post-design' },
-      { label: 'Brand Identity', to: '/services/brand-identity' },
+      { label: 'UI/UX Design', to: '/services/ui-ux-design' },
+      { label: 'Graphic Design', to: '/services/graphic-design' },
+      { label: 'Brand Identity', to: '/services/graphic-design' },
     ],
   },
   {
     id: 'marketing',
     title: 'Marketing',
     links: [
-      { label: 'SEO', to: '/services/on-page-seo' },
-      { label: 'Digital Marketing', to: '/services/marketing-strategy' },
-      { label: 'Social Media Marketing', to: '/services/social-media-marketing' },
+      { label: 'Local SEO', to: '/services/local-seo' },
+      { label: 'Technical SEO', to: '/services/technical-seo' },
+      { label: 'Digital Marketing', to: '/services/digital-marketing' },
     ],
   },
   {
@@ -76,9 +81,9 @@ export const serviceMenuCategories = [
     accent: true,
     links: [
       { label: 'AI Chatbots', to: '/services/ai-chatbot-development' },
-      { label: 'Business Automation', to: '/services/business-process-automation' },
-      { label: 'AI Agents', to: '/services/ai-agents' },
-      { label: 'Workflow Integration', to: '/services/n8n-workflow-automation' },
+      { label: 'Business Automation', to: '/services/ai-business-automation' },
+      { label: 'AI Agents', to: '/ai-automation' },
+      { label: 'n8n Automation', to: '/services/n8n-automation' },
     ],
   },
 ]
@@ -173,7 +178,7 @@ export const services = [
   },
   {
     id: 'ui-ux-graphic-design',
-    slug: 'ui-ux-graphic-design',
+    slug: 'ui-ux-design',
     categoryAnchor: 'ui-ux-design',
     code: '04',
     shortLabel: 'UI/UX & Design',
@@ -194,7 +199,7 @@ export const services = [
   },
   {
     id: 'seo-digital-marketing',
-    slug: 'seo-digital-marketing',
+    slug: 'digital-marketing',
     categoryAnchor: 'seo',
     code: '05',
     shortLabel: 'SEO & Marketing',

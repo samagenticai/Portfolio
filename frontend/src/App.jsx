@@ -110,7 +110,7 @@ export default function App() {
             path="/services"
             element={<ServicesPage onRequestQuote={handleRequestQuote} />}
           />
-          <Route path="/services/:slug" element={<ServiceDetailPage />} />
+          <Route path="/services/:slug" element={<ServiceDetailPage projects={projects} />} />
           <Route
             path="/work"
             element={<WorkPage projects={projects} onRequestQuote={handleRequestQuote} />}

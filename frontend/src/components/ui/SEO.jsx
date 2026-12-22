@@ -17,7 +17,10 @@ export default function SEO({
   path = '/',
   image = `${brand.website}/og-image.jpg`,
   noIndex = false,
+  jsonLd = null,
 }) {
+  const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd) : ''
+
   useEffect(() => {
     const fullTitle = title
       ? `${title} | ${brand.name}`
@@ -48,7 +51,30 @@ export default function SEO({
       document.head.appendChild(canonical)
     }
     canonical.setAttribute('href', canonicalUrl)
-  }, [title, description, path, image, noIndex])
+
+    // Inject route-specific JSON-LD schemas cleanly (and remove stale route schemas)
+    const existingScripts = document.head.querySelectorAll('script[data-seo-jsonld="true"]')
+    existingScripts.forEach((node) => node.remove())
+
+    const created = []
+    if (serializedJsonLd) {
+      const parsed = JSON.parse(serializedJsonLd)
+      const list = Array.isArray(parsed) ? parsed : [parsed]
+      list.forEach((entry) => {
+        if (!entry) return
+        const script = document.createElement('script')
+        script.type = 'application/ld+json'
+        script.dataset.seoJsonld = 'true'
+        script.textContent = JSON.stringify(entry)
+        document.head.appendChild(script)
+        created.push(script)
+      })
+    }
+
+    return () => {
+      created.forEach((node) => node.remove())
+    }
+  }, [title, description, path, image, noIndex, serializedJsonLd])
 
   return null
 }

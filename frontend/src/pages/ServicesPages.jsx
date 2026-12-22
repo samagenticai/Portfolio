@@ -1,15 +1,18 @@
 import { useMemo, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import Contact from '../components/Contact.jsx'
 import { ServiceVisual } from '../components/ServiceCards.jsx'
 import CtaSection from '../components/ui/CtaSection.jsx'
 import FaqAccordion from '../components/ui/FaqAccordion.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import SEO from '../components/ui/SEO.jsx'
 import {
+  brand,
   faqs,
-  publishedCatalogServices,
+  findServiceDetail,
+  projects as fallbackProjects,
   serviceCategories,
-  services as primaryServices,
+  serviceDetailBySlug,
 } from '../data.js'
 import { NotFoundPage } from './LegalAndNotFoundPages.jsx'
 
@@ -168,10 +171,7 @@ export function ServicesPage() {
             </div>
 
             {/* Category Navigation */}
-            <nav
-              aria-label="Service categories"
-              className="flex flex-wrap items-center gap-2"
-            >
+            <nav aria-label="Service categories" className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 aria-pressed={activeCategory === 'all'}
@@ -300,51 +300,63 @@ export function ServicesPage() {
                     </div>
                   </div>
 
-                  {/* Right Expandable Service Directory List (Zero Identical Cards) */}
+                  {/* Right Expandable Service Directory List */}
                   <div className="lg:col-span-8">
                     <ul className="divide-y divide-line border-y border-line">
-                      {visibleItems.map((svc) => (
-                        <li
-                          key={svc.slug}
-                          className="group flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-baseline sm:gap-6"
-                        >
-                          <div className="min-w-0 flex-1">
-                            <h3 className="font-display text-[16.5px] font-bold tracking-[-0.015em] text-foreground">
-                              <Link
-                                to={`/services/${svc.slug}`}
-                                className="transition-colors hover:text-accent-text"
-                              >
-                                {svc.title}
-                              </Link>
-                            </h3>
-                            <p className="mt-1 text-[14px] leading-[1.55] text-secondary">
-                              {svc.description}
-                            </p>
-                          </div>
+                      {visibleItems.map((svc) => {
+                        // Link to standalone detail page ONLY when original non-duplicate detail content exists
+                        const detailMatch = findServiceDetail(svc.slug)
+                        const detailUrl = detailMatch ? `/services/${detailMatch.page.slug}` : null
 
-                          <div className="flex shrink-0 items-center gap-4 pt-0.5 text-[13px] font-medium">
-                            <Link
-                              to={`/services/${svc.slug}`}
-                              className="text-secondary transition-colors hover:text-foreground"
-                            >
-                              Details →
-                            </Link>
-                            <Link
-                              to="/contact"
-                              state={{
-                                inquiryPreset: {
-                                  service: svc.contactService,
-                                  message: `Interested in ${svc.title}. Please share scope and estimate.`,
-                                },
-                              }}
-                              className="inline-flex items-center gap-1 text-accent-text transition-colors hover:text-foreground"
-                            >
-                              <span>Quote</span>
-                              <DiagonalArrow className="h-3 w-3" />
-                            </Link>
-                          </div>
-                        </li>
-                      ))}
+                        return (
+                          <li
+                            key={svc.slug}
+                            className="group flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+                          >
+                            <div className="min-w-0 flex-1">
+                              <h3 className="font-display text-[16.5px] font-bold tracking-[-0.015em] text-foreground">
+                                {detailUrl ? (
+                                  <Link
+                                    to={detailUrl}
+                                    className="transition-colors hover:text-accent-text"
+                                  >
+                                    {svc.title}
+                                  </Link>
+                                ) : (
+                                  svc.title
+                                )}
+                              </h3>
+                              <p className="mt-1 text-[14px] leading-[1.55] text-secondary">
+                                {svc.description}
+                              </p>
+                            </div>
+
+                            <div className="flex shrink-0 items-center gap-4 pt-0.5 text-[13px] font-medium">
+                              {detailUrl && (
+                                <Link
+                                  to={detailUrl}
+                                  className="text-secondary transition-colors hover:text-foreground"
+                                >
+                                  Overview →
+                                </Link>
+                              )}
+                              <Link
+                                to="/contact"
+                                state={{
+                                  inquiryPreset: {
+                                    service: svc.contactService,
+                                    message: `Interested in ${svc.title}. Please share scope and estimate.`,
+                                  },
+                                }}
+                                className="inline-flex items-center gap-1 text-accent-text transition-colors hover:text-foreground"
+                              >
+                                <span>Quote</span>
+                                <DiagonalArrow className="h-3 w-3" />
+                              </Link>
+                            </div>
+                          </li>
+                        )
+                      })}
                     </ul>
 
                     {!autoExpand && cat.matching.length > INITIAL_VISIBLE_PER_CATEGORY && (
@@ -382,175 +394,415 @@ export function ServicesPage() {
   )
 }
 
-export function ServiceDetailPage() {
+export function ServiceDetailPage({ projects = fallbackProjects }) {
   const { slug } = useParams()
+  const match = findServiceDetail(slug)
 
-  // 1. Check primary homepage pillar slugs (including legacy slugs)
-  const primaryMatch = primaryServices.find(
-    (item) =>
-      item.slug === slug ||
-      item.id === slug ||
-      (Array.isArray(item.legacySlugs) && item.legacySlugs.includes(slug)),
-  )
+  if (!match) return <NotFoundPage />
 
-  // 2. Check published individual directory service slugs (unpublished items return 404)
-  const catalogMatch = publishedCatalogServices.find((item) => item.slug === slug)
+  // Redirect alias URLs cleanly to the single canonical URL to prevent duplicate pages
+  if (match.isAlias) {
+    return <Navigate to={`/services/${match.page.slug}`} replace />
+  }
 
-  if (!primaryMatch && !catalogMatch) return <NotFoundPage />
+  const page = match.page
+  const canonicalUrl = `${brand.website}/services/${page.slug}`
 
-  const isCatalogItem = Boolean(catalogMatch)
-  const svc = isCatalogItem
-    ? {
-        slug: catalogMatch.slug,
-        code: catalogMatch.categoryCode,
-        shortLabel: catalogMatch.title,
-        title: catalogMatch.title,
-        categoryTitle: catalogMatch.categoryTitle,
-        categoryId: catalogMatch.categoryId,
-        description: catalogMatch.description,
-        overview: `${catalogMatch.description} At Syed Ahmad Digital, every ${catalogMatch.title.toLowerCase()} engagement is planned directly with you — combining clean architecture, clear milestones and responsive delivery across Pakistan and international time zones.`,
-        previewImage: catalogMatch.previewImage,
-        previewType: catalogMatch.previewType,
-        items: catalogMatch.deliverables,
-        contactService: catalogMatch.contactService,
-      }
-    : {
-        ...primaryMatch,
-        categoryTitle: 'Core Capability',
-        categoryId: primaryMatch.categoryAnchor,
-        contactService: primaryMatch.title,
-      }
+  // Structured data: accurate Service + BreadcrumbList JSON-LD
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: page.serviceType,
+    serviceType: page.serviceType,
+    description: page.seoDescription,
+    url: canonicalUrl,
+    provider: {
+      '@type': 'ProfessionalService',
+      name: brand.name,
+      url: brand.website,
+      areaServed: ['Pakistan', 'Worldwide'],
+    },
+    areaServed: ['Pakistan', 'Worldwide'],
+  }
 
-  const siblingServices = isCatalogItem
-    ? publishedCatalogServices
-        .filter((s) => s.categoryId === catalogMatch.categoryId && s.slug !== catalogMatch.slug)
-        .slice(0, 6)
-    : publishedCatalogServices
-        .filter((s) => s.categoryId === primaryMatch.categoryAnchor)
-        .slice(0, 6)
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${brand.website}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Services',
+        item: `${brand.website}/services`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: page.categoryTitle,
+        item: `${brand.website}/services?category=${page.categoryId}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
+        name: page.serviceType,
+        item: canonicalUrl,
+      },
+    ],
+  }
+
+  const relatedProjects = (page.relatedProjectSlugs || [])
+    .map((pSlug) => projects.find((p) => p.slug === pSlug || p._id === pSlug))
+    .filter(Boolean)
+
+  const relatedServices = (page.relatedServiceSlugs || [])
+    .map((rSlug) => serviceDetailBySlug[rSlug])
+    .filter(Boolean)
+
+  const scrollToConsultation = () => {
+    const target = document.getElementById('service-consultation')
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
     <>
       <SEO
-        title={svc.title}
-        path={`/services/${svc.slug}`}
-        description={svc.description}
+        title={page.seoTitle}
+        path={`/services/${page.slug}`}
+        description={page.seoDescription}
+        jsonLd={[serviceSchema, breadcrumbSchema]}
       />
 
+      {/* 1 & 2. Breadcrumb Navigation + Service-Specific Hero */}
       <PageHeader
         breadcrumbs={[
           { label: 'Home', to: '/' },
           { label: 'Services', to: '/services' },
-          ...(isCatalogItem
-            ? [{ label: svc.categoryTitle, to: `/services?category=${svc.categoryId}` }]
-            : []),
-          { label: svc.title },
+          { label: page.categoryTitle, to: `/services?category=${page.categoryId}` },
+          { label: page.serviceType },
         ]}
-        eyebrow={`${svc.categoryTitle} · ${svc.code}`}
-        title={svc.title}
-        description={svc.description}
+        eyebrow={page.eyebrow}
+        title={page.h1}
+        description={page.heroDescription}
         actions={
           <>
-            <Link
-              to="/contact"
-              state={{
-                inquiryPreset: {
-                  service: svc.contactService,
-                  message: `Requesting a quote for ${svc.title}. Please share approach and timeline.`,
-                },
-              }}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] bg-brand px-6 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2]"
+            <button
+              type="button"
+              onClick={scrollToConsultation}
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] bg-brand px-6 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2]"
             >
-              <span>Request a Quote ↗</span>
-            </Link>
+              <span>Get a Free Consultation</span>
+              <DiagonalArrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
             <Link
-              to={svc.categoryId ? `/services?category=${svc.categoryId}` : '/services'}
+              to={`/services?category=${page.categoryId}`}
               className="inline-flex min-h-[48px] items-center justify-center rounded-[10px] border border-line-strong px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-surface"
             >
-              All {isCatalogItem ? svc.categoryTitle : 'Services'}
+              Browse {page.categoryTitle}
             </Link>
           </>
         }
       />
 
-      <section className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite">
+      {/* 3 & 4. Business Overview + Problems Solved */}
+      <section
+        aria-labelledby="service-overview-heading"
+        className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
+      >
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="space-y-6 lg:col-span-7">
-            <ServiceVisual svc={svc} />
-
-            <div className="space-y-3 pt-2">
-              <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-foreground">
-                How we deliver {svc.title.toLowerCase()}
+          <div className="space-y-6 lg:col-span-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+                Overview
+              </p>
+              <h2
+                id="service-overview-heading"
+                className="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.25rem)] font-extrabold leading-[1.12] tracking-[-0.028em] text-foreground"
+              >
+                Why {page.serviceType.toLowerCase()} matters for your business.
               </h2>
-              <p className="text-[15.5px] leading-[1.7] text-secondary">{svc.overview}</p>
+              <p className="mt-4 text-[15.5px] leading-[1.72] text-secondary">{page.overview}</p>
             </div>
+
+            {page.previewImage ? (
+              <div className="overflow-hidden rounded-[14px] border border-line bg-navy">
+                <img
+                  src={page.previewImage}
+                  alt={page.previewAlt}
+                  width="1280"
+                  height="800"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+              </div>
+            ) : (
+              <ServiceVisual
+                svc={{
+                  title: page.serviceType,
+                  previewImage: null,
+                  previewType: page.previewType,
+                }}
+              />
+            )}
           </div>
 
-          <div className="space-y-8 lg:col-span-5">
-            <div className="border-t border-line pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
-                What&apos;s Included
-              </p>
-              <ul className="mt-4 divide-y divide-line border-b border-line">
-                {(svc.items || []).map((point, idx) => (
-                  <li
-                    key={point}
-                    className="flex items-baseline gap-4 py-3.5 text-[15px] text-foreground"
-                  >
-                    <span className="text-xs font-semibold tabular-nums text-accent-text">
-                      0{idx + 1}
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="lg:col-span-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+              Problems We Solve
+            </p>
+            <h2 className="mt-2 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-[1.15] tracking-[-0.025em] text-foreground">
+              Common bottlenecks this service fixes.
+            </h2>
 
-            {svc.idealFor?.length > 0 && (
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary">
-                  Ideal For
-                </p>
-                <ul className="mt-3 space-y-2">
-                  {svc.idealFor.map((audience) => (
-                    <li
-                      key={audience}
-                      className="flex items-center gap-2.5 text-[14.5px] text-secondary"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-                      <span>{audience}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <ol className="mt-6 divide-y divide-line border-y border-line">
+              {page.problemsSolved.map((problem, idx) => (
+                <li key={problem.title} className="flex items-baseline gap-4 py-5">
+                  <span className="text-xs font-semibold tabular-nums text-accent-text">
+                    0{idx + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-[17px] font-bold tracking-[-0.015em] text-foreground">
+                      {problem.title}
+                    </h3>
+                    <p className="mt-1.5 text-[14.5px] leading-[1.6] text-secondary">
+                      {problem.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {siblingServices.length > 0 && (
-        <section className="border-t border-line bg-canvas px-5 py-16 sm:px-6 lg:px-8 [html[data-theme='light']_&]:bg-white">
+      {/* 5 & 6. What's Included + Key Features & Deliverables */}
+      <section
+        aria-labelledby="service-scope-heading"
+        className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+      >
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+              Scope
+            </p>
+            <h2
+              id="service-scope-heading"
+              className="mt-2 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold tracking-[-0.025em] text-foreground"
+            >
+              What&apos;s included
+            </h2>
+            <ul className="mt-6 divide-y divide-line border-y border-line">
+              {page.whatsIncluded.map((item) => (
+                <li key={item} className="flex items-start gap-3 py-4 text-[15px] leading-[1.6] text-foreground">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+              Deliverables
+            </p>
+            <h2 className="mt-2 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold tracking-[-0.025em] text-foreground">
+              Key features &amp; deliverables
+            </h2>
+            <ul className="mt-6 divide-y divide-line border-y border-line">
+              {page.featuresAndDeliverables.map((feat, idx) => (
+                <li key={feat} className="flex items-baseline gap-4 py-4 text-[15px] leading-[1.6] text-foreground">
+                  <span className="text-xs font-semibold tabular-nums text-accent-text">
+                    0{idx + 1}
+                  </span>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 7 & 8. Tailored Working Process + Relevant Tools & Technologies */}
+      <section
+        aria-labelledby="service-process-heading"
+        className="border-t border-line bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
+      >
+        <div className="mx-auto w-full max-w-7xl space-y-14">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+              Working Process
+            </p>
+            <h2
+              id="service-process-heading"
+              className="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.25rem)] font-extrabold tracking-[-0.028em] text-foreground"
+            >
+              How we deliver {page.serviceType.toLowerCase()}.
+            </h2>
+          </div>
+
+          <ol className="grid grid-cols-1 gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+            {page.process.map((stage) => (
+              <li key={stage.step} className="space-y-3">
+                <span className="block font-display text-3xl font-extrabold tabular-nums tracking-[-0.03em] text-accent-text">
+                  {stage.step}
+                </span>
+                <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">
+                  {stage.title}
+                </h3>
+                <p className="text-[14.5px] leading-[1.65] text-secondary">{stage.detail}</p>
+              </li>
+            ))}
+          </ol>
+
+          {page.tools?.length > 0 && (
+            <div className="border-t border-line pt-10">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-baseline lg:justify-between">
+                <h2 className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+                  Tools &amp; Technologies
+                </h2>
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14.5px] font-medium text-foreground">
+                  {page.tools.map((tool) => (
+                    <li key={tool}>{tool}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 9. Related Verified Portfolio Projects */}
+      {relatedProjects.length > 0 && (
+        <section
+          aria-labelledby="service-work-heading"
+          className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+        >
+          <div className="mx-auto w-full max-w-7xl">
+            <div className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+                  Verified Work
+                </p>
+                <h2
+                  id="service-work-heading"
+                  className="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.25rem)] font-extrabold tracking-[-0.028em] text-foreground"
+                >
+                  Related portfolio projects.
+                </h2>
+              </div>
+              <Link
+                to="/work"
+                className="text-sm font-semibold text-accent-text transition-colors hover:text-foreground"
+              >
+                Explore all work →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
+              {relatedProjects.slice(0, 2).map((item) => (
+                <article key={item._id} className="group">
+                  <Link
+                    to={`/work/${item.slug || item._id}`}
+                    className="block overflow-hidden rounded-[16px] bg-navy"
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden">
+                      <img
+                        src={item.coverImage}
+                        alt={`${item.title} — ${item.industry}`}
+                        loading="lazy"
+                        width="1280"
+                        height="800"
+                        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                      />
+                    </div>
+                  </Link>
+                  <div className="mt-4 flex items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-secondary">
+                        {item.category} · {item.projectType}
+                      </p>
+                      <h3 className="mt-1 font-display text-xl font-bold tracking-[-0.02em] text-foreground">
+                        <Link
+                          to={`/work/${item.slug || item._id}`}
+                          className="transition-colors hover:text-accent-text"
+                        >
+                          {item.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-secondary">
+                        {item.shortDescription}
+                      </p>
+                    </div>
+                    <Link
+                      to={`/work/${item.slug || item._id}`}
+                      className="mt-1 inline-flex shrink-0 items-center gap-1 text-[13.5px] font-medium text-foreground transition-colors hover:text-accent-text"
+                    >
+                      <span>View</span>
+                      <DiagonalArrow className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 10. Service-Specific FAQs */}
+      <FaqAccordion
+        items={page.faqs}
+        id="service-faq"
+        tone="alt"
+        eyebrow="Service FAQ"
+        heading={`Common questions about ${page.serviceType.toLowerCase()}.`}
+        description="Straight answers about scope, collaboration and how we approach this service."
+      />
+
+      {/* 11. Related Services (Natural Internal Linking) */}
+      {relatedServices.length > 0 && (
+        <section
+          aria-labelledby="related-services-heading"
+          className="border-t border-line bg-canvas px-5 py-16 sm:px-6 lg:px-8 [html[data-theme='light']_&]:bg-white"
+        >
           <div className="mx-auto w-full max-w-7xl">
             <div className="mb-8 flex items-end justify-between gap-4">
-              <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-foreground">
-                Related services
-              </h2>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+                  Related Capabilities
+                </p>
+                <h2
+                  id="related-services-heading"
+                  className="mt-2 font-display text-2xl font-bold tracking-[-0.025em] text-foreground"
+                >
+                  Services often paired with {page.serviceType}.
+                </h2>
+              </div>
               <Link to="/services" className="text-sm font-medium text-accent-text hover:underline">
                 Full directory →
               </Link>
             </div>
+
             <div className="grid grid-cols-1 gap-x-10 divide-y divide-line border-y border-line md:grid-cols-2">
-              {siblingServices.map((rel) => (
+              {relatedServices.map((rel) => (
                 <Link
                   key={rel.slug}
                   to={`/services/${rel.slug}`}
                   className="group flex items-baseline justify-between gap-4 py-5"
                 >
                   <div className="min-w-0">
-                    <h3 className="font-display text-base font-bold text-foreground transition-colors group-hover:text-accent-text">
-                      {rel.title}
+                    <p className="text-[11.5px] font-medium uppercase tracking-[0.12em] text-secondary">
+                      {rel.categoryTitle}
+                    </p>
+                    <h3 className="mt-1 font-display text-base font-bold text-foreground transition-colors group-hover:text-accent-text">
+                      {rel.serviceType}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-secondary">{rel.description}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-secondary">
+                      {rel.heroDescription}
+                    </p>
                   </div>
                   <span className="shrink-0 text-sm text-secondary transition-transform group-hover:translate-x-0.5 group-hover:text-accent-text">
                     →
@@ -562,12 +814,16 @@ export function ServiceDetailPage() {
         </section>
       )}
 
-      <CtaSection
-        heading={`Ready to plan your ${svc.title.toLowerCase()} project?`}
-        ctaLabel="Request a Quote"
-        preset={{
-          service: svc.contactService,
-          message: `Interested in ${svc.title}. Please share scope and quote.`,
+      {/* 12 & 13. Clear "Get a Free Consultation" Section with Embedded Prefilled Contact Form */}
+      <Contact
+        embedded
+        sectionId="service-consultation"
+        eyebrow="Get a Free Consultation"
+        heading={`Plan your ${page.serviceType.toLowerCase()} project.`}
+        description="Share what you want to build or improve. Your selected service is already prefilled — we will review your brief and reply directly."
+        inquiryPreset={{
+          service: page.contactService,
+          message: page.consultationNote,
         }}
       />
     </>

@@ -6,14 +6,20 @@ export default function FaqAccordion({
   heading = 'Common questions.',
   description = 'Straightforward answers about how we scope, build, launch and support every project.',
   id = 'faq',
+  tone = 'default',
 }) {
   const [openIdx, setOpenIdx] = useState(0)
+
+  const surfaceClass =
+    tone === 'alt'
+      ? "bg-[#0C1526] [html[data-theme='light']_&]:bg-offwhite"
+      : "bg-canvas [html[data-theme='light']_&]:bg-white"
 
   return (
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="relative overflow-x-clip border-t border-line bg-canvas px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-white"
+      className={`relative overflow-x-clip border-t border-line px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 ${surfaceClass}`}
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">

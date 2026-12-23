@@ -130,6 +130,18 @@ html.lenis body {
   animation: heroSwap 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Lightweight animated data-flow dash for SVG workflow diagrams */
+@keyframes workflowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.workflow-flow-line {
+  stroke-dasharray: 6 8;
+  animation: workflowDash 1.4s linear infinite;
+}
+
 /* Keep the white 'A' in SA logo legible on Light Mode navbar (not inside dark navy footer) */
 html[data-theme="light"] img[src*="sa-logo"]:not(.footer-logo) {
   background-color: #080F1C;

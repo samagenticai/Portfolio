@@ -4,6 +4,13 @@
 export { blogPosts } from './data/blogPosts.js'
 export { legalPages } from './data/legalPages.js'
 export {
+  allDirectoryIndustries,
+  findIndustryDetail,
+  industryDetailBySlug,
+  industryDetailPages,
+  industryDirectoryGroups,
+} from './data/industriesCatalog.js'
+export {
   findServiceDetail,
   serviceDetailBySlug,
   serviceDetailPages,
@@ -244,7 +251,8 @@ export const services = [
 export const industries = [
   {
     id: 'healthcare',
-    slug: 'healthcare-dental-clinics',
+    slug: 'dental-clinics',
+    hasDetailPage: true,
     code: '01',
     shortLabel: 'Healthcare',
     title: 'Healthcare & Dental Clinics',
@@ -252,7 +260,8 @@ export const industries = [
     overview:
       'Patients judge clinical professionalism online before they ever call. We build calm, trustworthy clinic websites with structured treatment guides, doctor profiles, local Google SEO and one-tap appointment inquiries.',
     image: '/industries/healthcare.webp',
-    servicePreset: 'Website Development',
+    imageAlt: 'Modern dental clinic treatment room with clean architectural lighting',
+    servicePreset: 'Website & Software Development',
     businessPreset: 'Healthcare & Dental Clinic',
     solutions: [
       'Patient-friendly clinic website with treatment pages & timings',
@@ -263,7 +272,8 @@ export const industries = [
   },
   {
     id: 'restaurants',
-    slug: 'restaurants-cafes',
+    slug: 'restaurants',
+    hasDetailPage: true,
     code: '02',
     shortLabel: 'Restaurants',
     title: 'Restaurants & Cafés',
@@ -271,7 +281,8 @@ export const industries = [
     overview:
       'Diners want to browse your menu, see real food visuals and book or order in seconds from their phones. We combine clean hospitality websites, scannable digital menus and cohesive promotional design.',
     image: '/industries/restaurants.webp',
-    servicePreset: 'Website Development',
+    imageAlt: 'Editorial restaurant and café interior atmosphere',
+    servicePreset: 'Website & Software Development',
     businessPreset: 'Restaurant & Café',
     solutions: [
       'Mobile-first digital menu with categories & verified pricing',
@@ -283,6 +294,7 @@ export const industries = [
   {
     id: 'real-estate',
     slug: 'real-estate',
+    hasDetailPage: true,
     code: '03',
     shortLabel: 'Real Estate',
     title: 'Real Estate',
@@ -290,7 +302,8 @@ export const industries = [
     overview:
       'Property buyers expect refined visual presentation and fast response times. We build filterable property showcases, clean project brochures and automated lead routing so serious inquiries reach your agents immediately.',
     image: '/industries/real-estate.webp',
-    servicePreset: 'Custom Software Development',
+    imageAlt: 'Contemporary architectural villa exterior at twilight',
+    servicePreset: 'Website & Software Development',
     businessPreset: 'Real Estate Agency / Developer',
     solutions: [
       'High-impact property showcases & filterable listing catalogs',
@@ -302,13 +315,15 @@ export const industries = [
   {
     id: 'retail-ecommerce',
     slug: 'retail-ecommerce',
+    hasDetailPage: false,
     code: '04',
     shortLabel: 'Retail & E-Commerce',
     title: 'Retail & E-Commerce',
     subtitle: 'Create seamless shopping and inventory experiences.',
     overview:
       'From seasonal fashion collections to local retail catalogs, we build fast, mobile-first e-commerce storefronts with clean product hierarchies, smooth checkout flows and reliable store care.',
-    image: '/portfolio/laila-shamsi-desktop.webp',
+    image: '/industries/retail.webp',
+    imageAlt: 'Contemporary retail and fashion boutique showroom display',
     servicePreset: 'E-Commerce Development',
     businessPreset: 'Retail & E-Commerce Brand',
     solutions: [

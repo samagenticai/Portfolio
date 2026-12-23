@@ -119,9 +119,9 @@ export default function App() {
           <Route path="/ai-automation" element={<AiAutomationPage />} />
           <Route
             path="/industries"
-            element={<IndustriesPage onRequestQuote={handleRequestQuote} />}
+            element={<IndustriesPage />}
           />
-          <Route path="/industries/:slug" element={<IndustryDetailPage />} />
+          <Route path="/industries/:slug" element={<IndustryDetailPage projects={projects} />} />
           <Route path="/about" element={<AboutPage onRequestQuote={handleRequestQuote} />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/contact" element={<ContactPage inquiryPreset={inquiryPreset} />} />

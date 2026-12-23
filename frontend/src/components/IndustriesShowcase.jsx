@@ -20,7 +20,11 @@ function DiagonalArrow({ className = 'h-4 w-4' }) {
   )
 }
 
-export default function IndustriesShowcase({ industries = [], onRequestQuote }) {
+export default function IndustriesShowcase({
+  industries = [],
+  onRequestQuote,
+  showViewAll = true,
+}) {
   const [selected, setSelected] = useState(null)
   const closeBtnRef = useRef(null)
 
@@ -43,64 +47,97 @@ export default function IndustriesShowcase({ industries = [], onRequestQuote }) 
   const handleInquire = (ind) => {
     onRequestQuote?.({
       businessType: ind.businessPreset,
-      service: ind.servicePreset || 'Website Development',
-      message: `Industry: ${ind.title} — Looking to build or upgrade our digital presence. Please share tailored solutions and timeline.`,
+      service: ind.servicePreset || 'Website & Software Development',
+      message: `Industry: ${ind.title} — Looking to build or upgrade our digital presence. Please share tailored solutions.`,
     })
     setSelected(null)
   }
 
   return (
-    <>
-      {/* Two-Column Image-Led Editorial Grid on Desktop, Single Column on Mobile */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-        {industries.map((ind) => (
-          <article key={ind.id} className="group">
-            <button
-              type="button"
-              onClick={() => setSelected(ind)}
-              aria-label={`Explore solutions for ${ind.title}`}
-              className="relative block aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-navy text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-            >
+    <div className="space-y-10">
+      {/* Two-Column Image-Led Editorial Grid on Desktop, Compact Single Column on Mobile */}
+      <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:gap-8">
+        {industries.map((ind) => {
+          const cardContent = (
+            <>
               <img
                 src={ind.image}
-                alt={ind.title}
+                alt={ind.imageAlt || ind.title}
                 loading="lazy"
                 width="1200"
                 height="750"
                 className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
 
-              {/* Restrained bottom gradient scrim strictly for text legibility */}
+              {/* Restrained bottom scrim strictly for text legibility */}
               <div
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080F1C]/92 via-[#080F1C]/42 to-transparent transition-opacity duration-300 group-hover:from-[#080F1C]/96"
                 aria-hidden="true"
               />
 
-              {/* Editorial Caption Overlay */}
               <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-5 sm:p-7">
                 <span className="text-[11px] font-semibold tabular-nums tracking-[0.14em] text-[#22D3EE]">
                   {ind.code}
                 </span>
 
-                <h3 className="mt-1.5 font-display text-[clamp(1.35rem,2.1vw,1.75rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[#FFFFFF]">
+                <h3 className="mt-1 font-display text-[clamp(1.25rem,2.1vw,1.7rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[#FFFFFF]">
                   {ind.title}
                 </h3>
 
-                <p className="mt-1.5 max-w-md text-[14px] leading-[1.55] text-[#D0D5DD] sm:text-[15px]">
+                <p className="mt-1.5 max-w-md text-[13.5px] leading-[1.52] text-[#D0D5DD] sm:text-[14.5px]">
                   {ind.subtitle}
                 </p>
 
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#FFFFFF] transition-colors duration-200 group-hover:text-[#22D3EE]">
-                  <span>Explore Solutions</span>
+                <span className="mt-3.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#FFFFFF] transition-colors duration-200 group-hover:text-[#22D3EE] sm:text-[13.5px]">
+                  <span>{ind.hasDetailPage ? 'Explore Industry Guide' : 'Explore Solutions'}</span>
                   <DiagonalArrow className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </div>
-            </button>
-          </article>
-        ))}
+            </>
+          )
+
+          return (
+            <article key={ind.id} className="group">
+              {ind.hasDetailPage ? (
+                <Link
+                  to={`/industries/${ind.slug}`}
+                  aria-label={`Explore ${ind.title} solutions`}
+                  className="relative block aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-navy text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                >
+                  {cardContent}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setSelected(ind)}
+                  aria-label={`Explore solutions for ${ind.title}`}
+                  className="relative block aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-navy text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                >
+                  {cardContent}
+                </button>
+              )}
+            </article>
+          )
+        })}
       </div>
 
-      {/* Portal-Rendered Industry Solutions Modal (Reveals tailored services & inquiry CTA) */}
+      {/* Prominent View All Industries CTA */}
+      {showViewAll && (
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+          <p className="text-[14.5px] text-secondary">
+            Explore 24 industries we can serve across websites, custom software, design and AI automation.
+          </p>
+          <Link
+            to="/industries"
+            className="group inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-[10px] border border-line-strong px-5 py-2.5 text-[14px] font-semibold text-foreground transition-colors duration-200 hover:border-foreground hover:bg-surface"
+          >
+            <span>View All Industries</span>
+            <DiagonalArrow className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </div>
+      )}
+
+      {/* Modal for Featured Industries Without Standalone Detail Page (e.g. Retail & E-Commerce) */}
       {selected &&
         typeof document !== 'undefined' &&
         createPortal(
@@ -145,7 +182,7 @@ export default function IndustriesShowcase({ industries = [], onRequestQuote }) 
                   <div className="aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-navy">
                     <img
                       src={selected.image}
-                      alt={selected.title}
+                      alt={selected.imageAlt || selected.title}
                       className="h-full w-full object-cover object-center"
                     />
                   </div>
@@ -181,15 +218,13 @@ export default function IndustriesShowcase({ industries = [], onRequestQuote }) 
                       <span>Discuss Your {selected.shortLabel} Project</span>
                       <DiagonalArrow className="h-4 w-4 shrink-0" />
                     </button>
-                    {selected.slug && (
-                      <Link
-                        to={`/industries/${selected.slug}`}
-                        onClick={() => setSelected(null)}
-                        className="inline-flex min-h-[46px] items-center justify-center rounded-[10px] border border-line-strong px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground"
-                      >
-                        Full Overview →
-                      </Link>
-                    )}
+                    <Link
+                      to="/services/ecommerce-development"
+                      onClick={() => setSelected(null)}
+                      className="inline-flex min-h-[46px] items-center justify-center rounded-[10px] border border-line-strong px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+                    >
+                      E-Commerce Service →
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -197,6 +232,6 @@ export default function IndustriesShowcase({ industries = [], onRequestQuote }) 
           </div>,
           document.body,
         )}
-    </>
+    </div>
   )
 }

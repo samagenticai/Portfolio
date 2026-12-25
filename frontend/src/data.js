@@ -31,7 +31,8 @@ export const navigationLinks = [
   { to: '/work', label: 'Work' },
   { to: '/industries', label: 'Industries' },
   { to: '/ai-automation', label: 'AI & Automation' },
-  { to: '/about', label: 'About', dropdown: 'about' },
+  { to: '/about', label: 'About' },
+  { to: '/team', label: 'Our Team' },
 ]
 
 export const serviceMenuCategories = [
@@ -647,7 +648,7 @@ export const footerData = {
     { to: '/ai-automation', label: 'AI & Automation' },
     { to: '/industries', label: 'Industries' },
     { to: '/about', label: 'About' },
-    { to: '/team', label: 'Team' },
+    { to: '/team', label: 'Our Team' },
     { to: '/blog', label: 'Blog' },
     { to: '/contact', label: 'Contact' },
   ],

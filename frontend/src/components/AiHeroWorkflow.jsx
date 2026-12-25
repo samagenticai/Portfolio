@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const WORKFLOW_NODES = [
   {
@@ -41,18 +41,37 @@ const WORKFLOW_NODES = [
 
 export default function AiHeroWorkflow() {
   const [activeIndex, setActiveIndex] = useState(0)
+  const containerRef = useRef(null)
+  const [inView, setInView] = useState(false)
 
   useEffect(() => {
-    if (typeof window === 'undefined') return undefined
+    const el = containerRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true)
+      return undefined
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting))
+      },
+      { threshold: 0.15 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!inView || typeof window === 'undefined') return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % WORKFLOW_NODES.length)
     }, 1800)
     return () => window.clearInterval(timer)
-  }, [])
+  }, [inView])
 
   return (
     <div
+      ref={containerRef}
       aria-label="Automated customer inquiry workflow diagram"
       className="w-full min-w-0 rounded-[16px] border border-line bg-[#0B1424] p-5 shadow-[0_24px_64px_rgba(0,0,0,0.28)] sm:p-6 [html[data-theme='light']_&]:bg-white [html[data-theme='light']_&]:shadow-[0_20px_54px_rgba(16,24,40,0.08)]"
     >
@@ -111,31 +130,28 @@ export default function AiHeroWorkflow() {
               <li
                 key={node.id}
                 onMouseEnter={() => setActiveIndex(idx)}
-                className={`relative rounded-[12px] border p-3.5 transition-[border-color,background-color] duration-300 ${
-                  isActive
-                    ? 'border-brand bg-brand/10 [html[data-theme="light"]_&]:bg-brand/10'
-                    : isPassed
-                      ? 'border-line-strong bg-surface/65 [html[data-theme="light"]_&]:bg-offwhite'
-                      : 'border-line bg-surface/35 [html[data-theme="light"]_&]:bg-offwhite/60'
-                }`}
+                className={`relative rounded-[12px] border p-3.5 transition-[border-color,background-color] duration-300 ${isActive
+                  ? 'border-brand bg-brand/10 [html[data-theme="light"]_&]:bg-brand/10'
+                  : isPassed
+                    ? 'border-line-strong bg-surface/65 [html[data-theme="light"]_&]:bg-offwhite'
+                    : 'border-line bg-surface/35 [html[data-theme="light"]_&]:bg-offwhite/60'
+                  }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`text-[11px] font-semibold tabular-nums tracking-[0.1em] ${
-                      isActive ? 'text-accent-text' : 'text-secondary'
-                    }`}
+                    className={`text-[11px] font-semibold tabular-nums tracking-[0.1em] ${isActive ? 'text-accent-text' : 'text-secondary'
+                      }`}
                   >
                     {node.step}
                   </span>
                   <span
                     aria-hidden="true"
-                    className={`h-2 w-2 rounded-full transition-colors duration-300 ${
-                      isActive
-                        ? 'bg-brand'
-                        : isPassed
-                          ? 'bg-brand/45'
-                          : 'bg-line-strong'
-                    }`}
+                    className={`h-2 w-2 rounded-full transition-colors duration-300 ${isActive
+                      ? 'bg-brand'
+                      : isPassed
+                        ? 'bg-brand/45'
+                        : 'bg-line-strong'
+                      }`}
                   />
                 </div>
                 <p className="mt-2 font-display text-[14.5px] font-bold leading-snug tracking-[-0.015em] text-foreground">

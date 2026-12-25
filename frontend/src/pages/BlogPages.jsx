@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import CtaSection from '../components/ui/CtaSection.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import SEO from '../components/ui/SEO.jsx'
-import { blogPosts } from '../data.js'
+import { blogPosts } from '../data/blogPosts.js'
 import { NotFoundPage } from './LegalAndNotFoundPages.jsx'
 
 export function BlogPage() {

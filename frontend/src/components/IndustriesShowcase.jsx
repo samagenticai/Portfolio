@@ -64,6 +64,7 @@ export default function IndustriesShowcase({
                 src={ind.image}
                 alt={ind.imageAlt || ind.title}
                 loading="lazy"
+                decoding="async"
                 width="1200"
                 height="750"
                 className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"

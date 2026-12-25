@@ -177,11 +177,10 @@ export default function Contact({
     <section
       id={sectionId}
       aria-labelledby={`${sectionId}-heading`}
-      className={`relative overflow-x-clip ${
-        embedded
-          ? "border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-offwhite"
-          : 'bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8'
-      }`}
+      className={`relative overflow-x-clip ${embedded
+        ? "cv-auto border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 [html[data-theme='light']_&]:bg-offwhite"
+        : 'bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8'
+        }`}
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">

@@ -86,8 +86,11 @@ export default function PortfolioShowcase({ projects = [] }) {
               {item.coverImage ? (
                 <img
                   src={item.coverImage}
+                  srcSet={item.coverSrcSet}
+                  sizes="(max-width: 768px) 92vw, 48vw"
                   alt={`${item.title} — ${item.category}`}
                   loading="lazy"
+                  decoding="async"
                   width="1280"
                   height="800"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
@@ -152,8 +155,11 @@ export default function PortfolioShowcase({ projects = [] }) {
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <img
                   src={featuredThird.coverImage}
+                  srcSet={featuredThird.coverSrcSet}
+                  sizes="(max-width: 768px) 92vw, 60vw"
                   alt={`${featuredThird.title} — ${featuredThird.category}`}
                   loading="lazy"
+                  decoding="async"
                   width="1280"
                   height="800"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"

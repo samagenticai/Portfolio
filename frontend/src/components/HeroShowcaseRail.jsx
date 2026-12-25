@@ -8,7 +8,9 @@ const SHOWCASE_PROJECTS = [
     name: "UMI'Z WORLD (Laila Shamsi)",
     category: 'MERN E-Commerce · lailashamsi.com',
     desktopImage: '/portfolio/laila-shamsi-desktop.webp',
+    desktopSrcSet: '/portfolio/laila-shamsi-desktop-768.webp 768w, /portfolio/laila-shamsi-desktop.webp 1280w',
     mobileImage: '/portfolio/laila-shamsi-mobile.webp',
+    mobileSrcSet: '/portfolio/laila-shamsi-mobile-260.webp 260w, /portfolio/laila-shamsi-mobile.webp 390w',
     live: 'https://www.lailashamsi.com/',
   },
   {
@@ -17,6 +19,7 @@ const SHOWCASE_PROJECTS = [
     name: 'Pulse Social',
     category: 'Full-Stack Web Application',
     desktopImage: '/portfolio/pulse-social.webp',
+    desktopSrcSet: '/portfolio/pulse-social-768.webp 768w, /portfolio/pulse-social.webp 1280w',
     mobileImage: '/portfolio/pulse-social-mobile.webp',
     live: 'https://code-alpha-social-media-app-psi.vercel.app/',
   },
@@ -26,6 +29,7 @@ const SHOWCASE_PROJECTS = [
     name: 'Grit Digital',
     category: 'Digital & AI Agency Website',
     desktopImage: '/portfolio/grit-digital.webp',
+    desktopSrcSet: '/portfolio/grit-digital-768.webp 768w, /portfolio/grit-digital.webp 1200w',
     mobileImage: null,
     live: null,
   },
@@ -137,10 +141,13 @@ export default function HeroShowcaseRail() {
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy">
             <img
               src={active.desktopImage}
+              srcSet={active.desktopSrcSet}
+              sizes="(max-width: 1024px) 92vw, 46vw"
               alt={`${active.name} desktop interface`}
               width="1280"
               height="800"
               fetchPriority="high"
+              decoding="async"
               className="hero-fade h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
             />
           </div>
@@ -159,9 +166,12 @@ export default function HeroShowcaseRail() {
             <div className="relative aspect-[9/18] w-full overflow-hidden rounded-[14px] bg-navy sm:rounded-[17px]">
               <img
                 src={active.mobileImage}
+                srcSet={active.mobileSrcSet}
+                sizes="(max-width: 640px) 110px, 162px"
                 alt={`${active.name} mobile interface`}
                 width="390"
                 height="780"
+                decoding="async"
                 className="hero-fade h-full w-full object-cover object-top"
               />
             </div>

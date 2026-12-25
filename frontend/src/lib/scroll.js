@@ -1,55 +1,34 @@
-import Lenis from 'lenis'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
-
-let lenis = null
-
 function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
 }
 
-/* Smooth scrolling wired into GSAP's ticker so ScrollTrigger stays in sync. */
+/* Native zero-overhead smooth scrolling (no continuous rAF loop or heavy GSAP ticker). */
 export function initScroll() {
-  if (prefersReducedMotion()) {
+  if (!prefersReducedMotion()) {
     document.documentElement.style.scrollBehavior = 'smooth'
-    return () => {
-      document.documentElement.style.scrollBehavior = ''
-    }
   }
-
-  lenis = new Lenis({
-    lerp: 0.08,
-    duration: 1.15,
-    smoothWheel: true,
-    wheelMultiplier: 0.95,
-    touchMultiplier: 1.15,
-    syncTouch: false,
-  })
-  lenis.on('scroll', ScrollTrigger.update)
-  const tick = (t) => lenis?.raf(t * 1000)
-  gsap.ticker.add(tick)
-  gsap.ticker.lagSmoothing(0)
   return () => {
-    gsap.ticker.remove(tick)
-    lenis?.destroy()
-    lenis = null
+    document.documentElement.style.scrollBehavior = ''
   }
 }
 
 export function scrollToId(id) {
-  const el = id === 'hero' ? 0 : document.getElementById(id)
-  if (el === null) return
-  if (lenis) lenis.scrollTo(el, { duration: 1.15, easing: (x) => 1 - Math.pow(1 - x, 3) })
-  else if (el === 0) window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
-  else el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  const behavior = prefersReducedMotion() ? 'auto' : 'smooth'
+  if (id === 'hero') {
+    window.scrollTo({ top: 0, behavior })
+    return
+  }
+  const el = document.getElementById(id)
+  if (el) el.scrollIntoView({ behavior, block: 'start' })
 }
 
 export function pauseScroll() {
-  lenis?.stop()
+  document.documentElement.style.overflow = 'hidden'
 }
 
 export function resumeScroll() {
-  lenis?.start()
+  document.documentElement.style.overflow = ''
 }

@@ -1,26 +1,7 @@
-// Centralized Brand, Navigation, Services, Projects, Industries & FAQ Data
-// Re-exports blog & legal data for single-source imports across the multi-page app.
-
-export { blogPosts } from './data/blogPosts.js'
-export { legalPages } from './data/legalPages.js'
-export {
-  allDirectoryIndustries,
-  findIndustryDetail,
-  industryDetailBySlug,
-  industryDetailPages,
-  industryDirectoryGroups,
-} from './data/industriesCatalog.js'
-export {
-  findServiceDetail,
-  serviceDetailBySlug,
-  serviceDetailPages,
-} from './data/serviceDetails.js'
-export {
-  allCatalogServices,
-  publishedCatalogServices,
-  serviceCategories,
-  unconfirmedCatalogServices,
-} from './data/servicesCatalog.js'
+// Core lightweight brand, navigation, homepage services, projects, FAQ & footer data.
+// Heavy route-specific catalogs (servicesCatalog, serviceDetails, industriesCatalog,
+// blogPosts, legalPages, team) are imported directly by their lazy-loaded route chunks
+// so the homepage never downloads sub-page content eagerly.
 
 export const brand = {
   name: 'Syed Ahmad Digital',
@@ -361,6 +342,7 @@ export const projects = [
     clientName: "UMI'Z WORLD (Laila Shamsi)",
     country: 'Pakistan',
     coverImage: '/portfolio/laila-shamsi-desktop.webp',
+    coverSrcSet: '/portfolio/laila-shamsi-desktop-768.webp 768w, /portfolio/laila-shamsi-desktop.webp 1280w',
     mobileImage: '/portfolio/laila-shamsi-mobile.webp',
     gallery: ['/portfolio/laila-shamsi-desktop.webp', '/portfolio/laila-shamsi-mobile.webp'],
     featured: true,
@@ -418,6 +400,7 @@ export const projects = [
     clientName: 'Grit Digital',
     country: 'International',
     coverImage: '/portfolio/grit-digital.webp',
+    coverSrcSet: '/portfolio/grit-digital-768.webp 768w, /portfolio/grit-digital.webp 1200w',
     mobileImage: null,
     gallery: ['/portfolio/grit-digital.webp'],
     featured: true,
@@ -474,6 +457,7 @@ export const projects = [
     clientName: 'Pulse Social',
     country: 'Internal Web Product',
     coverImage: '/portfolio/pulse-social.webp',
+    coverSrcSet: '/portfolio/pulse-social-768.webp 768w, /portfolio/pulse-social.webp 1280w',
     mobileImage: '/portfolio/pulse-social-mobile.webp',
     gallery: ['/portfolio/pulse-social.webp', '/portfolio/pulse-social-mobile.webp'],
     featured: true,

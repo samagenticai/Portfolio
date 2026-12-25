@@ -217,11 +217,10 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
       <header
         ref={headerRef}
         onMouseLeave={scheduleClose}
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-          isElevated
-            ? 'border-b border-line bg-canvas/95 backdrop-blur-md'
-            : 'border-b border-transparent bg-transparent'
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${isElevated
+          ? 'border-b border-line bg-canvas/95 backdrop-blur-md'
+          : 'border-b border-transparent bg-transparent'
+          }`}
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <nav
@@ -270,11 +269,10 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                       aria-expanded={openDropdown === 'services'}
                       aria-controls="desktop-services-menu"
                       onClick={() => toggleMenuOnClick('services')}
-                      className={`relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] tracking-[-0.005em] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:transition-transform after:duration-200 after:content-[''] xl:text-[14px] ${
-                        active
-                          ? 'font-medium text-foreground after:scale-x-100 after:bg-brand'
-                          : 'font-normal text-secondary hover:text-foreground after:scale-x-0 after:bg-foreground/50 hover:after:scale-x-100'
-                      }`}
+                      className={`relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] tracking-[-0.005em] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:transition-transform after:duration-200 after:content-[''] xl:text-[14px] ${active
+                        ? 'font-medium text-foreground after:scale-x-100 after:bg-brand'
+                        : 'font-normal text-secondary hover:text-foreground after:scale-x-0 after:bg-foreground/50 hover:after:scale-x-100'
+                        }`}
                     >
                       <span>{item.label}</span>
                       <ChevronIcon open={openDropdown === 'services'} className="h-3.5 w-3.5 opacity-75" />
@@ -296,50 +294,46 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                       aria-expanded={openDropdown === 'about'}
                       aria-controls="desktop-about-menu"
                       onClick={() => toggleMenuOnClick('about')}
-                      className={`relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] tracking-[-0.005em] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:transition-transform after:duration-200 after:content-[''] xl:text-[14px] ${
-                        active
-                          ? 'font-medium text-foreground after:scale-x-100 after:bg-brand'
-                          : 'font-normal text-secondary hover:text-foreground after:scale-x-0 after:bg-foreground/50 hover:after:scale-x-100'
-                      }`}
+                      className={`relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] tracking-[-0.005em] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:transition-transform after:duration-200 after:content-[''] xl:text-[14px] ${active
+                        ? 'font-medium text-foreground after:scale-x-100 after:bg-brand'
+                        : 'font-normal text-secondary hover:text-foreground after:scale-x-0 after:bg-foreground/50 hover:after:scale-x-100'
+                        }`}
                     >
                       <span>{item.label}</span>
                       <ChevronIcon open={openDropdown === 'about'} className="h-3.5 w-3.5 opacity-75" />
                     </button>
 
-                    {/* About Dropdown Panel (pt-4 acts as seamless hover bridge) */}
-                    <div
-                      id="desktop-about-menu"
-                      role="region"
-                      aria-label="About menu"
-                      onMouseEnter={() => openMenu('about')}
-                      className={`absolute left-1/2 top-full z-50 w-[280px] -translate-x-1/2 pt-4 transition-[opacity,transform] duration-200 ${
-                        openDropdown === 'about'
-                          ? 'pointer-events-auto visible translate-y-0 opacity-100'
-                          : 'pointer-events-none invisible -translate-y-1.5 opacity-0'
-                      }`}
-                    >
-                      <div className="rounded-[12px] border border-line bg-canvas p-2 shadow-[0_24px_56px_rgba(0,0,0,0.34)] [html[data-theme='light']_&]:bg-white [html[data-theme='light']_&]:shadow-[0_18px_44px_rgba(16,24,40,0.10)]">
-                        <ul className="space-y-0.5">
-                          {aboutMenuLinks.map((sub) => (
-                            <li key={sub.to}>
-                              <Link
-                                to={sub.to}
-                                tabIndex={openDropdown === 'about' ? 0 : -1}
-                                onClick={() => setOpenDropdown(null)}
-                                className="group block rounded-[8px] px-3.5 py-2.5 transition-colors duration-150 hover:bg-surface [html[data-theme='light']_&]:hover:bg-offwhite"
-                              >
-                                <span className="block text-[13.5px] font-semibold text-foreground transition-colors group-hover:text-accent-text">
-                                  {sub.label}
-                                </span>
-                                <span className="mt-0.5 block text-[12px] leading-snug text-secondary">
-                                  {sub.description}
-                                </span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
+                    {/* About Dropdown Panel (mounted only when open) */}
+                    {openDropdown === 'about' && (
+                      <div
+                        id="desktop-about-menu"
+                        role="region"
+                        aria-label="About menu"
+                        onMouseEnter={() => openMenu('about')}
+                        className="hero-fade absolute left-1/2 top-full z-50 w-[280px] -translate-x-1/2 pt-4"
+                      >
+                        <div className="rounded-[12px] border border-line bg-canvas p-2 shadow-[0_24px_56px_rgba(0,0,0,0.34)] [html[data-theme='light']_&]:bg-white [html[data-theme='light']_&]:shadow-[0_18px_44px_rgba(16,24,40,0.10)]">
+                          <ul className="space-y-0.5">
+                            {aboutMenuLinks.map((sub) => (
+                              <li key={sub.to}>
+                                <Link
+                                  to={sub.to}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className="group block rounded-[8px] px-3.5 py-2.5 transition-colors duration-150 hover:bg-surface [html[data-theme='light']_&]:hover:bg-offwhite"
+                                >
+                                  <span className="block text-[13.5px] font-semibold text-foreground transition-colors group-hover:text-accent-text">
+                                    {sub.label}
+                                  </span>
+                                  <span className="mt-0.5 block text-[12px] leading-snug text-secondary">
+                                    {sub.description}
+                                  </span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </li>
                 )
               }
@@ -351,10 +345,9 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                     end={item.to === '/'}
                     onClick={() => setOpenDropdown(null)}
                     className={({ isActive }) =>
-                      `relative whitespace-nowrap py-1.5 text-[13.5px] tracking-[-0.005em] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:transition-transform after:duration-200 after:content-[''] xl:text-[14px] ${
-                        isActive
-                          ? 'font-medium text-foreground after:scale-x-100 after:bg-brand'
-                          : 'font-normal text-secondary hover:text-foreground after:scale-x-0 after:bg-foreground/50 hover:after:scale-x-100'
+                      `relative whitespace-nowrap py-1.5 text-[13.5px] tracking-[-0.005em] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:transition-transform after:duration-200 after:content-[''] xl:text-[14px] ${isActive
+                        ? 'font-medium text-foreground after:scale-x-100 after:bg-brand'
+                        : 'font-normal text-secondary hover:text-foreground after:scale-x-0 after:bg-foreground/50 hover:after:scale-x-100'
                       }`
                     }
                   >
@@ -397,100 +390,92 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
             >
               <span className="flex w-[18px] flex-col gap-[5px]">
                 <span
-                  className={`h-[1.5px] w-full bg-current transition-transform duration-200 ${
-                    menu ? 'translate-y-[3.25px] rotate-45' : ''
-                  }`}
+                  className={`h-[1.5px] w-full bg-current transition-transform duration-200 ${menu ? 'translate-y-[3.25px] rotate-45' : ''
+                    }`}
                 />
                 <span
-                  className={`h-[1.5px] w-full bg-current transition-transform duration-200 ${
-                    menu ? '-translate-y-[3.25px] -rotate-45' : ''
-                  }`}
+                  className={`h-[1.5px] w-full bg-current transition-transform duration-200 ${menu ? '-translate-y-[3.25px] -rotate-45' : ''
+                    }`}
                 />
               </span>
             </button>
           </div>
         </nav>
 
-        {/* Desktop Services Mega-Dropdown (Aligned to max-w-7xl Grid) */}
-        <div
-          id="desktop-services-menu"
-          role="region"
-          aria-label="Services directory"
-          onMouseEnter={() => openMenu('services')}
-          className={`absolute inset-x-0 top-full hidden border-b border-t border-line bg-canvas shadow-[0_28px_64px_rgba(0,0,0,0.42)] transition-[opacity,transform] duration-200 lg:block [html[data-theme='light']_&]:bg-white [html[data-theme='light']_&]:shadow-[0_22px_52px_rgba(16,24,40,0.12)] ${
-            openDropdown === 'services'
-              ? 'pointer-events-auto visible translate-y-0 opacity-100'
-              : 'pointer-events-none invisible -translate-y-1.5 opacity-0'
-          }`}
-        >
-          <div className="mx-auto w-full max-w-7xl px-8">
-            <div className="grid grid-cols-4 gap-8 py-8">
-              {serviceMenuCategories.map((cat) => (
-                <div key={cat.id} className="min-w-0">
-                  <p
-                    className={`text-[11.5px] font-semibold uppercase tracking-[0.14em] ${
-                      cat.accent ? 'text-accent-text' : 'text-secondary'
-                    }`}
-                  >
-                    {cat.title}
-                  </p>
-                  <ul className="mt-4 space-y-2.5">
-                    {cat.links.map((link) => (
-                      <li key={`${cat.id}-${link.label}`}>
-                        <Link
-                          to={link.to}
-                          tabIndex={openDropdown === 'services' ? 0 : -1}
-                          onClick={() => setOpenDropdown(null)}
-                          className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-foreground/90 transition-colors duration-150 hover:text-accent-text"
-                        >
-                          <span>{link.label}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+        {/* Desktop Services Mega-Dropdown (mounted only when open) */}
+        {openDropdown === 'services' && (
+          <div
+            id="desktop-services-menu"
+            role="region"
+            aria-label="Services directory"
+            onMouseEnter={() => openMenu('services')}
+            className="hero-fade absolute inset-x-0 top-full hidden border-b border-t border-line bg-canvas shadow-[0_28px_64px_rgba(0,0,0,0.42)] lg:block [html[data-theme='light']_&]:bg-white [html[data-theme='light']_&]:shadow-[0_22px_52px_rgba(16,24,40,0.12)]"
+          >
+            <div className="mx-auto w-full max-w-7xl px-8">
+              <div className="grid grid-cols-4 gap-8 py-8">
+                {serviceMenuCategories.map((cat) => (
+                  <div key={cat.id} className="min-w-0">
+                    <p
+                      className={`text-[11.5px] font-semibold uppercase tracking-[0.14em] ${
+                        cat.accent ? 'text-accent-text' : 'text-secondary'
+                      }`}
+                    >
+                      {cat.title}
+                    </p>
+                    <ul className="mt-4 space-y-2.5">
+                      {cat.links.map((link) => (
+                        <li key={`${cat.id}-${link.label}`}>
+                          <Link
+                            to={link.to}
+                            onClick={() => setOpenDropdown(null)}
+                            className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-foreground/90 transition-colors duration-150 hover:text-accent-text"
+                          >
+                            <span>{link.label}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
 
-            <div className="flex items-center justify-between gap-4 border-t border-line py-4">
-              <p className="text-[13px] text-secondary">
-                Web engineering, design systems, growth marketing &amp; practical AI workflows under one roof.
-              </p>
-              <Link
-                to="/services"
-                tabIndex={openDropdown === 'services' ? 0 : -1}
-                onClick={() => setOpenDropdown(null)}
-                className="group inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-semibold text-accent-text transition-colors hover:text-foreground"
-              >
-                <span>View All Services</span>
-                <span
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
+              <div className="flex items-center justify-between gap-4 border-t border-line py-4">
+                <p className="text-[13px] text-secondary">
+                  Web engineering, design systems, growth marketing &amp; practical AI workflows under one roof.
+                </p>
+                <Link
+                  to="/services"
+                  onClick={() => setOpenDropdown(null)}
+                  className="group inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-semibold text-accent-text transition-colors hover:text-foreground"
                 >
-                  →
-                </span>
-              </Link>
+                  <span>View All Services</span>
+                  <span
+                    className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </header>
 
-      {/* Full-Screen Mobile Navigation Experience with Expandable Service Categories */}
-      <div
-        id="mobile-nav-overlay"
-        ref={overlayRef}
-        role={menu ? 'dialog' : undefined}
-        aria-modal={menu ? 'true' : undefined}
-        aria-label="Mobile navigation"
-        aria-hidden={!menu}
-        className={`fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-canvas transition-opacity duration-300 lg:hidden ${
-          menu ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-        style={{
-          paddingTop: 'max(5rem, calc(env(safe-area-inset-top) + 4.25rem))',
-          paddingBottom: 'max(1.75rem, env(safe-area-inset-bottom))',
-        }}
-      >
+      {/* Full-Screen Mobile Navigation Experience (mounted only when open) */}
+      {menu && (
+        <div
+          id="mobile-nav-overlay"
+          ref={overlayRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="hero-fade fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-canvas lg:hidden"
+          style={{
+            paddingTop: 'max(5rem, calc(env(safe-area-inset-top) + 4.25rem))',
+            paddingBottom: 'max(1.75rem, env(safe-area-inset-bottom))',
+          }}
+        >
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 sm:px-6">
           <nav aria-label="Mobile navigation links" className="pt-2">
             <ul className="divide-y divide-line border-y border-line">
@@ -501,9 +486,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                     <li
                       key={item.to}
                       style={{ transitionDelay: menu ? `${45 + idx * 25}ms` : '0ms' }}
-                      className={`transition-[opacity,transform] duration-300 ${
-                        menu ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
-                      }`}
+                      className={`transition-[opacity,transform] duration-300 ${menu ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+                        }`}
                     >
                       <button
                         type="button"
@@ -513,9 +497,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                         onClick={() =>
                           setMobileGroup((curr) => (curr === 'services' ? null : 'services'))
                         }
-                        className={`flex w-full items-center justify-between py-3.5 text-left ${
-                          isServicesActive || expanded ? 'text-accent-text' : 'text-foreground'
-                        }`}
+                        className={`flex w-full items-center justify-between py-3.5 text-left ${isServicesActive || expanded ? 'text-accent-text' : 'text-foreground'
+                          }`}
                       >
                         <span className="font-display text-[clamp(1.35rem,5vw,1.85rem)] font-bold tracking-[-0.03em]">
                           {item.label}
@@ -525,9 +508,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
 
                       <div
                         id="mobile-services-accordion"
-                        className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
-                          expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                        }`}
+                        className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                          }`}
                       >
                         <div className="overflow-hidden">
                           <div className="space-y-1 pb-4 pt-1">
@@ -548,9 +530,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                                     className="flex w-full items-center justify-between px-3.5 py-2.5 text-left"
                                   >
                                     <span
-                                      className={`text-[12.5px] font-semibold uppercase tracking-[0.12em] ${
-                                        cat.accent ? 'text-accent-text' : 'text-foreground'
-                                      }`}
+                                      className={`text-[12.5px] font-semibold uppercase tracking-[0.12em] ${cat.accent ? 'text-accent-text' : 'text-foreground'
+                                        }`}
                                     >
                                       {cat.title}
                                     </span>
@@ -558,9 +539,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                                   </button>
 
                                   <div
-                                    className={`grid transition-[grid-template-rows,opacity] duration-200 ${
-                                      catOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                                    }`}
+                                    className={`grid transition-[grid-template-rows,opacity] duration-200 ${catOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                                      }`}
                                   >
                                     <div className="overflow-hidden">
                                       <ul className="space-y-1 border-t border-line px-3.5 py-2.5">
@@ -604,9 +584,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                     <li
                       key={item.to}
                       style={{ transitionDelay: menu ? `${45 + idx * 25}ms` : '0ms' }}
-                      className={`transition-[opacity,transform] duration-300 ${
-                        menu ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
-                      }`}
+                      className={`transition-[opacity,transform] duration-300 ${menu ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+                        }`}
                     >
                       <button
                         type="button"
@@ -616,9 +595,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                         onClick={() =>
                           setMobileGroup((curr) => (curr === 'about' ? null : 'about'))
                         }
-                        className={`flex w-full items-center justify-between py-3.5 text-left ${
-                          isAboutActive || expanded ? 'text-accent-text' : 'text-foreground'
-                        }`}
+                        className={`flex w-full items-center justify-between py-3.5 text-left ${isAboutActive || expanded ? 'text-accent-text' : 'text-foreground'
+                          }`}
                       >
                         <span className="font-display text-[clamp(1.35rem,5vw,1.85rem)] font-bold tracking-[-0.03em]">
                           {item.label}
@@ -628,9 +606,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
 
                       <div
                         id="mobile-about-accordion"
-                        className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
-                          expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                        }`}
+                        className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                          }`}
                       >
                         <div className="overflow-hidden">
                           <ul className="space-y-1 pb-4 pt-1">
@@ -657,9 +634,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                   <li
                     key={item.to}
                     style={{ transitionDelay: menu ? `${45 + idx * 25}ms` : '0ms' }}
-                    className={`transition-[opacity,transform] duration-300 ${
-                      menu ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
-                    }`}
+                    className={`transition-[opacity,transform] duration-300 ${menu ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+                      }`}
                   >
                     <NavLink
                       to={item.to}
@@ -667,8 +643,7 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
                       tabIndex={menu ? 0 : -1}
                       onClick={() => setMenu(false)}
                       className={({ isActive }) =>
-                        `group flex w-full items-baseline justify-between py-3.5 text-left ${
-                          isActive ? 'text-accent-text' : 'text-foreground hover:text-accent-text'
+                        `group flex w-full items-baseline justify-between py-3.5 text-left ${isActive ? 'text-accent-text' : 'text-foreground hover:text-accent-text'
                         }`
                       }
                     >
@@ -687,9 +662,8 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
 
           {/* Prominent Mobile Contact Actions */}
           <div
-            className={`space-y-4 pt-6 transition-opacity duration-300 ${
-              menu ? 'opacity-100' : 'opacity-0'
-            }`}
+            className={`space-y-4 pt-6 transition-opacity duration-300 ${menu ? 'opacity-100' : 'opacity-0'
+              }`}
           >
             <div className="flex flex-col gap-2.5 sm:flex-row">
               <Link
@@ -721,6 +695,7 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
           </div>
         </div>
       </div>
+      )}
     </>
   )
 }

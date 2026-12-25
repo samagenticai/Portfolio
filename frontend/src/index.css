@@ -1,9 +1,27 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Segoe UI'), local('Arial');
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  size-adjust: 107%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Segoe UI'), local('Arial');
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+  size-adjust: 105%;
+}
+
 @theme {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Manrope', 'Inter', -apple-system, sans-serif;
-  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', 'Manrope Fallback', 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Core Agency Palette */
   --color-navy: #080F1C;
@@ -85,7 +103,6 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-feature-settings: normal;
-  text-wrap: balance;
 }
 
 button,
@@ -140,6 +157,12 @@ html.lenis body {
 .workflow-flow-line {
   stroke-dasharray: 6 8;
   animation: workflowDash 1.4s linear infinite;
+}
+
+/* Defer offscreen section layout/paint work for fast mobile & desktop first load */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 /* Keep the white 'A' in SA logo legible on Light Mode navbar (not inside dark navy footer) */

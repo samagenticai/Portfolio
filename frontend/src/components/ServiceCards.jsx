@@ -206,32 +206,29 @@ export default function ServiceCards({ services = [], onRequestQuote, showViewAl
                 >
                   <div className="flex min-w-0 items-baseline gap-4">
                     <span
-                      className={`text-xs font-semibold tabular-nums tracking-[0.1em] transition-colors duration-200 ${
-                        isSelected
-                          ? 'text-accent-text'
-                          : 'text-secondary group-hover:text-foreground'
-                      }`}
+                      className={`text-xs font-semibold tabular-nums tracking-[0.1em] transition-colors duration-200 ${isSelected
+                        ? 'text-accent-text'
+                        : 'text-secondary group-hover:text-foreground'
+                        }`}
                     >
                       {svc.code}
                     </span>
 
                     <span
-                      className={`font-display text-[clamp(1.375rem,1.9vw,1.8rem)] font-bold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 ${
-                        isSelected
-                          ? 'text-foreground'
-                          : 'text-secondary group-hover:text-foreground'
-                      }`}
+                      className={`font-display text-[clamp(1.375rem,1.9vw,1.8rem)] font-bold leading-[1.2] tracking-[-0.025em] transition-colors duration-200 ${isSelected
+                        ? 'text-foreground'
+                        : 'text-secondary group-hover:text-foreground'
+                        }`}
                     >
                       {svc.title}
                     </span>
                   </div>
 
                   <span
-                    className={`shrink-0 transition-all duration-200 ${
-                      isSelected
-                        ? 'translate-x-1 text-accent-text opacity-100'
-                        : 'translate-x-0 text-secondary opacity-40 group-hover:translate-x-1 group-hover:text-foreground group-hover:opacity-100'
-                    }`}
+                    className={`shrink-0 transition-all duration-200 ${isSelected
+                      ? 'translate-x-1 text-accent-text opacity-100'
+                      : 'translate-x-0 text-secondary opacity-40 group-hover:translate-x-1 group-hover:text-foreground group-hover:opacity-100'
+                      }`}
                   >
                     <ArrowIcon type="right" className="h-4.5 w-4.5" />
                   </span>
@@ -310,25 +307,22 @@ export default function ServiceCards({ services = [], onRequestQuote, showViewAl
               >
                 <div className="flex min-w-0 items-baseline gap-3">
                   <span
-                    className={`text-xs font-semibold tabular-nums ${
-                      isOpen ? 'text-accent-text' : 'text-secondary'
-                    }`}
+                    className={`text-xs font-semibold tabular-nums ${isOpen ? 'text-accent-text' : 'text-secondary'
+                      }`}
                   >
                     {svc.code}
                   </span>
                   <h3
-                    className={`font-display text-[18px] font-bold leading-snug tracking-[-0.02em] sm:text-[20px] ${
-                      isOpen ? 'text-foreground' : 'text-secondary'
-                    }`}
+                    className={`font-display text-[18px] font-bold leading-snug tracking-[-0.02em] sm:text-[20px] ${isOpen ? 'text-foreground' : 'text-secondary'
+                      }`}
                   >
                     {svc.title}
                   </h3>
                 </div>
 
                 <span
-                  className={`shrink-0 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-accent-text' : 'text-secondary'
-                  }`}
+                  className={`shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-accent-text' : 'text-secondary'
+                    }`}
                 >
                   <ArrowIcon type="down" className="h-4 w-4" />
                 </span>

@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import SEO from '../components/ui/SEO.jsx'
-import { brand, legalPages } from '../data.js'
+import { brand } from '../data.js'
+import { legalPages } from '../data/legalPages.js'
 
 export function LegalPage({ pageKey }) {
   const doc = legalPages[pageKey]

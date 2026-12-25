@@ -1,14 +1,8 @@
-import {
-  About,
-  Contact,
-  FAQ,
-  Hero,
-  Industries,
-  Portfolio,
-  Process,
-  Services,
-} from '../components/Sections.jsx'
+import { Suspense, lazy } from 'react'
+import { Hero, Portfolio } from '../components/HeroAndPortfolio.jsx'
 import SEO from '../components/ui/SEO.jsx'
+
+const HomeBelowFold = lazy(() => import('../components/HomeBelowFold.jsx'))
 
 export default function HomePage({ projects, onRequestQuote }) {
   return (
@@ -19,12 +13,9 @@ export default function HomePage({ projects, onRequestQuote }) {
       />
       <Hero />
       <Portfolio projects={projects} onRequestQuote={onRequestQuote} />
-      <Services onRequestQuote={onRequestQuote} />
-      <Industries onRequestQuote={onRequestQuote} />
-      <Process onRequestQuote={onRequestQuote} />
-      <About />
-      <FAQ />
-      <Contact embedded />
+      <Suspense fallback={<div className="min-h-[600px]" aria-hidden="true" />}>
+        <HomeBelowFold onRequestQuote={onRequestQuote} />
+      </Suspense>
     </>
   )
 }

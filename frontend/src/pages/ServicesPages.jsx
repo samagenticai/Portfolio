@@ -9,11 +9,10 @@ import SEO from '../components/ui/SEO.jsx'
 import {
   brand,
   faqs,
-  findServiceDetail,
   projects as fallbackProjects,
-  serviceCategories,
-  serviceDetailBySlug,
 } from '../data.js'
+import { findServiceDetail, serviceDetailBySlug } from '../data/serviceDetails.js'
+import { serviceCategories } from '../data/servicesCatalog.js'
 import { NotFoundPage } from './LegalAndNotFoundPages.jsx'
 
 const INITIAL_VISIBLE_PER_CATEGORY = 5
@@ -68,11 +67,11 @@ export function ServicesPage() {
       .map((cat) => {
         const matching = normalizedQuery
           ? cat.publishedServices.filter(
-              (svc) =>
-                svc.title.toLowerCase().includes(normalizedQuery) ||
-                svc.description.toLowerCase().includes(normalizedQuery) ||
-                cat.title.toLowerCase().includes(normalizedQuery),
-            )
+            (svc) =>
+              svc.title.toLowerCase().includes(normalizedQuery) ||
+              svc.description.toLowerCase().includes(normalizedQuery) ||
+              cat.title.toLowerCase().includes(normalizedQuery),
+          )
           : cat.publishedServices
         return { ...cat, matching }
       })
@@ -176,11 +175,10 @@ export function ServicesPage() {
                 type="button"
                 aria-pressed={activeCategory === 'all'}
                 onClick={() => selectCategory('all')}
-                className={`min-h-[38px] rounded-[8px] px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                  activeCategory === 'all'
-                    ? 'bg-brand font-semibold text-navy'
-                    : 'border border-line text-secondary hover:border-line-strong hover:bg-surface hover:text-foreground'
-                }`}
+                className={`min-h-[38px] rounded-[8px] px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${activeCategory === 'all'
+                  ? 'bg-brand font-semibold text-navy'
+                  : 'border border-line text-secondary hover:border-line-strong hover:bg-surface hover:text-foreground'
+                  }`}
               >
                 All Categories ({serviceCategories.length})
               </button>
@@ -193,11 +191,10 @@ export function ServicesPage() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => selectCategory(cat.id)}
-                    className={`min-h-[38px] rounded-[8px] px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                      isSelected
-                        ? 'bg-brand font-semibold text-navy'
-                        : 'border border-line text-secondary hover:border-line-strong hover:bg-surface hover:text-foreground'
-                    }`}
+                    className={`min-h-[38px] rounded-[8px] px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${isSelected
+                      ? 'bg-brand font-semibold text-navy'
+                      : 'border border-line text-secondary hover:border-line-strong hover:bg-surface hover:text-foreground'
+                      }`}
                   >
                     {cat.shortTitle}
                   </button>

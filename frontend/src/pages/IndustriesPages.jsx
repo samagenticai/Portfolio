@@ -7,11 +7,13 @@ import PageHeader from '../components/ui/PageHeader.jsx'
 import SEO from '../components/ui/SEO.jsx'
 import {
   brand,
+  projects as fallbackProjects,
+} from '../data.js'
+import {
   findIndustryDetail,
   industryDetailPages,
   industryDirectoryGroups,
-  projects as fallbackProjects,
-} from '../data.js'
+} from '../data/industriesCatalog.js'
 import { NotFoundPage } from './LegalAndNotFoundPages.jsx'
 
 function DiagonalArrow({ className = 'h-3.5 w-3.5' }) {

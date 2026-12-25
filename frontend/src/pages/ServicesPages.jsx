@@ -98,9 +98,9 @@ export function ServicesPage() {
   return (
     <>
       <SEO
-        title="Services"
+        title="Services — Web Development, Design, SEO & AI Automation"
         path={activeCategory !== 'all' ? `/services?category=${activeCategory}` : '/services'}
-        description="From custom development and creative design to intelligent automation and digital marketing, explore the services that support your business at Syed Ahmad Digital."
+        description="Explore Syed Ahmad Digital services: website development, custom software, e-commerce, UI/UX design, local & technical SEO, digital marketing and AI automation by the Syed Ahmad agency in Multan, Pakistan."
       />
 
       <PageHeader

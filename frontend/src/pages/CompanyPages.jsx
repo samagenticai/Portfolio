@@ -144,9 +144,9 @@ export function AboutPage({ onRequestQuote }) {
   return (
     <>
       <SEO
-        title="About Us"
+        title="About Syed Ahmad — Founder-Led Digital Agency in Multan"
         path="/about"
-        description="Meet Syed Ahmad Digital — a founder-led digital agency based in Multan, Pakistan delivering websites, custom software, design, SEO and AI automation."
+        description="Meet Syed Ahmad Digital — a founder-led digital agency based in Multan, Pakistan delivering websites, custom software, design, SEO and AI automation. Founded by Syed Ahmad Mohayyudin."
         jsonLd={schemas}
       />
 
@@ -441,7 +441,7 @@ export function TeamPage() {
   return (
     <>
       <SEO
-        title="Our Team"
+        title="Our Team — The People Behind Syed Ahmad Digital"
         path="/team"
         description="The people behind Syed Ahmad Digital. Founder-led development by Syed Ahmad Mohayyudin with transparent project-based specialist collaboration."
         jsonLd={schemas}
@@ -589,9 +589,9 @@ export function ContactPage({ inquiryPreset }) {
   return (
     <>
       <SEO
-        title="Contact"
+        title="Contact Syed Ahmad Digital — Start Your Project"
         path="/contact"
-        description="Start a web development, custom software, design, SEO or AI automation project with Syed Ahmad Digital."
+        description="Start a web development, custom software, design, SEO or AI automation project with Syed Ahmad Digital. Message Syed Ahmad on WhatsApp or email for a free quote."
       />
 
       <PageHeader

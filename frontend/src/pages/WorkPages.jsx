@@ -88,10 +88,10 @@ export function WorkPage({ projects = fallbackProjects }) {
         title={
           rawCategory !== 'all'
             ? `${activeCategoryMeta.label} — Work`
-            : 'Explore Our Work'
+            : 'Our Work & Portfolio — Websites by Syed Ahmad'
         }
         path={rawCategory !== 'all' ? `/work?category=${rawCategory}` : '/work'}
-        description="A collection of websites, digital products, creative designs and automation projects built by Syed Ahmad Digital."
+        description="See websites and digital products built by Syed Ahmad Digital, including UMI’Z WORLD (Laila Shamsi), Grit Digital and Pulse Social — real projects with live results."
       />
 
       <PageHeader

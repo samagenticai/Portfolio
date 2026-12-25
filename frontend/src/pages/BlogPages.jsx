@@ -9,7 +9,7 @@ export function BlogPage() {
   return (
     <>
       <SEO
-        title="Insights & Blog"
+        title="Blog & Insights — Web, SEO and AI Guides"
         path="/blog"
         description="Practical guides on fast web development, AI workflow automation and local SEO from Syed Ahmad Digital."
       />

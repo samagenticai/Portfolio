@@ -82,7 +82,7 @@ export function IndustriesPage() {
   return (
     <>
       <SEO
-        title="Industries"
+        title="Industries We Serve — Clinics, Restaurants, Real Estate & More"
         path="/industries"
         description="Digital solutions for every industry. Explore 24 business sectors Syed Ahmad Digital can support across websites, custom software, design, SEO and AI automation."
       />

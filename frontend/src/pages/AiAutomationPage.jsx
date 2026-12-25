@@ -349,7 +349,7 @@ export default function AiAutomationPage() {
   return (
     <>
       <SEO
-        title="AI & Business Automation"
+        title="AI & Business Automation Services"
         path="/ai-automation"
         description="Automate repetitive work and give your team time to grow. Grounded AI assistants, WhatsApp automation, n8n workflows and CRM integrations by Syed Ahmad Digital."
         jsonLd={schemas}

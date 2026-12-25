@@ -26,7 +26,7 @@ export function LegalPage({ pageKey }) {
         description={doc.summary}
       />
 
-      <section className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 [html[data-theme='light']_&]:bg-offwhite">
+      <section className="bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 [html[data-theme='light']_&]:bg-offwhite">
         <div className="mx-auto w-full max-w-3xl space-y-8">
           {doc.sections.map((sec) => (
             <div key={sec.heading} className="space-y-2.5 border-b border-line pb-7 last:border-b-0">

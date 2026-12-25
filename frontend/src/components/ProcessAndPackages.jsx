@@ -88,15 +88,15 @@ export default function ProcessAndPackages({ onRequestQuote }) {
   }
 
   return (
-    <div ref={sectionRef} className="space-y-14 md:space-y-20">
+    <div ref={sectionRef} className="space-y-8 sm:space-y-12 md:space-y-16">
       {/* Header */}
-      <div className="max-w-2xl space-y-3">
-        <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
+      <div className="max-w-2xl space-y-2 sm:space-y-3">
+        <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-accent-text sm:text-[12.5px]">
           Process
         </p>
         <h2
           id="process-heading"
-          className="font-display text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.032em] text-foreground"
+          className="font-display text-[clamp(1.625rem,3.6vw,3.15rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-foreground"
         >
           From idea to launch.
         </h2>
@@ -154,8 +154,8 @@ export default function ProcessAndPackages({ onRequestQuote }) {
         </div>
       </div>
 
-      {/* MOBILE (< md): Clean Vertical Editorial Timeline */}
-      <div className="relative pl-8 md:hidden">
+      {/* MOBILE (< md): Compact Vertical Editorial Timeline */}
+      <div className="relative pl-7 md:hidden">
         {/* Vertical Connecting Line + Scroll Progress */}
         <div
           className="absolute top-2 bottom-2 left-[5px] w-px bg-line"
@@ -167,7 +167,7 @@ export default function ProcessAndPackages({ onRequestQuote }) {
           />
         </div>
 
-        <ol className="space-y-10">
+        <ol className="space-y-5">
           {STAGES.map((stage, idx) => {
             const stageThreshold = idx / (STAGES.length - 1)
             const reached = progress >= stageThreshold - 0.08
@@ -175,26 +175,27 @@ export default function ProcessAndPackages({ onRequestQuote }) {
               <li key={stage.no} className="relative min-w-0">
                 <span
                   aria-hidden="true"
-                  className={`absolute top-2 -left-[31px] h-2.5 w-2.5 rounded-full border transition-colors duration-300 ${
+                  className={`absolute top-1.5 -left-[27px] h-2.5 w-2.5 rounded-full border transition-colors duration-300 ${
                     reached
                       ? 'border-brand bg-brand'
                       : 'border-line-strong bg-canvas'
                   }`}
                 />
 
-                <span
-                  className={`block font-display text-[2.25rem] font-extrabold leading-none tracking-[-0.04em] tabular-nums ${
-                    reached ? 'text-accent-text' : 'text-foreground/25'
-                  }`}
-                >
-                  {stage.no}
-                </span>
+                <div className="flex items-baseline gap-2.5">
+                  <span
+                    className={`font-display text-[1.4rem] font-extrabold leading-none tracking-[-0.04em] tabular-nums ${
+                      reached ? 'text-accent-text' : 'text-foreground/25'
+                    }`}
+                  >
+                    {stage.no}
+                  </span>
+                  <h3 className="font-display text-[18px] font-bold tracking-[-0.02em] text-foreground">
+                    {stage.title}
+                  </h3>
+                </div>
 
-                <h3 className="mt-3 font-display text-[1.25rem] font-bold tracking-[-0.02em] text-foreground">
-                  {stage.title}
-                </h3>
-
-                <p className="mt-1.5 text-[15px] leading-[1.65] text-secondary">
+                <p className="mt-1 text-[14.5px] leading-[1.58] text-secondary">
                   {stage.description}
                 </p>
               </li>
@@ -204,15 +205,15 @@ export default function ProcessAndPackages({ onRequestQuote }) {
       </div>
 
       {/* Single Clear CTA Footer Strip */}
-      <div className="flex flex-col items-start justify-between gap-5 border-t border-line pt-10 sm:flex-row sm:items-center">
-        <p className="max-w-lg text-[15.5px] leading-relaxed text-secondary">
+      <div className="flex flex-col items-start justify-between gap-3.5 border-t border-line pt-6 sm:flex-row sm:items-center sm:gap-5 sm:pt-10">
+        <p className="max-w-lg text-[14.5px] leading-relaxed text-secondary sm:text-[15.5px]">
           Have a project in mind? Let&apos;s map out the right approach together.
         </p>
 
         <button
           type="button"
           onClick={handleStartProject}
-          className="group inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-[10px] bg-brand px-6 py-3 text-[14.5px] font-semibold text-navy transition-colors duration-200 hover:bg-[#47DEF2] sm:w-auto"
+          className="group inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[10px] bg-brand px-5 py-2.5 text-[14px] font-semibold text-navy transition-colors duration-200 hover:bg-[#47DEF2] sm:min-h-[48px] sm:px-6 sm:py-3 sm:text-[14.5px]"
         >
           <span>Start a Project</span>
           <DiagonalArrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

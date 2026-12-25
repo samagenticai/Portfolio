@@ -213,7 +213,7 @@ export function ServicesPage() {
                 No published services matched &ldquo;{query}&rdquo;.
               </h2>
               <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-secondary">
-                Try a broader keyword like Web, MERN, E-Commerce, AI, Figma, SEO or Maintenance — or send us your custom requirement directly.
+                Try a broader keyword like Web, MERN, E-Commerce, AI, Figma, SEO or Maintenance, or send us your custom requirement directly.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
@@ -509,7 +509,7 @@ export function ServiceDetailPage({ projects = fallbackProjects }) {
       {/* 3 & 4. Business Overview + Problems Solved */}
       <section
         aria-labelledby="service-overview-heading"
-        className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
+        className="bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
       >
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-6 lg:col-span-6">
@@ -579,7 +579,7 @@ export function ServiceDetailPage({ projects = fallbackProjects }) {
       {/* 5 & 6. What's Included + Key Features & Deliverables */}
       <section
         aria-labelledby="service-scope-heading"
-        className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+        className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
       >
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
@@ -626,7 +626,7 @@ export function ServiceDetailPage({ projects = fallbackProjects }) {
       {/* 7 & 8. Tailored Working Process + Relevant Tools & Technologies */}
       <section
         aria-labelledby="service-process-heading"
-        className="border-t border-line bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
+        className="border-t border-line bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
       >
         <div className="mx-auto w-full max-w-7xl space-y-14">
           <div className="max-w-2xl">
@@ -676,7 +676,7 @@ export function ServiceDetailPage({ projects = fallbackProjects }) {
       {relatedProjects.length > 0 && (
         <section
           aria-labelledby="service-work-heading"
-          className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+          className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
         >
           <div className="mx-auto w-full max-w-7xl">
             <div className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -709,7 +709,7 @@ export function ServiceDetailPage({ projects = fallbackProjects }) {
                     <div className="aspect-[16/10] w-full overflow-hidden">
                       <img
                         src={item.coverImage}
-                        alt={`${item.title} — ${item.industry}`}
+                        alt={`${item.title} (${item.industry})`}
                         loading="lazy"
                         width="1280"
                         height="800"
@@ -763,7 +763,7 @@ export function ServiceDetailPage({ projects = fallbackProjects }) {
       {relatedServices.length > 0 && (
         <section
           aria-labelledby="related-services-heading"
-          className="border-t border-line bg-canvas px-5 py-16 sm:px-6 lg:px-8 [html[data-theme='light']_&]:bg-white"
+          className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 [html[data-theme='light']_&]:bg-white"
         >
           <div className="mx-auto w-full max-w-7xl">
             <div className="mb-8 flex items-end justify-between gap-4">
@@ -817,7 +817,7 @@ export function ServiceDetailPage({ projects = fallbackProjects }) {
         sectionId="service-consultation"
         eyebrow="Get a Free Consultation"
         heading={`Plan your ${page.serviceType.toLowerCase()} project.`}
-        description="Share what you want to build or improve. Your selected service is already prefilled — we will review your brief and reply directly."
+        description="Share what you want to build or improve. Your selected service is already prefilled, and we will review your brief and reply directly."
         inquiryPreset={{
           service: page.contactService,
           message: page.consultationNote,

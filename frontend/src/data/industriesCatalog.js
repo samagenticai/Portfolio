@@ -258,7 +258,7 @@ export const industryDetailPages = [
     faqs: [
       {
         q: 'Will an AI assistant give medical or dental advice to patients?',
-        a: 'No. Any healthcare assistant we configure is strictly restricted to administrative details — clinic timings, location, approved service descriptions and booking intake — with immediate escalation to human staff for clinical questions.',
+        a: 'No. Any healthcare assistant we configure is strictly restricted to administrative details (clinic timings, location, approved service descriptions and booking intake), with immediate escalation to human staff for clinical questions.',
       },
       {
         q: 'Can patients request appointments via WhatsApp as well as a website form?',

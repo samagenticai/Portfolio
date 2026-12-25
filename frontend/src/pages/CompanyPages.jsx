@@ -13,7 +13,7 @@ const CORE_VALUES = [
     no: '01',
     title: 'Direct Accountability',
     detail:
-      'You speak directly with the person writing your code and shaping your strategy — no hidden handoffs or bloated middle layers.',
+      'You speak directly with the person writing your code and shaping your strategy, with no hidden handoffs or bloated middle layers.',
   },
   {
     no: '02',
@@ -144,9 +144,9 @@ export function AboutPage({ onRequestQuote }) {
   return (
     <>
       <SEO
-        title="About Syed Ahmad — Founder-Led Digital Agency in Multan"
+        title="About Syed Ahmad | Founder-Led Digital Agency in Multan"
         path="/about"
-        description="Meet Syed Ahmad Digital — a founder-led digital agency based in Multan, Pakistan delivering websites, custom software, design, SEO and AI automation. Founded by Syed Ahmad Mohayyudin."
+        description="Meet Syed Ahmad Digital, a founder-led digital agency based in Multan, Pakistan delivering websites, custom software, design, SEO and AI automation. Founded by Syed Ahmad Mohayyudin."
         jsonLd={schemas}
       />
 
@@ -157,7 +157,7 @@ export function AboutPage({ onRequestQuote }) {
         ]}
         eyebrow="About Syed Ahmad Digital"
         title="Meet Syed Ahmad Digital."
-        description="A founder-led digital agency based in Multan, Pakistan — helping businesses build credible websites, custom software, cohesive brand visuals and practical AI workflows."
+        description="A founder-led digital agency based in Multan, Pakistan, helping businesses build credible websites, custom software, cohesive brand visuals and practical AI workflows."
         actions={
           <>
             <Link
@@ -179,17 +179,19 @@ export function AboutPage({ onRequestQuote }) {
       {/* Agency Introduction & Founder Story */}
       <section
         aria-labelledby="founder-story-heading"
-        className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
+        className="bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
       >
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <figure className="mx-auto max-w-[400px] lg:max-w-none">
+            <figure className="mx-auto max-w-[260px] sm:max-w-[360px] lg:max-w-none">
               <div className="overflow-hidden rounded-[16px] bg-surface">
                 <img
                   src={brand.photo || '/founder.webp'}
-                  alt="Syed Ahmad Mohayyudin — Founder & Lead Developer at Syed Ahmad Digital"
+                  alt="Syed Ahmad Mohayyudin, Founder & Lead Developer at Syed Ahmad Digital"
                   width="720"
                   height="900"
+                  decoding="async"
+                  fetchPriority="high"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
@@ -222,10 +224,10 @@ export function AboutPage({ onRequestQuote }) {
                 Built on direct engineering and practical business thinking.
               </h2>
               <p className="text-[15.5px] leading-[1.72] text-secondary">
-                Syed Ahmad Digital was founded in Multan, Pakistan with a straightforward conviction: growing businesses deserve the same clean engineering, thoughtful design and technical reliability as international brands — without agency bloat, confusing jargon or disconnected freelancers.
+                Syed Ahmad Digital was founded in Multan, Pakistan with a straightforward conviction: growing businesses deserve the same clean engineering, thoughtful design and technical reliability as international brands, without agency bloat, confusing jargon or disconnected freelancers.
               </p>
               <p className="text-[15.5px] leading-[1.72] text-secondary">
-                As Founder &amp; Lead Developer, Syed Ahmad Mohayyudin works directly with founders, clinic owners, hospitality teams and startups across Pakistan and internationally — uniting full-stack MERN development, editorial UI/UX design, search foundations and practical AI workflow automation under one accountable roof.
+                As Founder &amp; Lead Developer, Syed Ahmad Mohayyudin works directly with founders, clinic owners, hospitality teams and startups across Pakistan and internationally, uniting full-stack MERN development, editorial UI/UX design, search foundations and practical AI workflow automation under one accountable roof.
               </p>
             </div>
 
@@ -263,7 +265,7 @@ export function AboutPage({ onRequestQuote }) {
                   Our Mission
                 </p>
                 <p className="text-[15px] leading-[1.68] text-foreground">
-                  Make clean web engineering, thoughtful design and practical AI automation accessible to ambitious businesses — delivered with direct communication and transparent scope.
+                  Make clean web engineering, thoughtful design and practical AI automation accessible to ambitious businesses, delivered with direct communication and transparent scope.
                 </p>
               </div>
               <div className="space-y-2.5 border-t border-line pt-5">
@@ -282,7 +284,7 @@ export function AboutPage({ onRequestQuote }) {
       {/* Our Approach & Core Values */}
       <section
         aria-labelledby="values-heading"
-        className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+        className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
       >
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-5">
@@ -323,7 +325,7 @@ export function AboutPage({ onRequestQuote }) {
       {/* Three Capability Pillars: Development, Design & Marketing, AI & Automation */}
       <section
         aria-labelledby="capabilities-heading"
-        className="border-t border-line bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
+        className="border-t border-line bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
       >
         <div className="mx-auto w-full max-w-7xl space-y-12">
           <div className="max-w-2xl space-y-3">
@@ -388,7 +390,7 @@ export function AboutPage({ onRequestQuote }) {
       {/* Working Process */}
       <section
         aria-labelledby="process-heading"
-        className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+        className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
       >
         <div className="mx-auto w-full max-w-7xl">
           <ProcessAndPackages onRequestQuote={onRequestQuote} />
@@ -455,13 +457,13 @@ export function TeamPage() {
         ]}
         eyebrow="Our Team"
         title="The people behind our work."
-        description="We believe in complete transparency about who builds your project — founder-led technical ownership paired with vetted project-based specialists whenever a scope requires them."
+        description="We believe in complete transparency about who builds your project: founder-led technical ownership paired with vetted project-based specialists whenever a scope requires them."
       />
 
       {/* Verified Published Team Cards */}
       <section
         aria-labelledby="team-profiles-heading"
-        className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
+        className="bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
       >
         <div className="mx-auto w-full max-w-7xl">
           <h2 id="team-profiles-heading" className="sr-only">
@@ -469,55 +471,55 @@ export function TeamPage() {
           </h2>
 
           {isFounderOnly && founder ? (
-            <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-              {/* Verified Founder Team Card */}
-              <div className="mx-auto w-full max-w-[420px] md:max-w-none lg:col-span-5">
+            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+              {/* Left: Editorial Founder Portrait & Profile (Zero Box/Overlay Chrome) */}
+              <div className="mx-auto w-full max-w-[420px] lg:col-span-5 lg:max-w-none">
                 <TeamMemberCard member={founder} />
               </div>
 
-              {/* Transparent Project-Based Collaboration Companion Card */}
-              <div className="flex flex-col justify-between rounded-[16px] border border-line bg-canvas p-6 sm:p-8 lg:col-span-7 lg:p-10 [html[data-theme='light']_&]:bg-white">
-                <div className="space-y-5">
+              {/* Right: Open Editorial Explanation of Project-Based Collaboration */}
+              <div className="min-w-0 space-y-8 lg:col-span-7 lg:pt-2">
+                <div className="space-y-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
                     Founder-Led Studio Model
                   </p>
-                  <h3 className="font-display text-[clamp(1.5rem,2.4vw,2.1rem)] font-extrabold leading-[1.14] tracking-[-0.025em] text-foreground">
+                  <h3 className="font-display text-[clamp(1.65rem,2.7vw,2.35rem)] font-extrabold leading-[1.12] tracking-[-0.028em] text-foreground">
                     Direct technical ownership, backed by vetted project specialists.
                   </h3>
-                  <p className="text-[15px] leading-[1.7] text-secondary">
-                    We only publish real, verified team members here. Every web, software and AI automation build is led directly by Syed Ahmad Mohayyudin from Multan, Pakistan — and when a project needs dedicated graphic design or marketing execution, trusted specialists join per scope with clear transparency upfront.
+                  <p className="max-w-2xl text-[15.5px] leading-[1.72] text-secondary">
+                    We only publish real, verified team members here. Every web, software and AI automation build is led directly by Syed Ahmad Mohayyudin from Multan, Pakistan. When a project needs dedicated graphic design or marketing execution, trusted specialists join per scope with clear transparency upfront.
                   </p>
-
-                  <ol className="divide-y divide-line border-y border-line pt-1">
-                    {collaborationSteps.map((step) => (
-                      <li key={step.no} className="flex items-baseline gap-4 py-4">
-                        <span className="text-xs font-semibold tabular-nums text-accent-text">
-                          {step.no}
-                        </span>
-                        <div className="min-w-0">
-                          <h4 className="font-display text-[16px] font-bold text-foreground">
-                            {step.title}
-                          </h4>
-                          <p className="mt-1 text-[14px] leading-[1.6] text-secondary">
-                            {step.detail}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <ol className="divide-y divide-line border-y border-line">
+                  {collaborationSteps.map((step) => (
+                    <li key={step.no} className="flex items-baseline gap-5 py-5">
+                      <span className="text-xs font-semibold tabular-nums text-accent-text">
+                        {step.no}
+                      </span>
+                      <div className="min-w-0">
+                        <h4 className="font-display text-[17px] font-bold tracking-[-0.015em] text-foreground">
+                          {step.title}
+                        </h4>
+                        <p className="mt-1.5 text-[14.5px] leading-[1.65] text-secondary">
+                          {step.detail}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="flex flex-wrap items-center gap-4 pt-1">
                   <Link
                     to="/contact"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2]"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[10px] bg-brand px-6 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2]"
                   >
                     <span>Start a Conversation</span>
                     <DiagonalArrow className="h-3.5 w-3.5" />
                   </Link>
                   <Link
                     to="/about"
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-[10px] border border-line-strong px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-surface"
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-[10px] border border-line-strong px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-surface"
                   >
                     More About the Agency →
                   </Link>
@@ -525,7 +527,7 @@ export function TeamPage() {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
               {publishedTeamMembers.map((member) => (
                 <TeamMemberCard key={member.id} member={member} />
               ))}
@@ -537,7 +539,7 @@ export function TeamPage() {
       {!isFounderOnly && (
         <section
           aria-labelledby="collaboration-heading"
-          className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+          className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
         >
           <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="space-y-4 lg:col-span-5">
@@ -551,7 +553,7 @@ export function TeamPage() {
                 How project-based collaboration works.
               </h2>
               <p className="text-[15.5px] leading-[1.7] text-secondary">
-                We operate transparently as a founder-led agency based in Multan, Pakistan — pairing core engineering with project specialists when deliverables benefit from them.
+                We operate transparently as a founder-led agency based in Multan, Pakistan, pairing core engineering with project specialists when deliverables benefit from them.
               </p>
             </div>
 
@@ -579,7 +581,7 @@ export function TeamPage() {
       <CtaSection
         eyebrow="Work Directly With Us"
         heading="Have a project you want to plan directly with the founder?"
-        description="Send your brief or message us on WhatsApp — we will respond clearly with scope and next steps."
+        description="Send your brief or message us on WhatsApp, and we will respond clearly with scope and next steps."
       />
     </>
   )

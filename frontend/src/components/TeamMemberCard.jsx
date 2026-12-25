@@ -17,21 +17,22 @@ function DiagonalArrow({ className = 'h-3.5 w-3.5' }) {
 
 export default function TeamMemberCard({ member }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-line bg-surface transition-colors duration-200 hover:border-line-strong [html[data-theme='light']_&]:bg-white">
+    <article className="group flex h-full flex-col">
       {/* Unobstructed Editorial Portrait */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-canvas-subtle">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-surface">
         <img
           src={member.photo}
-          alt={member.photoAlt || `${member.fullName} — ${member.designation}`}
+          alt={member.photoAlt || `${member.fullName}, ${member.designation}`}
           loading="lazy"
+          decoding="async"
           width="720"
           height="900"
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
         />
       </div>
 
-      {/* Card Content */}
-      <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+      {/* Clean Editorial Typography (No Boxy Card Chrome) */}
+      <div className="mt-5 flex flex-1 flex-col justify-between gap-5">
         <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-accent-text">
@@ -46,7 +47,7 @@ export default function TeamMemberCard({ member }) {
             {member.fullName}
           </h3>
 
-          <p className="text-[14.5px] leading-[1.65] text-secondary">{member.bio}</p>
+          <p className="text-[14.5px] leading-[1.68] text-secondary">{member.bio}</p>
 
           {member.expertise?.length > 0 && (
             <div className="border-t border-line pt-4">

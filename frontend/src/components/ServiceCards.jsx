@@ -187,8 +187,8 @@ export default function ServiceCards({ services = [], onRequestQuote, showViewAl
   }
 
   return (
-    <div className="space-y-10">
-      {/* DESKTOP (lg+): Compact Editorial Split — Interactive List Left, Dynamic Preview Right */}
+    <div className="space-y-6 sm:space-y-10">
+      {/* DESKTOP (lg+): Compact Editorial Split (Interactive List Left, Dynamic Preview Right) */}
       <div className="hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-10 xl:gap-14">
         <div className="lg:col-span-7">
           <div className="divide-y divide-line border-y border-line">
@@ -303,9 +303,9 @@ export default function ServiceCards({ services = [], onRequestQuote, showViewAl
                 type="button"
                 onClick={() => setActiveIdx(isOpen ? -1 : idx)}
                 aria-expanded={isOpen}
-                className="flex min-h-[56px] w-full items-center justify-between gap-4 py-3.5 text-left"
+                className="flex min-h-[60px] w-full items-center justify-between gap-3 py-3 text-left"
               >
-                <div className="flex min-w-0 items-baseline gap-3">
+                <div className="flex min-w-0 items-baseline gap-2.5">
                   <span
                     className={`text-xs font-semibold tabular-nums ${isOpen ? 'text-accent-text' : 'text-secondary'
                       }`}
@@ -313,7 +313,7 @@ export default function ServiceCards({ services = [], onRequestQuote, showViewAl
                     {svc.code}
                   </span>
                   <h3
-                    className={`font-display text-[18px] font-bold leading-snug tracking-[-0.02em] sm:text-[20px] ${isOpen ? 'text-foreground' : 'text-secondary'
+                    className={`font-display text-[17.5px] font-bold leading-snug tracking-[-0.02em] sm:text-[20px] ${isOpen ? 'text-foreground' : 'text-secondary'
                       }`}
                   >
                     {svc.title}
@@ -329,18 +329,18 @@ export default function ServiceCards({ services = [], onRequestQuote, showViewAl
               </button>
 
               {isOpen && (
-                <div className="hero-fade space-y-4 pb-5 pt-1">
+                <div className="hero-fade space-y-3 pb-4 pt-1">
                   <ServiceVisual svc={svc} compact />
 
-                  <p className="text-[14.5px] leading-[1.6] text-secondary">
+                  <p className="text-[14.5px] leading-[1.58] text-secondary">
                     {svc.description}
                   </p>
 
-                  <ul className="space-y-2">
+                  <ul className="space-y-1.5">
                     {svc.items.slice(0, 4).map((deliverable) => (
                       <li
                         key={deliverable}
-                        className="flex items-start gap-2.5 text-[13.5px] leading-snug text-foreground"
+                        className="flex items-start gap-2 text-[13.5px] leading-snug text-foreground"
                       >
                         <span
                           className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
@@ -351,11 +351,11 @@ export default function ServiceCards({ services = [], onRequestQuote, showViewAl
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
                     <button
                       type="button"
                       onClick={() => handleDiscuss(svc)}
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-sm font-semibold text-navy transition-colors hover:bg-[#47DEF2] sm:flex-none"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-brand px-4 text-[13.5px] font-semibold text-navy transition-colors hover:bg-[#47DEF2] sm:flex-none sm:px-5 sm:text-sm"
                     >
                       <span>Discuss Your Project</span>
                       <ArrowIcon type="diag" className="h-3.5 w-3.5" />
@@ -363,7 +363,7 @@ export default function ServiceCards({ services = [], onRequestQuote, showViewAl
                     {svc.slug && (
                       <Link
                         to={`/services/${svc.slug}`}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] border border-line-strong px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border border-line-strong px-4 text-[13.5px] font-medium text-foreground transition-colors hover:border-foreground sm:text-sm"
                       >
                         <span>Details</span>
                         <ArrowIcon type="right" className="h-3.5 w-3.5" />
@@ -379,13 +379,13 @@ export default function ServiceCards({ services = [], onRequestQuote, showViewAl
 
       {/* Clear View All Services CTA */}
       {showViewAll && (
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
-          <p className="text-[14.5px] text-secondary">
+        <div className="flex flex-col items-start justify-between gap-3.5 border-t border-line pt-6 sm:flex-row sm:items-center sm:gap-4 sm:pt-8">
+          <p className="text-[14px] leading-[1.55] text-secondary sm:text-[14.5px]">
             Explore our complete 9-category directory across web, software, AI automation, design and support.
           </p>
           <Link
             to="/services"
-            className="group inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-[10px] border border-line-strong px-5 py-2.5 text-[14px] font-semibold text-foreground transition-colors duration-200 hover:border-foreground hover:bg-surface"
+            className="group inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[10px] border border-line-strong px-5 py-2.5 text-[14px] font-semibold text-foreground transition-colors duration-200 hover:border-foreground hover:bg-surface sm:min-h-[46px]"
           >
             <span>View All Services</span>
             <ArrowIcon

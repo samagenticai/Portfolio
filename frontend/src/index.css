@@ -70,15 +70,11 @@ html {
   color-scheme: dark;
   font-size: 16px;
   width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 
 body {
   margin: 0;
   width: 100%;
-  max-width: 100%;
   background: var(--theme-canvas);
   color: var(--theme-foreground);
   font-family: var(--font-sans);
@@ -86,15 +82,11 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  overflow-x: clip;
   overscroll-behavior-x: none;
 }
 
 #root {
   width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
 }
 
 h1,

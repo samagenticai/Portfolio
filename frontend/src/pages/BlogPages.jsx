@@ -21,10 +21,10 @@ export function BlogPage() {
         ]}
         eyebrow="Insights"
         title="Practical notes on web, AI & growth."
-        description="Straightforward articles written from real client work — covering web performance, workflow automation and local search."
+        description="Straightforward articles written from real client work, covering web performance, workflow automation and local search."
       />
 
-      <section className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite">
+      <section className="bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite">
         <div className="mx-auto w-full max-w-7xl">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
             {blogPosts.map((post) => (
@@ -104,7 +104,7 @@ export function BlogPostPage() {
         description={post.excerpt}
       />
 
-      <article className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 [html[data-theme='light']_&]:bg-offwhite">
+      <article className="bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 [html[data-theme='light']_&]:bg-offwhite">
         <div className="mx-auto w-full max-w-3xl space-y-10">
           {post.coverImage && (
             <div className="overflow-hidden rounded-[16px] bg-navy">

@@ -124,7 +124,7 @@ export function IndustriesPage() {
               </h2>
             </div>
             <p className="max-w-md text-[13.5px] leading-relaxed text-secondary">
-              The directory below outlines sectors we can serve based on our confirmed technical capabilities — not a claim of past clients in every category.
+              The directory below outlines sectors we can serve based on our confirmed technical capabilities, not a claim of past clients in every category.
             </p>
           </div>
 
@@ -176,7 +176,7 @@ export function IndustriesPage() {
       {/* Complete 24-Industry Searchable Directory */}
       <section
         aria-labelledby="industry-directory-heading"
-        className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+        className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
       >
         <div className="mx-auto w-full max-w-7xl space-y-10">
           <div className="space-y-5 border-b border-line pb-8">
@@ -332,7 +332,7 @@ export function IndustriesPage() {
                               inquiryPreset: {
                                 businessType: item.name,
                                 service: item.recommendedService,
-                                message: `Industry: ${item.name} — Interested in tailored digital solutions.`,
+                                message: `Industry: ${item.name}. Interested in tailored digital solutions.`,
                               },
                             }}
                             className="inline-flex items-center gap-1 text-accent-text transition-colors hover:text-foreground"
@@ -350,7 +350,7 @@ export function IndustriesPage() {
           )}
 
           <p className="border-t border-line pt-6 text-[13px] leading-relaxed text-secondary">
-            Honest note: Listing an industry indicates our confirmed technical ability to scope websites, custom software, design, SEO or AI automation for that sector — it does not imply prior client engagements in every listed industry.
+            Honest note: Listing an industry indicates our confirmed technical ability to scope websites, custom software, design, SEO or AI automation for that sector. It does not imply prior client engagements in every listed industry.
           </p>
         </div>
       </section>
@@ -449,7 +449,7 @@ export function IndustryDetailPage({ projects = fallbackProjects }) {
       {/* Industry Visual + Common Business Challenges */}
       <section
         aria-labelledby="ind-challenges-heading"
-        className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
+        className="bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
       >
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-4 lg:col-span-5">
@@ -462,7 +462,7 @@ export function IndustryDetailPage({ projects = fallbackProjects }) {
                 className="aspect-[16/10] w-full object-cover object-center"
               />
             </div>
-            <p className="text-xs text-secondary">{ind.title} — tailored web, software &amp; automation blueprint</p>
+            <p className="text-xs text-secondary">{ind.title}: tailored web, software &amp; automation blueprint</p>
           </div>
 
           <div className="lg:col-span-7">
@@ -498,7 +498,7 @@ export function IndustryDetailPage({ projects = fallbackProjects }) {
       {/* Website Features + Recommended Software Solutions */}
       <section
         aria-labelledby="ind-build-heading"
-        className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+        className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
       >
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
@@ -545,7 +545,7 @@ export function IndustryDetailPage({ projects = fallbackProjects }) {
       {/* AI Automation Opportunities + Marketing Solutions */}
       <section
         aria-labelledby="ind-growth-heading"
-        className="border-t border-line bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
+        className="border-t border-line bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite"
       >
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-5 lg:col-span-6">
@@ -612,7 +612,7 @@ export function IndustryDetailPage({ projects = fallbackProjects }) {
       {/* Clearly Labeled Concept Blueprint + Related Verified Engineering Proof */}
       <section
         aria-labelledby="ind-proof-heading"
-        className="border-t border-line bg-canvas px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
+        className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-white"
       >
         <div className="mx-auto w-full max-w-7xl space-y-10">
           <div className="max-w-2xl">
@@ -725,7 +725,7 @@ export function IndustryDetailPage({ projects = fallbackProjects }) {
         inquiryPreset={{
           businessType: ind.businessPreset,
           service: ind.contactService,
-          message: `Industry: ${ind.title} — Interested in tailored website, software or automation solutions.`,
+          message: `Industry: ${ind.title}. Interested in tailored website, software or automation solutions.`,
         }}
       />
     </>

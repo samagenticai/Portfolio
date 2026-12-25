@@ -19,21 +19,21 @@ export default function FaqAccordion({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`cv-auto relative overflow-x-clip border-t border-line px-5 py-20 sm:px-6 sm:py-24 md:py-28 lg:px-8 lg:py-32 ${surfaceClass}`}
+      className={`cv-auto relative border-t border-line px-4 py-12 sm:px-6 sm:py-20 md:py-24 lg:px-8 lg:py-28 ${surfaceClass}`}
     >
       <div className="mx-auto w-full max-w-7xl">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-5">
-            <p className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-accent-text">
+        <div className="grid grid-cols-1 items-start gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-2 sm:space-y-3.5 lg:sticky lg:top-28 lg:col-span-5">
+            <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-accent-text sm:text-[12.5px]">
               {eyebrow}
             </p>
             <h2
               id={`${id}-heading`}
-              className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-extrabold leading-[1.08] tracking-[-0.032em] text-foreground"
+              className="font-display text-[clamp(1.625rem,3.6vw,3.15rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-foreground"
             >
               {heading}
             </h2>
-            <p className="max-w-sm text-[clamp(1rem,1.2vw,1.1rem)] leading-[1.65] text-secondary">
+            <p className="max-w-sm text-[15px] leading-[1.6] text-secondary sm:text-[clamp(1rem,1.2vw,1.1rem)] sm:leading-[1.65]">
               {description}
             </p>
           </div>
@@ -50,10 +50,10 @@ export default function FaqAccordion({
                       onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      className="group flex w-full items-center justify-between gap-6 py-5 text-left sm:py-6"
+                      className="group flex min-h-[54px] w-full items-center justify-between gap-4 py-3.5 text-left sm:gap-6 sm:py-5"
                     >
                       <span
-                        className={`font-display text-[17px] font-bold leading-snug tracking-[-0.015em] transition-colors duration-200 sm:text-[19px] ${
+                        className={`font-display text-[15.5px] font-bold leading-snug tracking-[-0.015em] transition-colors duration-200 sm:text-[19px] ${
                           isOpen
                             ? 'text-foreground'
                             : 'text-foreground/90 group-hover:text-accent-text'

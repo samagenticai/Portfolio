@@ -48,15 +48,15 @@ export default function IndustriesShowcase({
     onRequestQuote?.({
       businessType: ind.businessPreset,
       service: ind.servicePreset || 'Website & Software Development',
-      message: `Industry: ${ind.title} — Looking to build or upgrade our digital presence. Please share tailored solutions.`,
+      message: `Industry: ${ind.title}. Looking to build or upgrade our digital presence. Please share tailored solutions.`,
     })
     setSelected(null)
   }
 
   return (
-    <div className="space-y-10">
-      {/* Two-Column Image-Led Editorial Grid on Desktop, Compact Single Column on Mobile */}
-      <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:gap-8">
+    <div className="space-y-6 sm:space-y-10">
+      {/* Two-Column Image-Led Editorial Grid on Desktop, Compact 200-235px Cards on Mobile */}
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-2 lg:gap-8">
         {industries.map((ind) => {
           const cardContent = (
             <>
@@ -72,24 +72,24 @@ export default function IndustriesShowcase({
 
               {/* Restrained bottom scrim strictly for text legibility */}
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080F1C]/92 via-[#080F1C]/42 to-transparent transition-opacity duration-300 group-hover:from-[#080F1C]/96"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080F1C]/92 via-[#080F1C]/48 to-transparent transition-opacity duration-300 group-hover:from-[#080F1C]/96"
                 aria-hidden="true"
               />
 
-              <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-5 sm:p-7">
+              <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-4 sm:p-6 md:p-7">
                 <span className="text-[11px] font-semibold tabular-nums tracking-[0.14em] text-[#22D3EE]">
                   {ind.code}
                 </span>
 
-                <h3 className="mt-1 font-display text-[clamp(1.25rem,2.1vw,1.7rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[#FFFFFF]">
+                <h3 className="mt-0.5 font-display text-[19px] font-bold leading-[1.15] tracking-[-0.025em] text-[#FFFFFF] sm:mt-1 sm:text-[clamp(1.25rem,2.1vw,1.7rem)]">
                   {ind.title}
                 </h3>
 
-                <p className="mt-1.5 max-w-md text-[13.5px] leading-[1.52] text-[#D0D5DD] sm:text-[14.5px]">
+                <p className="mt-1 line-clamp-2 max-w-md text-[13.5px] leading-[1.48] text-[#D0D5DD] sm:mt-1.5 sm:text-[14.5px] sm:leading-[1.52]">
                   {ind.subtitle}
                 </p>
 
-                <span className="mt-3.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#FFFFFF] transition-colors duration-200 group-hover:text-[#22D3EE] sm:text-[13.5px]">
+                <span className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#FFFFFF] transition-colors duration-200 group-hover:text-[#22D3EE] sm:mt-3.5 sm:text-[13.5px]">
                   <span>{ind.hasDetailPage ? 'Explore Industry Guide' : 'Explore Solutions'}</span>
                   <DiagonalArrow className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -103,7 +103,7 @@ export default function IndustriesShowcase({
                 <Link
                   to={`/industries/${ind.slug}`}
                   aria-label={`Explore ${ind.title} solutions`}
-                  className="relative block aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-navy text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                  className="relative block h-[210px] w-full overflow-hidden rounded-[14px] bg-navy text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:h-[235px] sm:rounded-[16px] md:h-auto md:aspect-[16/10]"
                 >
                   {cardContent}
                 </Link>
@@ -112,7 +112,7 @@ export default function IndustriesShowcase({
                   type="button"
                   onClick={() => setSelected(ind)}
                   aria-label={`Explore solutions for ${ind.title}`}
-                  className="relative block aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-navy text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                  className="relative block h-[210px] w-full overflow-hidden rounded-[14px] bg-navy text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:h-[235px] sm:rounded-[16px] md:h-auto md:aspect-[16/10]"
                 >
                   {cardContent}
                 </button>

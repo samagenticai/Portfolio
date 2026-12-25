@@ -112,7 +112,7 @@ export const services = [
     description:
       'High-performing websites, full-stack MERN applications, dashboards and tailored business software built for speed and scale.',
     overview:
-      'We engineer fast, responsive websites and custom full-stack web applications using React, Next.js, Node.js, Express and MongoDB — tailored around how your customers inquire and how your team operates.',
+      'We engineer fast, responsive websites and custom full-stack web applications using React, Next.js, Node.js, Express and MongoDB, tailored around how your customers inquire and how your team operates.',
     previewImage: '/portfolio/grit-digital.webp',
     previewType: 'image',
     items: [
@@ -356,7 +356,7 @@ export const projects = [
     brandingNote:
       "This production storefront operates under the UMI'Z WORLD brand identity on the lailashamsi.com domain.",
     goal:
-      "Build a refined, fast MERN stack e-commerce storefront for Pakistani Eastern wear — showcasing unstitched suits, festive pret and couture collections with smooth browsing on desktop and mobile.",
+      "Build a refined, fast MERN stack e-commerce storefront for Pakistani Eastern wear, showcasing unstitched suits, festive pret and couture collections with smooth browsing on desktop and mobile.",
     challenge:
       'Fashion shoppers in Pakistan browse primarily on mobile and expect clear fabric photography, straightforward category filtering and frictionless Cash-on-Delivery and WhatsApp support.',
     solution:
@@ -445,7 +445,7 @@ export const projects = [
     servicePreset: 'Website Development',
     businessPreset: 'Agency / Service Business',
     live: null,
-    liveStatusNote: 'External URL currently unavailable — live link hidden until an active domain is confirmed.',
+    liveStatusNote: 'External URL currently unavailable. Live link hidden until an active domain is confirmed.',
   },
   {
     _id: 'pulse-social',
@@ -505,7 +505,7 @@ export const projects = [
   },
 ]
 
-// Concept Explorations (Internal concept work — clearly separated from Client Work & Internal Products)
+// Concept Explorations (Internal concept work, clearly separated from Client Work & Internal Products)
 export const studioShowcaseItems = [
   {
     _id: 'concept-design-gallery',

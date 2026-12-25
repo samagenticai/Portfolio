@@ -30,7 +30,7 @@ export const blogPosts = [
     readTime: '5 min read',
     title: 'Practical AI & Workflow Automation Without Overcomplicating Your Operations',
     excerpt:
-      'Automation works best when it solves repetitive daily bottlenecks — lead routing, instant WhatsApp follow-ups and structured inquiry tracking.',
+      'Automation works best when it solves repetitive daily bottlenecks such as lead routing, instant WhatsApp follow-ups and structured inquiry tracking.',
     coverImage: '/portfolio/grit-digital.webp',
     sections: [
       {
@@ -63,7 +63,7 @@ export const blogPosts = [
       },
       {
         heading: 'Give every core service its own clear page',
-        body: 'Instead of crowding everything onto a single generic page, dedicated service and industry pages allow visitors — and search engines — to understand exactly what you deliver.',
+        body: 'Instead of crowding everything onto a single generic page, dedicated service and industry pages allow both visitors and search engines to understand exactly what you deliver.',
       },
       {
         heading: 'Write for real people first',

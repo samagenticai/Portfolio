@@ -96,7 +96,7 @@ export const serviceDetailPages = [
     eyebrow: 'Full Stack Engineering',
     h1: 'Full-stack web applications engineered for everyday reliability.',
     heroDescription:
-      'We build complete frontend and backend web applications with React, Node.js and MongoDB — uniting fast interfaces, secure APIs and clean databases under one codebase.',
+      'We build complete frontend and backend web applications with React, Node.js and MongoDB, uniting fast interfaces, secure APIs and clean databases under one codebase.',
     overview:
       'When your business needs user accounts, dynamic feeds, structured databases or custom business logic, a static website is no longer enough. We architect full-stack MERN and modern JavaScript web applications where the user interface, REST APIs and data layer work together cleanly and predictably.',
     previewImage: '/portfolio/pulse-social.webp',
@@ -178,7 +178,7 @@ export const serviceDetailPages = [
     heroDescription:
       'Replace tangled spreadsheets and rigid tools with custom web software, client portals, booking systems and operational dashboards built specifically for your team.',
     overview:
-      'Growing teams reach a point where scattered spreadsheets, chat messages and disconnected apps slow down daily work. We design and engineer browser-based custom software — from internal CRMs and inventory trackers to booking platforms and client portals — so every team member works from one reliable source of truth.',
+      'Growing teams reach a point where scattered spreadsheets, chat messages and disconnected apps slow down daily work. We design and engineer browser-based custom software, from internal CRMs and inventory trackers to booking platforms and client portals, so every team member works from one reliable source of truth.',
     previewImage: '/portfolio/pulse-social.webp',
     previewAlt: 'Custom full-stack web application interface engineered by Syed Ahmad Digital',
     previewType: 'image',
@@ -258,7 +258,7 @@ export const serviceDetailPages = [
     heroDescription:
       'We build fast, refined custom e-commerce storefronts with clear product discovery, clean collection architecture and frictionless ordering on phones and desktops.',
     overview:
-      'Online shoppers make buying decisions in seconds — especially on mobile connections. We build custom MERN and React e-commerce storefronts that put your product photography front and center, keep browsing intuitive across categories and variants, and give your team clean control over catalogs and orders.',
+      'Online shoppers make buying decisions in seconds, especially on mobile connections. We build custom MERN and React e-commerce storefronts that put your product photography front and center, keep browsing intuitive across categories and variants, and give your team clean control over catalogs and orders.',
     previewImage: '/portfolio/laila-shamsi-desktop.webp',
     previewAlt: "UMI'Z WORLD custom MERN e-commerce storefront developed by Syed Ahmad Digital",
     previewType: 'image',
@@ -332,11 +332,11 @@ export const serviceDetailPages = [
     contactService: 'AI & Business Automation',
     seoTitle: 'AI Chatbot & Assistant Development',
     seoDescription:
-      'Grounded AI chatbots and customer inquiry assistants integrated into your website and WhatsApp — answering real questions accurately and capturing leads.',
+      'Grounded AI chatbots and customer inquiry assistants integrated into your website and WhatsApp, answering real questions accurately and capturing leads.',
     eyebrow: 'AI & Automation',
     h1: 'Grounded AI chatbots that answer accurately and capture leads.',
     heroDescription:
-      'Give website visitors and WhatsApp inquiries helpful, accurate responses around the clock — trained strictly on your approved services, policies and FAQs with clean human handoff.',
+      'Give website visitors and WhatsApp inquiries helpful, accurate responses around the clock, trained strictly on your approved services, policies and FAQs with clean human handoff.',
     overview:
       'Visitors often ask straightforward questions about services, timings, locations or booking steps outside office hours. A well-engineered AI assistant answers those questions reliably using only your approved knowledge base, collects structured lead details and hands complex requests straight to your team.',
     previewImage: null,
@@ -465,7 +465,7 @@ export const serviceDetailPages = [
     faqs: [
       {
         q: 'Do we need to replace our existing CRM or spreadsheets to use n8n?',
-        a: 'No. The strength of n8n is connecting the tools your business already uses — web forms, Gmail, Google Sheets, Notion, CRMs and custom APIs.',
+        a: 'No. The strength of n8n is connecting the tools your business already uses, including web forms, Gmail, Google Sheets, Notion, CRMs and custom APIs.',
       },
       {
         q: 'Can n8n workflows include AI steps like summarizing inquiries?',
@@ -496,9 +496,9 @@ export const serviceDetailPages = [
     eyebrow: 'AI & Automation',
     h1: 'Practical AI automation built for everyday business operations.',
     heroDescription:
-      'We combine full-stack engineering with targeted AI workflows — automating inquiry routing, appointment follow-ups, document intake and repetitive admin tasks without unnecessary complexity.',
+      'We combine full-stack engineering with targeted AI workflows, automating inquiry routing, appointment follow-ups, document intake and repetitive admin tasks without unnecessary complexity.',
     overview:
-      'AI delivers real value when applied to concrete bottlenecks rather than hype. We identify where your team loses time on manual coordination — such as WhatsApp inquiries, clinic bookings, lead qualification or document summaries — and build clean, dependable systems around your real workflow.',
+      'AI delivers real value when applied to concrete bottlenecks rather than hype. We identify where your team loses time on manual coordination (such as WhatsApp inquiries, clinic bookings, lead qualification or document summaries) and build clean, dependable systems around your real workflow.',
     previewImage: null,
     previewAlt: 'Business automation system architecture connecting inquiries, AI routing and CRM',
     previewType: 'automation',
@@ -536,7 +536,7 @@ export const serviceDetailPages = [
     ],
     process: [
       { step: '01', title: 'Bottleneck Review', detail: 'We identify repetitive tasks where automation produces clear daily relief.' },
-      { step: '02', title: 'System Design', detail: 'We choose the simplest reliable stack — deterministic rules first, AI where it adds clarity.' },
+      { step: '02', title: 'System Design', detail: 'We choose the simplest reliable stack: deterministic rules first, AI where it adds clarity.' },
       { step: '03', title: 'Build & Connect', detail: 'We implement integrations, test edge cases and add safe human fallbacks.' },
       { step: '04', title: 'Launch & Refine', detail: 'Live rollout with monitoring and adjustments based on real team usage.' },
     ],
@@ -576,7 +576,7 @@ export const serviceDetailPages = [
     eyebrow: 'UI/UX Design',
     h1: 'Interfaces designed for clarity, speed and human readability.',
     heroDescription:
-      'We craft clean website layouts, web application dashboards and mobile interfaces in Figma — prioritizing strong hierarchy, effortless navigation and developer-ready consistency.',
+      'We craft clean website layouts, web application dashboards and mobile interfaces in Figma, prioritizing strong hierarchy, effortless navigation and developer-ready consistency.',
     overview:
       'Good design is not decoration; it is how clearly a visitor understands what you do and how confidently they move from first impression to action. We design responsive editorial interfaces and reusable component systems that look intentional in both light and dark modes and translate cleanly into production code.',
     previewImage: null,
@@ -865,7 +865,7 @@ export const serviceDetailPages = [
     faqs: [
       {
         q: 'Do you actually implement the technical fixes or only send an audit?',
-        a: 'For React, Next.js and custom web stacks we can implement the fixes directly in the codebase — metadata, canonicals, schema, sitemaps and image optimization.',
+        a: 'For React, Next.js and custom web stacks we can implement the fixes directly in the codebase, covering metadata, canonicals, schema, sitemaps and image optimization.',
       },
       {
         q: 'Can technical SEO help an e-commerce store with many products?',
@@ -873,7 +873,7 @@ export const serviceDetailPages = [
       },
       {
         q: 'Do you use safe, white-hat SEO practices?',
-        a: 'Yes. We focus strictly on sustainable technical architecture, clear content structure and authentic user experience — never spammy links or keyword stuffing.',
+        a: 'Yes. We focus strictly on sustainable technical architecture, clear content structure and authentic user experience, never spammy links or keyword stuffing.',
       },
       {
         q: 'How is technical SEO different from Local SEO?',
@@ -896,7 +896,7 @@ export const serviceDetailPages = [
     eyebrow: 'Digital Marketing',
     h1: 'Consistent digital presence that builds audience trust.',
     heroDescription:
-      'We help businesses stay active, credible and clear across social channels, content and email — pairing cohesive visuals with structured monthly planning and conversion-minded website flows.',
+      'We help businesses stay active, credible and clear across social channels, content and email, pairing cohesive visuals with structured monthly planning and conversion-minded website flows.',
     overview:
       'Customers routinely check a company’s social pages and recent updates before sending an inquiry. Sporadic posting and off-brand graphics create doubt. We bring structure to your digital marketing through planned content calendars, cohesive creative direction, email follow-ups and landing-page conversion improvements.',
     previewImage: null,
@@ -976,7 +976,7 @@ export const serviceDetailPages = [
     eyebrow: 'Maintenance & Support',
     h1: 'Keep your website fast, secure and trouble-free after launch.',
     heroDescription:
-      'Reliable technical care for live websites and web applications — covering routine updates, bug fixes, performance tuning, backups, hosting/DNS setup and safe migrations.',
+      'Reliable technical care for live websites and web applications, covering routine updates, bug fixes, performance tuning, backups, hosting/DNS setup and safe migrations.',
     overview:
       'Launching a website is only step one. Content changes, browser updates, broken forms, slow media and DNS configuration issues inevitably come up over time. We act as your dependable technical partner so updates happen cleanly without breaking live pages.',
     previewImage: null,

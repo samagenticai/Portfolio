@@ -118,7 +118,7 @@ export default function HeroShowcaseRail() {
       className="w-full min-w-0"
     >
       {/* Composition Stage: Desktop Browser Mockup + Overlapping Real Mobile Preview */}
-      <div className="relative pb-6 pr-3 sm:pb-8 sm:pr-5">
+      <div className="relative pb-4 pr-2 sm:pb-8 sm:pr-5">
         <ProjectSurfaceLink
           key={active.id}
           project={active}
@@ -127,15 +127,15 @@ export default function HeroShowcaseRail() {
               ? `Open ${active.name} live website`
               : `View ${active.name} case study`
           }
-          className="group block overflow-hidden rounded-[12px] border border-line bg-surface shadow-[0_24px_64px_rgba(0,0,0,0.22)] transition-transform duration-300 ease-out"
+          className="group block overflow-hidden rounded-[12px] border border-line bg-surface shadow-[0_14px_36px_rgba(0,0,0,0.18)] transition-transform duration-300 ease-out sm:shadow-[0_24px_64px_rgba(0,0,0,0.22)]"
           style={{
             transform: `translate3d(${offset.x * 0.45}px, ${offset.y * 0.45}px, 0)`,
           }}
         >
-          <div className="flex h-8 items-center gap-1.5 border-b border-line bg-canvas-subtle px-3.5">
-            <span className="h-2 w-2 rounded-full bg-secondary/35" />
-            <span className="h-2 w-2 rounded-full bg-secondary/35" />
-            <span className="h-2 w-2 rounded-full bg-secondary/35" />
+          <div className="flex h-6 items-center gap-1.5 border-b border-line bg-canvas-subtle px-3 sm:h-8 sm:px-3.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-secondary/35 sm:h-2 sm:w-2" />
+            <span className="h-1.5 w-1.5 rounded-full bg-secondary/35 sm:h-2 sm:w-2" />
+            <span className="h-1.5 w-1.5 rounded-full bg-secondary/35 sm:h-2 sm:w-2" />
           </div>
 
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy">
@@ -153,21 +153,21 @@ export default function HeroShowcaseRail() {
           </div>
         </ProjectSurfaceLink>
 
-        {/* Overlapping Real Mobile Preview (Rendered only when real mobile capture exists) */}
+        {/* Overlapping Real Mobile Preview (Compact on small screens, full composition on desktop) */}
         {active.mobileImage && (
           <ProjectSurfaceLink
             project={active}
             ariaLabel={`Open ${active.name} mobile experience`}
-            className="absolute right-0 bottom-0 z-10 block w-[28%] min-w-[96px] max-w-[162px] overflow-hidden rounded-[18px] border border-line-strong bg-navy p-[4px] shadow-[0_20px_48px_rgba(0,0,0,0.42)] transition-transform duration-300 ease-out sm:rounded-[22px] sm:p-[5px]"
+            className="absolute right-0 bottom-0 z-10 block w-[22%] min-w-[70px] max-w-[96px] overflow-hidden rounded-[14px] border border-line-strong bg-navy p-[3px] shadow-[0_12px_28px_rgba(0,0,0,0.34)] transition-transform duration-300 ease-out sm:w-[27%] sm:min-w-[96px] sm:max-w-[156px] sm:rounded-[22px] sm:p-[5px] sm:shadow-[0_20px_48px_rgba(0,0,0,0.42)]"
             style={{
               transform: `translate3d(${offset.x * -0.8}px, ${offset.y * -0.7}px, 0)`,
             }}
           >
-            <div className="relative aspect-[9/18] w-full overflow-hidden rounded-[14px] bg-navy sm:rounded-[17px]">
+            <div className="relative aspect-[9/18] w-full overflow-hidden rounded-[11px] bg-navy sm:rounded-[17px]">
               <img
                 src={active.mobileImage}
                 srcSet={active.mobileSrcSet}
-                sizes="(max-width: 640px) 110px, 162px"
+                sizes="(max-width: 640px) 96px, 162px"
                 alt={`${active.name} mobile interface`}
                 width="390"
                 height="780"
@@ -180,19 +180,19 @@ export default function HeroShowcaseRail() {
       </div>
 
       {/* Minimal Editorial Caption + Project Counter & Controls */}
-      <div className="mt-2 flex items-center justify-between gap-4 border-t border-line pt-4">
-        <Link to={`/work/${active.slug}`} className="group min-w-0">
-          <p className="flex items-center gap-1.5 font-display text-[15px] font-bold tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent-text">
+      <div className="mt-2 flex items-center justify-between gap-3 border-t border-line pt-3 sm:pt-4">
+        <Link to={`/work/${active.slug}`} className="group min-w-0 py-1">
+          <p className="flex items-center gap-1.5 font-display text-[14.5px] font-bold tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent-text sm:text-[15px]">
             <span className="truncate">{active.name}</span>
             <ArrowIcon
               direction="diag"
               className="h-3.5 w-3.5 shrink-0 text-secondary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text"
             />
           </p>
-          <p className="truncate text-[13px] text-secondary">{active.category}</p>
+          <p className="truncate text-[12.5px] text-secondary sm:text-[13px]">{active.category}</p>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <span className="text-xs font-medium tabular-nums tracking-[0.08em] text-secondary">
             {counterLabel}
           </span>
@@ -201,7 +201,7 @@ export default function HeroShowcaseRail() {
               type="button"
               onClick={prev}
               aria-label="Previous project"
-              className="grid h-9 w-9 place-content-center rounded-[8px] border border-line text-secondary transition-colors duration-200 hover:border-line-strong hover:bg-surface hover:text-foreground"
+              className="grid h-11 w-11 place-content-center rounded-[8px] border border-line text-secondary transition-colors duration-200 hover:border-line-strong hover:bg-surface hover:text-foreground sm:h-9 sm:w-9"
             >
               <ArrowIcon direction="left" />
             </button>
@@ -209,7 +209,7 @@ export default function HeroShowcaseRail() {
               type="button"
               onClick={next}
               aria-label="Next project"
-              className="grid h-9 w-9 place-content-center rounded-[8px] border border-line text-secondary transition-colors duration-200 hover:border-line-strong hover:bg-surface hover:text-foreground"
+              className="grid h-11 w-11 place-content-center rounded-[8px] border border-line text-secondary transition-colors duration-200 hover:border-line-strong hover:bg-surface hover:text-foreground sm:h-9 sm:w-9"
             >
               <ArrowIcon direction="right" />
             </button>

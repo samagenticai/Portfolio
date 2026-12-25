@@ -219,15 +219,15 @@ export default function Navbar({ scrolled, menu, setMenu, theme, toggleTheme }) 
       >
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between px-5 sm:px-6 md:h-[80px] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8"
+          className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 md:h-[80px] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8"
         >
-          {/* Left: Brand Identity — Existing SA Logo + Syed Ahmad DIGITAL */}
+          {/* Left: Brand Identity: Existing SA Logo + Syed Ahmad DIGITAL */}
           <div className="flex items-center justify-start">
             <Link
               to="/"
               onClick={() => setOpenDropdown(null)}
               className="group inline-flex items-center gap-2.5 text-left focus-visible:rounded-md sm:gap-3"
-              aria-label={`${brand.name} — Home`}
+              aria-label={`${brand.name} Home`}
             >
               <img
                 src={brand.logo}

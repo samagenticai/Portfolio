@@ -9,7 +9,7 @@ export const teamMembers = [
     designation: 'Founder & Lead Developer',
     location: 'Multan, Pakistan',
     photo: '/founder.webp',
-    photoAlt: 'Syed Ahmad Mohayyudin — Founder & Lead Developer at Syed Ahmad Digital',
+    photoAlt: 'Syed Ahmad Mohayyudin, Founder & Lead Developer at Syed Ahmad Digital',
     bio: 'Full-stack MERN developer and founder of Syed Ahmad Digital. Leads technical architecture, website and software engineering, AI workflow automation and direct client communication across every project.',
     expertise: [
       'Full-Stack MERN Development',
@@ -35,13 +35,13 @@ export const collaborationSteps = [
     no: '01',
     title: 'Founder-Led Architecture & Delivery',
     detail:
-      'Every project starts and finishes with Syed Ahmad Mohayyudin overseeing requirements, technical architecture, code quality and direct communication — never handed off to an account manager.',
+      'Every project starts and finishes with Syed Ahmad Mohayyudin overseeing requirements, technical architecture, code quality and direct communication, never handed off to an account manager.',
   },
   {
     no: '02',
     title: 'Project-Based Specialist Support When Needed',
     detail:
-      'When a scope requires dedicated graphic collateral, brand assets or specialized marketing execution, vetted collaborators join strictly for that deliverable — and their involvement is communicated clearly upfront.',
+      'When a scope requires dedicated graphic collateral, brand assets or specialized marketing execution, vetted collaborators join strictly for that deliverable, and their involvement is communicated clearly upfront.',
   },
   {
     no: '03',

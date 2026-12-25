@@ -239,7 +239,7 @@ const RESPONSIBLE_PILLARS = [
     no: '01',
     title: 'Human approval where necessary',
     detail:
-      'Sensitive actions — pricing quotes, medical guidance, refunds or booking changes — pause for explicit human review rather than firing automatically.',
+      'Sensitive actions (pricing quotes, medical guidance, refunds or booking changes) pause for explicit human review rather than firing automatically.',
   },
   {
     no: '02',
@@ -270,7 +270,7 @@ const RESPONSIBLE_PILLARS = [
 const AI_FAQS = [
   {
     q: 'Do we need to replace our existing website or CRM to add automation?',
-    a: 'No. We connect with the tools you already rely on — website forms, WhatsApp, Gmail, Google Sheets, calendars and CRMs — via clean APIs and webhooks.',
+    a: 'No. We connect with the tools you already rely on (website forms, WhatsApp, Gmail, Google Sheets, calendars and CRMs) via clean APIs and webhooks.',
   },
   {
     q: 'How do you stop AI assistants from inventing wrong answers?',
@@ -282,7 +282,7 @@ const AI_FAQS = [
   },
   {
     q: 'Can we start with a single focused workflow before automating more?',
-    a: 'Yes. Starting with one clear daily bottleneck — such as lead capture to CRM or appointment routing — keeps scope clean and easy for your team to adopt.',
+    a: 'Yes. Starting with one clear daily bottleneck (such as lead capture to CRM or appointment routing) keeps scope clean and easy for your team to adopt.',
   },
   {
     q: 'Who owns the workflows and connected accounts?',
@@ -355,7 +355,7 @@ export default function AiAutomationPage() {
         jsonLd={schemas}
       />
 
-      {/* SECTION 1 — HERO WITH CUSTOM ANIMATED WORKFLOW DIAGRAM */}
+      {/* SECTION 1: HERO WITH CUSTOM ANIMATED WORKFLOW DIAGRAM */}
       <section
         aria-labelledby="ai-hero-heading"
         className="relative overflow-x-clip border-b border-line bg-canvas px-5 pt-[100px] pb-16 sm:px-6 sm:pt-[116px] sm:pb-20 md:pt-[128px] md:pb-24 lg:px-8"
@@ -419,11 +419,11 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
-      {/* SECTION 2 — AI SERVICES (12 Capabilities in 3 Editorial Chapters) */}
+      {/* SECTION 2: AI SERVICES (12 Capabilities in 3 Editorial Chapters) */}
       <section
         id="ai-solutions"
         aria-labelledby="ai-services-heading"
-        className="relative overflow-x-clip bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28 [html[data-theme='light']_&]:bg-offwhite"
+        className="relative bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28 [html[data-theme='light']_&]:bg-offwhite"
       >
         <div className="mx-auto w-full max-w-7xl space-y-14">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -498,11 +498,11 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
-      {/* SECTION 3 — INTERACTIVE BUSINESS USE CASES */}
+      {/* SECTION 3: INTERACTIVE BUSINESS USE CASES */}
       <section
         id="ai-use-cases"
         aria-labelledby="ai-use-cases-heading"
-        className="relative overflow-x-clip border-t border-line bg-canvas px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28 [html[data-theme='light']_&]:bg-white"
+        className="relative border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28 [html[data-theme='light']_&]:bg-white"
       >
         <div className="mx-auto w-full max-w-7xl space-y-10">
           <div className="max-w-2xl space-y-3">
@@ -597,11 +597,11 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
-      {/* SECTION 4 — INTEGRATION ECOSYSTEM */}
+      {/* SECTION 4: INTEGRATION ECOSYSTEM */}
       <section
         id="ai-integrations"
         aria-labelledby="ai-integrations-heading"
-        className="relative overflow-x-clip border-t border-line bg-[#0C1526] px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28 [html[data-theme='light']_&]:bg-offwhite"
+        className="relative border-t border-line bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28 [html[data-theme='light']_&]:bg-offwhite"
       >
         <div className="mx-auto w-full max-w-7xl space-y-12">
           <div className="max-w-2xl space-y-3">
@@ -639,11 +639,11 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
-      {/* SECTION 5 — RESPONSIBLE AUTOMATION */}
+      {/* SECTION 5: RESPONSIBLE AUTOMATION */}
       <section
         id="ai-responsible"
         aria-labelledby="ai-responsible-heading"
-        className="relative overflow-x-clip border-t border-line bg-canvas px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28 [html[data-theme='light']_&]:bg-white"
+        className="relative border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-28 [html[data-theme='light']_&]:bg-white"
       >
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-5">
@@ -681,7 +681,7 @@ export default function AiAutomationPage() {
         </div>
       </section>
 
-      {/* SECTION 6A — AI FAQS */}
+      {/* SECTION 6A: AI FAQS */}
       <FaqAccordion
         items={AI_FAQS}
         id="ai-faq"
@@ -691,7 +691,7 @@ export default function AiAutomationPage() {
         description="Practical details on compatibility, guardrails, ownership and getting started."
       />
 
-      {/* SECTION 6B — PRESELECTED AI CONSULTATION FORM */}
+      {/* SECTION 6B: PRESELECTED AI CONSULTATION FORM */}
       <Contact
         embedded={false}
         sectionId="ai-consultation"

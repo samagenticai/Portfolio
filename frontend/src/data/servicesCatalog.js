@@ -64,7 +64,7 @@ const RAW_CATEGORIES = [
       [
         'WordPress Development',
         'Custom WordPress business websites and content-managed themes.',
-        { published: false, reviewNote: 'Unconfirmed CMS stack — confirm WordPress delivery workflow before publishing.' },
+        { published: false, reviewNote: 'Unconfirmed CMS stack: confirm WordPress delivery workflow before publishing.' },
       ],
       ['Landing Page Development', 'Focused campaign and service landing pages structured to turn visitors into inquiries.'],
       ['Website Redesign', 'Modernizing outdated websites for stronger typography, speed, mobile usability and trust.'],
@@ -97,7 +97,7 @@ const RAW_CATEGORIES = [
       [
         'ERP Solutions',
         'Multi-department enterprise resource planning platforms across finance, HR and operations.',
-        { published: false, reviewNote: 'Enterprise ERP scope unconfirmed — confirm capacity before publishing.' },
+        { published: false, reviewNote: 'Enterprise ERP scope unconfirmed: confirm capacity before publishing.' },
       ],
       ['POS Systems', 'Browser-based point-of-sale tools for billing, receipts and daily counter sales.'],
       ['Inventory Management Systems', 'Real-time stock tracking, low-stock alerts and product movement records.'],
@@ -143,7 +143,7 @@ const RAW_CATEGORIES = [
       [
         'Multi-Vendor Marketplaces',
         'Complex multi-seller marketplace platforms with split payouts and vendor portals.',
-        { published: false, reviewNote: 'Large multi-vendor marketplace scope unconfirmed — review before publishing.' },
+        { published: false, reviewNote: 'Large multi-vendor marketplace scope unconfirmed: review before publishing.' },
       ],
       ['E-Commerce Maintenance', 'Ongoing catalog updates, seasonal banners, bug fixes and store performance checks.'],
       ['E-Commerce Conversion Optimization', 'Refining product pages, mobile navigation and checkout flows to reduce drop-offs.'],

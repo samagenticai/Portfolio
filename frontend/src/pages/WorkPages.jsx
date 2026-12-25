@@ -87,11 +87,11 @@ export function WorkPage({ projects = fallbackProjects }) {
       <SEO
         title={
           rawCategory !== 'all'
-            ? `${activeCategoryMeta.label} — Work`
-            : 'Our Work & Portfolio — Websites by Syed Ahmad'
+            ? `${activeCategoryMeta.label} | Work`
+            : 'Our Work & Portfolio | Websites by Syed Ahmad'
         }
         path={rawCategory !== 'all' ? `/work?category=${rawCategory}` : '/work'}
-        description="See websites and digital products built by Syed Ahmad Digital, including UMI’Z WORLD (Laila Shamsi), Grit Digital and Pulse Social — real projects with live results."
+        description="See websites and digital products built by Syed Ahmad Digital, including UMI’Z WORLD (Laila Shamsi), Grit Digital and Pulse Social: real projects with live results."
       />
 
       <PageHeader
@@ -206,7 +206,7 @@ export function WorkPage({ projects = fallbackProjects }) {
                           <div className="relative aspect-[16/10] w-full overflow-hidden">
                             <img
                               src={item.coverImage}
-                              alt={`${item.title} — ${item.category}`}
+                              alt={`${item.title} (${item.category})`}
                               loading={idx < 2 ? 'eager' : 'lazy'}
                               width="1280"
                               height="800"
@@ -274,7 +274,7 @@ export function WorkPage({ projects = fallbackProjects }) {
                   </h2>
                 </div>
                 <p className="text-[13.5px] text-secondary">
-                  Internal concept work — distinct from client builds
+                  Internal concept work, distinct from client builds
                 </p>
               </div>
 
@@ -290,7 +290,7 @@ export function WorkPage({ projects = fallbackProjects }) {
                         <div className="relative aspect-[16/10] w-full overflow-hidden">
                           <img
                             src={concept.coverImage}
-                            alt={`${concept.title} — Concept direction`}
+                            alt={`${concept.title} (Concept direction)`}
                             loading="lazy"
                             width="1280"
                             height="800"
@@ -409,7 +409,7 @@ export function ProjectDetailPage({ projects = fallbackProjects }) {
         }
       />
 
-      <section className="bg-[#0C1526] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite">
+      <section className="bg-[#0C1526] px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24 [html[data-theme='light']_&]:bg-offwhite">
         <div className="mx-auto w-full max-w-7xl space-y-14">
           {/* Structured Metadata Strip: Industry, Project Type, Category, Year */}
           <dl className="grid grid-cols-2 gap-6 border-b border-line pb-8 sm:grid-cols-4">
@@ -594,7 +594,7 @@ export function ProjectDetailPage({ projects = fallbackProjects }) {
 
       {/* Related Projects */}
       {relatedProjects.length > 0 && (
-        <section className="border-t border-line bg-canvas px-5 py-16 sm:px-6 lg:px-8 [html[data-theme='light']_&]:bg-white">
+        <section className="border-t border-line bg-canvas px-4 py-12 sm:px-6 sm:py-20 lg:px-8 [html[data-theme='light']_&]:bg-white">
           <div className="mx-auto w-full max-w-7xl">
             <div className="mb-8 flex items-end justify-between gap-4">
               <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-foreground">
